@@ -1,0 +1,93 @@
+# ---------------------------------------------------------------------------
+# ADCMS .gitignore
+# Never commit secrets, real patient data, build artifacts, or runtime state.
+# ---------------------------------------------------------------------------
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.secret
+credentials.json
+
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+.yarn/
+bower_components/
+
+# Build and framework artifacts
+dist/
+build/
+out/
+.next/
+.turbo/
+.nest/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+storybook-static/
+
+# Test output and reports
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+junit.xml
+*.lcov
+htest-results/
+
+# Database dumps, backups and uploaded patient files
+*.dump
+*.sql
+*.sql.gz
+*.backup
+backups/
+var/backups/
+uploads/
+var/lib/adcms/uploads/
+pgdata/
+redisdata/
+
+# Private / runtime data that must never be tracked
+.data/
+runtime/
+logs/
+*.log
+pids/
+*.pid
+
+# Container and infrastructure local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+infrastructure/docker/.env
+infrastructure/nginx/certs/
+*.crt
+
+# Editor and OS files
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.recommended.json
+
+# Local tooling caches
+.eslintcache
+.stylelintcache
+.cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

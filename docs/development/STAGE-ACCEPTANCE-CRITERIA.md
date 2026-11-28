@@ -1,0 +1,184 @@
+# Stage Acceptance Criteria
+
+**Project:** ADCMS
+**Status:** Baseline (Stage 0)
+**Related:** `IMPLEMENTATION-PLAN.md`, `DEFINITION-OF-DONE.md`, `../PROJECT-ROADMAP.md`
+
+A stage is accepted only when **all** criteria are met with recorded evidence, the
+completion report is written, and the owner authorizes the next stage. Tests must be
+executed (not merely planned), and results reported honestly.
+
+---
+
+## Stage 0 — Documentation baseline ✅
+
+- [x] Required documentation set exists with substantive content.
+- [x] All 81 FR and 33 NFR present; 114 unique IDs.
+- [x] RTM covers every requirement; statuses show no implementation.
+- [x] Roadmap covers every requirement or explicitly defers it.
+- [x] Unresolved business rules documented with assumptions/config boundaries.
+- [x] Architecture decisions documented (ADR-001…008).
+- [x] Threat model present and covers required scenarios.
+- [x] Docker and GitHub CI/CD plans documented (no active deploy).
+- [x] Branding asset preserved (`assets/branding/clinic-logo.png`).
+- [x] Internal references consistent; no secrets/sensitive data.
+- [x] No application code, migrations, images, remote repos or deployments.
+- [x] Completion report with readiness assessment.
+- **Evidence:** documentation tree, validation output, Stage 0 report.
+
+---
+
+## Stage 1A — Workspace and standards
+
+- [ ] pnpm workspace builds; TypeScript strict config active.
+- [ ] ESLint/Prettier configured; lint and format clean.
+- [ ] Package skeletons exist without fake functionality.
+- [ ] Test runners (Jest/Vitest) execute a smoke test.
+- [ ] CI skeleton validates format/lint/typecheck/tests.
+- [ ] Docs validation script runs.
+- [ ] No secrets; `.env.example` only.
+- **Evidence:** commands + outputs; report.
+
+## Stage 1B — Docker dev env and CI
+
+- [ ] `docker compose` dev/test stacks start; health checks pass.
+- [ ] PostgreSQL/Redis not publicly exposed.
+- [ ] Data persists across container recreation.
+- [ ] CI runs gates; failing lint/type/test fails the pipeline.
+- [ ] Secret/dependency/container scans run.
+- [ ] GHCR build design verified (no production deploy).
+- **Evidence:** compose ps/health output; CI run; report.
+- **Tests:** TC-OPS-001/006/007/008/012/013/014/015.
+
+## Stage 2A — Database foundation
+
+- [ ] Prisma schema/migrations apply cleanly; rollback documented and tested.
+- [ ] `adcm-migrate` one-shot job works.
+- [ ] Seeds are synthetic and dev-only.
+- [ ] DB persistence verified.
+- **Evidence:** migration output; report.
+- **Tests:** TC-OPS-002/004.
+
+## Stage 2B — Auth, RBAC, audit
+
+- [ ] Login/logout/session timeouts work; MFA for privileged.
+- [ ] Server-side permission enforcement; deny by default.
+- [ ] Branch scope enforced; cross-branch denied without permission.
+- [ ] Audit records patient access/changes and security events.
+- [ ] RBAC/security tests pass.
+- **Evidence:** test results; report.
+- **Tests:** TC-AUTH-001…005, TC-RBAC-001…004, TC-BRANCH-003/004, TC-AUD-001/003/004.
+
+## Stage 2C — Branding and shell
+
+- [ ] Branded responsive shell with sidebar/header/branch selector/user menu.
+- [ ] Official logo used unmodified.
+- [ ] Keyboard accessible; all states implemented.
+- [ ] UI tests pass.
+- **Evidence:** screenshots (synthetic), test results; report.
+- **Tests:** TC-UI-001…004, TC-BRAND-001.
+
+## Stage 3A — Branches
+
+- [ ] Branch CRUD/activation; hours/holidays; staff/dentist assignment.
+- [ ] Deactivation blocks new work, preserves history.
+- [ ] Branch isolation holds.
+- **Tests:** TC-BRANCH-001/002/005.
+
+## Stage 3B — Patients
+
+- [ ] Registration with immutable unique identifier; duplicate flags; no auto-merge.
+- [ ] Cross-branch search respects permissions.
+- [ ] Documents protected; audit complete.
+- **Tests:** TC-PAT-001…007, TC-BRANCH-007, TC-SEC-003/007.
+
+## Stage 3C — Dentists
+
+- [ ] Profiles, branches, schedules, breaks/leaves, specializations, eligibility.
+- [ ] Availability data accurate across time zones.
+- **Tests:** TC-DENT-001/002/005.
+
+## Stage 4A — Scheduling engine and calendar
+
+- [ ] Availability accurate from all constraints.
+- [ ] Exclusion constraint prevents overlap; concurrent tests pass on real PostgreSQL.
+- [ ] Half-open adjacency allowed; cross-branch conflicts prevented.
+- [ ] Calendar shows statuses with text+icon.
+- **Tests:** TC-APPT-001…005/008, TC-DENT-003/004/006.
+
+## Stage 4B — Reservation workflow
+
+- [ ] Reservation creation, confirmation queue, confirm/reject.
+- [ ] Status machine enforces valid transitions; history complete.
+- [ ] Appointment/payment/refund statuses remain separate.
+- **Tests:** TC-RES-001/002, TC-APPT-006, TC-UI-004.
+
+## Stage 4C — Fees, reschedule, cancellation
+
+- [ ] Fee recording and deduction linkage.
+- [ ] Refunds authorized and bounded; expiration releases holds safely.
+- [ ] Deposit cannot be double-applied; refunded deposit ineligible.
+- [ ] Reschedule rechecks availability and preserves history.
+- **Tests:** TC-RES-003…010.
+
+## Stage 5A — Services and pricing
+
+- [ ] Catalog, categories, durations, fees; branch pricing/availability.
+- [ ] Price resolution per branch/date correct; deactivation safe.
+- **Tests:** TC-SVC-001…005, TC-BRAND-002/003.
+
+## Stage 5B — Billing
+
+- [ ] Itemized invoices; multiple services; price snapshots immutable.
+- [ ] Exact totals; issue/void controlled.
+- **Tests:** TC-BILL-001/003/004.
+
+## Stage 5C — Payments and reconciliation
+
+- [ ] Split/partial payments exact; idempotent posting; no duplicates.
+- [ ] Append-only ledger; reversals linked; refunds bounded/authorized.
+- [ ] Balances reconcile; acknowledgments generated (not tax invoices).
+- **Tests:** TC-PAY-001…008, TC-RES-005/006/008/009, TC-BILL-002, TC-AUD-002.
+
+## Stage 6 — HMO
+
+- [ ] Providers/memberships/LOAs/claims/receivables/settlements.
+- [ ] Coverage is receivable until settlement; settlements reconcile.
+- [ ] Rejected claims do not auto-become patient debt.
+- **Tests:** TC-HMO-001…006.
+
+## Stage 7 — Reporting
+
+- [ ] All reports exist and reconcile to ledger; branch/consolidated scope correct.
+- [ ] Exports work; performance acceptable.
+- **Tests:** TC-RPT-001…010, TC-BRANCH-006.
+
+## Stage 8 — Patient portal (PROPOSED)
+
+- [ ] **Not accepted/implemented unless the owner approves a separate scope.**
+- If approved: dedicated security/privacy design, consent, and portal tests required.
+
+## Stage 9 — Integration, security and release validation
+
+- [ ] Full test suite executes; no failing/skipped critical tests.
+- [ ] Security plan executed; no open high/critical findings without approved exception.
+- [ ] Accessibility audit passes; performance sanity checks pass.
+- [ ] Release checklist complete; RC built and versioned.
+- **Evidence:** full results; report.
+
+## Stage 10 — Staging and UAT
+
+- [ ] Staging deployed with production-like config; HTTPS; synthetic data.
+- [ ] UAT sign-off; no open SEV-1/2.
+- [ ] Migration and restore drills pass.
+- **Evidence:** UAT sign-off; drill results; report.
+
+## Stage 11 — Production deployment
+
+- [ ] Explicit owner approval recorded.
+- [ ] HTTPS enforced; DB/Redis internal; secrets from store.
+- [ ] Migrations applied via controlled job; health checks pass.
+- [ ] Backups configured and a restore verified.
+- [ ] Post-deployment verification passes; rollback tested.
+- [ ] Release `1.0.0` tagged; completion report submitted.
+- **Evidence:** deployment log, verification, backup/restore evidence; report.
