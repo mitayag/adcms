@@ -300,9 +300,12 @@ Limitations:
   uploads, logs and OS/editor files; safe example configuration may be tracked.
 - Stage 0 files were reviewed and committed locally with the message:
   `docs: establish ADCMS Stage 0 requirements and architecture baseline`
+- **Stage 0 baseline commit:** `a11f7a6` (full hash
+  `a11f7a6994b6a29fa8e578f9db6581df9239a8aa`).
 - **No remote repository was created and nothing was pushed.**
-- The commit hash is not embedded here to avoid a self-referential hash; it is reported
-  in the terminal completion summary and available via `git log -1`.
+- Working tree was clean after the commit; `.DS_Store` was correctly ignored. This
+  report's commit reference was recorded in a small follow-up documentation commit so
+  the baseline hash remains stable.
 
 ---
 
