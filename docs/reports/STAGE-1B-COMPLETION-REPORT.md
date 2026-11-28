@@ -355,11 +355,12 @@ evidence (including SBOMs/scans).
 
 ## 27. Git commit references
 
-- Stage 1B commit message:
+- **Stage 1B baseline commit:** `7f0b38c` (full hash
+  `7f0b38c7f1ac54d15be347a84fec43836276c86f`), message:
   `feat: establish ADCMS Stage 1B Docker and GitHub CI foundation`
 - The commit is local only; no remote push occurred.
-- The baseline hash is recorded in a small follow-up documentation commit and reported
-  in the terminal summary.
+- This hash was recorded in a small follow-up documentation commit so the baseline hash
+  remains stable.
 
 ---
 
@@ -432,7 +433,7 @@ GitHub remote integration remains blocked independently of Stage 2A.
 | --- | --- | --- | --- |
 | 1 | Node 24 LTS compatibility | PASS | runtime-node24.txt |
 | 2 | Frozen-lockfile install | PASS | command output |
-| 3 | Documentation validation | PASS | 114/114 RTM; 0 broken links |
+| 3 | Documentation validation | PASS | 77/77 artifacts; 114/114 RTM; 41 links, 0 broken |
 | 4 | Formatting | PASS | `pnpm format:check` |
 | 5 | Lint | PASS | `pnpm lint` |
 | 6 | Type checking | PASS | `pnpm typecheck` |
