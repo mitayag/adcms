@@ -12,19 +12,24 @@ A centralized, secure, responsive, web-based dental clinic management system sup
 
 | Field | Value |
 | --- | --- |
-| Current stage | **Stage 0 — Initialization, Requirements and Architecture** |
+| Current stage | **Stage 1A — Repository, Monorepo and Development Foundation (complete)** |
 | Release target | `1.0.0` |
 | Requirements baseline | `0.3` |
-| Implementation status | **Not started** — Stage 0 is documentation-only |
+| Implementation status | **Foundation only** — no business modules, auth, database models or deployment |
 | Architecture | Modular monolith (Next.js + NestJS + PostgreSQL) |
-| Deployment | Docker Compose on Ubuntu Server 24.04 LTS |
-| Repository | `adcms` (planning name; private on GitHub) |
+| Deployment | Docker Compose planned for later stages (not implemented) |
+| Repository | `adcms` (local Git only; no remote created) |
+| Runtime | Node.js `26.8.1` (`.nvmrc`), pnpm `11.24.0` |
 | Currency / time zone | PHP / Asia/Manila |
 
-> Stage 0 produced requirements, architecture, database design, security and
-> deployment documentation only. **No application code, migrations, container
-> images, remote repositories, or deployments were created.** See
-> [`docs/reports/STAGE-0-COMPLETION-REPORT.md`](docs/reports/STAGE-0-COMPLETION-REPORT.md).
+> Stage 0 established requirements, architecture, database, security and deployment
+> documentation. Stage 1A adds a working pnpm monorepo, Next.js web foundation,
+> NestJS API foundation, worker foundation, shared packages, pinned toolchain, and
+> automated tests. **No business modules, authentication, database models,
+> migrations, containers, remote repositories, or deployments exist.**
+>
+> Reports: [Stage 0](docs/reports/STAGE-0-COMPLETION-REPORT.md) ·
+> [Stage 1A](docs/reports/STAGE-1A-COMPLETION-REPORT.md)
 
 ---
 
@@ -58,7 +63,7 @@ and must not be regenerated or replaced.
 | Architecture | [System Architecture](docs/architecture/SYSTEM-ARCHITECTURE.md) · [SDD](docs/architecture/SDD.md) · [Database Design](docs/architecture/DATABASE-DESIGN.md) · [API Design](docs/architecture/API-DESIGN.md) |
 | UI/UX | [UI/UX Specification](docs/design/UI-UX-SPECIFICATION.md) · [Wireframes](docs/design/WORKFLOW-WIREFRAMES.md) · [Branding](docs/design/BRANDING-GUIDELINES.md) |
 | Security | [Security Requirements](docs/security/SECURITY-REQUIREMENTS.md) · [Threat Model](docs/security/THREAT-MODEL.md) · [RBAC Matrix](docs/security/RBAC-MATRIX.md) · [Data Privacy](docs/security/DATA-PRIVACY.md) |
-| Development | [Implementation Plan](docs/development/IMPLEMENTATION-PLAN.md) · [Standards](docs/development/DEVELOPMENT-STANDARDS.md) · [Definition of Done](docs/development/DEFINITION-OF-DONE.md) |
+| Development | [Local Development Guide](docs/development/LOCAL-DEVELOPMENT-GUIDE.md) · [Implementation Plan](docs/development/IMPLEMENTATION-PLAN.md) · [Standards](docs/development/DEVELOPMENT-STANDARDS.md) · [Dependency Inventory](docs/development/DEPENDENCY-INVENTORY.md) |
 | Testing | [Testing Strategy](docs/testing/TESTING-STRATEGY.md) · [Test Case Inventory](docs/testing/TEST-CASE-INVENTORY.md) |
 | Deployment | [Docker Architecture](docs/deployment/DOCKER-ARCHITECTURE.md) · [Deployment Guide](docs/deployment/DEPLOYMENT-GUIDE.md) · [CI/CD Design](docs/deployment/CI-CD-DESIGN.md) · [Backup/Restore](docs/deployment/BACKUP-RESTORE-PLAN.md) |
 | Decisions | [ADR index](docs/decisions/) |
@@ -93,7 +98,7 @@ Exact dependency versions are evaluated and pinned in Stage 1, not Stage 0.
 ```text
 adcms/
 ├── apps/{web,api,worker}
-├── packages/{database,shared,validation,ui}
+├── packages/{database,shared,validation,ui,config}
 ├── assets/branding/
 ├── infrastructure/{docker,nginx,backup,monitoring}
 ├── scripts/
@@ -105,16 +110,45 @@ adcms/
 └── CHANGELOG.md
 ```
 
-Directories that are planned but intentionally empty in Stage 0 contain a
-`.gitkeep`. They are **not** placeholders for fake functionality.
+Planned directories that remain empty contain a `.gitkeep`. They are **not**
+placeholders for fake functionality. Stage 1A implements only development
+foundations; Docker and CI are Stage 1B.
 
 ---
 
-## Local development
+## Implemented foundation (Stage 1A)
 
-No application exists yet. Stage 1A establishes the pnpm workspace and toolchain;
-Stage 1B adds the Docker development environment and CI. Do not attempt to run an
-application until those stages are authorized and completed.
+| Application / package | Purpose | Status |
+| --- | --- | --- |
+| `@adcms/web` | Next.js App Router landing page, responsive branded shell foundation, `/api/health` | Working |
+| `@adcms/api` | NestJS API at `/api/v1`, health/readiness, error envelope, CORS, correlation IDs, OpenAPI | Working |
+| `@adcms/worker` | Config-validated worker lifecycle with graceful shutdown; no jobs | Working |
+| `@adcms/shared` | Identity constants, API types, safe utilities | Working |
+| `@adcms/validation` | Zod environment/config validation | Working |
+| `@adcms/config` | Browser-safe and server-only configuration separation | Working |
+| `@adcms/ui` | Brand tokens and a minimal accessible badge | Working |
+| `@adcms/database` | Prisma 7 tooling + model-free schema; no migrations | Foundation only |
+
+### Local commands
+
+```bash
+pnpm install --frozen-lockfile   # reproducible install
+pnpm dev                         # web (3000), api (4000), worker concurrently
+pnpm build                       # build packages and all apps
+pnpm lint                        # ESLint
+pnpm typecheck                   # strict TypeScript
+pnpm format:check                # Prettier verification
+pnpm test:unit                   # Jest + Vitest unit/API tests
+pnpm test:integration            # workspace package resolution tests
+pnpm test:e2e                    # Playwright browser smoke tests
+pnpm verify                      # docs + secrets + format + lint + types + tests + build
+```
+
+Environment is documented in [`.env.example`](.env.example) and the
+[Local Development Guide](docs/development/LOCAL-DEVELOPMENT-GUIDE.md).
+Default endpoints: web `http://localhost:3000`, web health
+`http://localhost:3000/api/health`, API health `http://localhost:4000/api/v1/health`,
+OpenAPI `http://localhost:4000/api/v1/docs`.
 
 ## Safety and compliance notes
 

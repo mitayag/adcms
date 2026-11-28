@@ -27,6 +27,21 @@
 
 ---
 
+## 1.1 Implemented endpoints (Stage 1A)
+
+Only foundation endpoints exist; all business resources remain design targets.
+
+| Method | Path | Purpose | Status |
+| --- | --- | --- | --- |
+| GET | `/api/v1/health` | Liveness (no secrets) | Implemented |
+| GET | `/api/v1/health/ready` | Readiness; `503` while DB/Redis are unconfigured | Implemented |
+| GET | `/api/v1/docs` | Swagger UI | Implemented |
+| GET | `/api/v1/docs-json` | OpenAPI document | Implemented |
+
+The API also implements the documented error envelope, request IDs, restricted CORS,
+Zod validation foundation and structured request logging. No authentication or business
+endpoints are implemented in Stage 1A.
+
 ## 2. Auth context and authorization
 
 Every endpoint declares:

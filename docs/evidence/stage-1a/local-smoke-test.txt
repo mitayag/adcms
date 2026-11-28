@@ -1,0 +1,62 @@
+ADCMS Stage 1A local smoke test
+Timestamp: 2026-11-28T08:06:48Z
+Node: v26.8.1  pnpm: 11.24.0
+
+GET / -> 200
+Project name occurrences in HTML: 4
+GET /branding/clinic-logo.png -> 200
+Served logo checksum: 296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0
+
+--- Web health: GET /api/health ---
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cross-Origin-Opener-Policy: same-origin
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+cache-control: no-store
+content-type: application/json
+Date: Sat, 28 Nov 2026 08:06:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","app":"adcms-web","version":"0.1.0","environment":"development","timestamp":"2026-11-28T08:06:49.183Z","uptimeSeconds":3}
+--- API liveness: GET /api/v1/health ---
+HTTP/1.1 200 OK
+x-request-id: f5187b55-d6de-4e10-a78e-e4fbae0e8be9
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: X-Request-Id
+Content-Type: application/json; charset=utf-8
+Content-Length: 136
+ETag: W/"88-ENn4cST7lVubOsoPTqdq6OXJrlk"
+Date: Sat, 28 Nov 2026 08:06:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","app":"adcms-api","version":"0.1.0","environment":"development","timestamp":"2026-11-28T08:06:49.191Z","uptimeSeconds":2}
+--- API readiness: GET /api/v1/health/ready (expected 503) ---
+HTTP/1.1 503 Service Unavailable
+x-request-id: 2adbbf54-8eb9-4131-8f02-4749d7eabe5d
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: X-Request-Id
+Content-Type: application/json; charset=utf-8
+Content-Length: 325
+ETag: W/"145-ng/w3GoJJWDFSvQdRvYlymb8Ym8"
+Date: Sat, 28 Nov 2026 08:06:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"degraded","ready":false,"app":"adcms-api","version":"0.1.0","timestamp":"2026-11-28T08:06:49.198Z","dependencies":{"database":{"configured":false,"status":"not_configured","message":"DATABASE_URL is not configured."},"redis":{"configured":false,"status":"not_configured","message":"REDIS_URL is not configured."}}}
+--- CORS allowed origin ---
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: X-Request-Id
+--- CORS denied origin (no Allow-Origin expected) ---
+(no Access-Control-Allow-Origin, as expected)
+
+--- OpenAPI document (first 200 chars) ---
+{"openapi":"3.0.0","paths":{"/api/v1/health":{"get":{"operationId":"HealthController_liveness","parameters":[],"responses":{"200":{"description":"The API process is alive."}},"summary":"Application li

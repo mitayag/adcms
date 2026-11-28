@@ -2,68 +2,64 @@
 
 **Project:** ADCMS
 **Target release:** 1.0.0
-**Status:** Stage 0 complete; Stage 1A awaits authorization
+**Status:** Stage 1A complete; Stage 1B awaits authorization
 **Related:** `../development/IMPLEMENTATION-PLAN.md` (full per-stage detail), `PROJECT-STATUS.md`, `../requirements/RTM.md`
 
-This roadmap sequences delivery. Every stage ends with a report and stops for explicit
-owner authorization. Full fields (database/backend/frontend changes, security controls,
-tests, risks) are in `IMPLEMENTATION-PLAN.md`; this document is the sequencing and
-coverage authority.
+Every stage ends with a report and stops for explicit owner authorization. Full
+fields (database/backend/frontend changes, security controls, tests, risks) are in
+`IMPLEMENTATION-PLAN.md`; this document is the sequencing and coverage authority.
 
 ---
 
-## 1. Stage sequence
+## 1. Revised execution order
 
-| Stage | Theme | Depends on | Primary requirements | Exit (summary) |
-| --- | --- | --- | --- | --- |
-| 0 | Documentation & architecture baseline | — | All (baseline) | Validation passes; no code |
-| 1A | Workspace, toolchain, standards | 0 | NFR-019 | Builds/lint/tests green |
-| 1B | Docker dev env & CI | 1A | NFR-016/017/020/021/022/024/027/031 | Stack healthy; CI gates |
-| 2A | Database foundation & migrations | 1B | FR-002, NFR-026 | Migrations + rollback |
-| 2B | Auth, RBAC, audit | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass |
-| 2C | Branding, shell, navigation | 2B | FR-001/072, NFR-012 | Accessible responsive shell |
-| 3A | Branch management | 2C | FR-003/004/005 | Branch lifecycle + isolation |
-| 3B | Patient information | 3A | FR-006, FR-009–016 | One identity; protected docs |
-| 3C | Dentists & availability | 3B | FR-017–020, FR-074/075 | Accurate availability |
-| 4A | Scheduling engine & calendar | 3C, 5A | FR-021–028, FR-013, NFR-013 | No double booking |
-| 4B | Reservation workflow | 4A | FR-024/029/030/034 | Valid transitions/history |
-| 4C | Fees, reschedule, cancel, expiry | 4B | FR-030–035 | Fee integrity; expiry safe |
-| 5A | Services & pricing | 3A | FR-037–042, FR-073/075/081 | Correct price resolution |
-| 5B | Billing | 5A, 4C | FR-043/044/046/049 | Exact itemized bills |
-| 5C | Payments, refunds, reconciliation | 5B | FR-045/047/048/050–054, NFR-014 | Ledger integrity |
-| 6 | HMO management | 5C | FR-055–061 | Receivables reconcile |
-| 7 | Dashboard & reporting | 5C, 6 | FR-007, FR-061–071 | Reports reconcile |
-| 8 | Patient portal (PROPOSED) | 7 + approval | OQ-037 | Not authorized |
-| 9 | Integration, security, release validation | 7 (8 if approved) | NFR-011/031, all | RC validated |
-| 10 | Staging & UAT | 9 | NFR-022/032 | UAT sign-off |
-| 11 | Production deployment (authorized) | 10 + approval | NFR-001/009/010/018/023/025/028–033 | Verified production |
+Services and pricing (5A) precede scheduling (4A) so the service catalog, prices and
+dentist eligibility exist before appointments are created.
 
-> Note: Stage 5A (services/pricing) must be available before Stage 4A can assign
-> eligible dentists and price reservations. The sequence above implements 5A before 4A
-> operationally if needed; the numbering reflects logical grouping, not a hard order
-> conflict.
+| Order | Stage | Theme | Depends on | Primary requirements | Exit (summary) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0 | Documentation & architecture baseline ✅ | — | All (baseline) | Validation passes; no code |
+| 2 | 1A | Workspace, toolchain, standards ✅ | 0 | NFR-019 (partial) | Builds/lint/tests green |
+| 3 | 1B | Docker dev env & CI | 1A | NFR-016/017/020/021/022/024/027/031 | Stack healthy; CI gates |
+| 4 | 2A | Database foundation & migrations | 1B | FR-002, NFR-026 | Migrations + rollback |
+| 5 | 2B | Auth, RBAC, audit | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass |
+| 6 | 2C | Branding, shell, navigation | 2B | FR-001/072, NFR-012 | Accessible responsive shell |
+| 7 | 3A | Branch management | 2C | FR-003/004/005 | Branch lifecycle + isolation |
+| 8 | 3B | Patient information | 3A | FR-006, FR-009–016 | One identity; protected docs |
+| 9 | 3C | Dentists & availability | 3B | FR-017–020, FR-074/075 | Accurate availability |
+| 10 | 5A | Dental services & pricing | 3A | FR-037–042, FR-073/075/081 | Correct price and eligibility |
+| 11 | 4A | Scheduling engine & calendar | 5A, 3C | FR-021–028, FR-013, NFR-013 | No double booking |
+| 12 | 4B | Reservation workflow | 4A | FR-024/029/030/034 | Valid transitions/history |
+| 13 | 4C | Fees, reschedule, cancel, expiry | 4B | FR-030–035 | Fee integrity; expiry safe |
+| 14 | 5B | Billing | 5A, 4C | FR-043/044/046/049 | Exact itemized bills |
+| 15 | 5C | Payments, refunds, reconciliation | 5B | FR-045/047/048/050–054, NFR-014 | Ledger integrity |
+| 16 | 6 | HMO management | 5C | FR-055–061 | Receivables reconcile |
+| 17 | 7 | Dashboard & reporting | 5C, 6 | FR-007, FR-061–071 | Reports reconcile |
+| 18 | 8 | Patient portal (PROPOSED) | 7 + approval | OQ-037 | Not authorized |
+| 19 | 9 | Integration, security, release validation | 7 (8 if approved) | NFR-011/031 | RC validated |
+| 20 | 10 | Staging & UAT | 9 | NFR-022/032 | UAT sign-off |
+| 21 | 11 | Production deployment (authorized) | 10 + approval | NFR-001/009/010/018/023/025/028–033 | Verified production |
 
 ---
 
 ## 2. Requirement coverage
 
-All 114 requirement IDs are mapped to a stage in `../requirements/RTM.md`. Mapping by
-range:
+All 114 requirement IDs are mapped to a stage in `../requirements/RTM.md`.
 
 | Stage | Functional requirements | Non-functional requirements |
 | --- | --- | --- |
-| 1A | — | NFR-019 |
-| 1B | — | NFR-016, 017, 020, 021, 022, 024, 027, 031 (CI) |
-| 2A | FR-002 | NFR-026, (NFR-024) |
-| 2B | FR-008, FR-016 | NFR-002, 003, 004, 005, 006, 007, 008, 011 |
+| 1A | — | NFR-019 (partial: local repo only) |
+| 1B | — | NFR-016, 017, 020, 021, 022, 024, 027, 031 |
+| 2A | FR-002 | NFR-026 |
+| 2B | FR-008, FR-016 | NFR-002–008, NFR-011 |
 | 2C | FR-001, FR-072 | NFR-012 |
 | 3A | FR-003, 004, 005 | — |
-| 3B | FR-006, 009–016 | (NFR-007/015 applied) |
+| 3B | FR-006, 009–016 | — |
 | 3C | FR-017–020, 074, 075 (model) | — |
+| 5A | FR-037–042, 073, 075, 081 | — |
 | 4A | FR-013, 021–028 | NFR-013 |
 | 4B | FR-024, 029, 030, 034 | — |
 | 4C | FR-030–035 | — |
-| 5A | FR-037–042, 073, 075, 081 | — |
 | 5B | FR-043, 044, 046, 049 | — |
 | 5C | FR-014, 045, 047, 048, 050–054 | NFR-008, 014 |
 | 6 | FR-055–061 | — |
@@ -76,8 +72,8 @@ range:
 are `PROPOSED` and mapped to `Future` in the RTM. They are explicitly deferred pending
 scope validation and are **not** covered by Stages 0–11 for Release 1.0.
 
-FR-075 is modeled in 3C and fully wired in 5A. FR-061/069 appear in both 6 and 7
-(data + report).
+FR-061/069 appear in both 6 (data) and 7 (report). FR-075 is modeled in 3C and wired
+in 5A.
 
 ---
 
@@ -85,24 +81,27 @@ FR-075 is modeled in 3C and fully wired in 5A. FR-061/069 appear in both 6 and 7
 
 ### Stage 0 — Documentation and architectural baseline ✅
 - **Objectives:** Requirements, architecture, security, UI/UX, testing, deployment baselines.
-- **Deliverables:** 60+ documents, RTM (114 IDs), 8 ADRs, Stage 0 report.
+- **Deliverables:** 50+ documents, RTM (114 IDs), 8 ADRs, Stage 0 report.
 - **DB/BE/FE:** none (design only).
 - **Security:** threat model, RBAC matrix, privacy/classification.
 - **Tests:** inventory planned (121 cases); none executed (no code).
 - **Acceptance/Exit:** validation passes; no code/deploy; report submitted.
 - **Risks:** documentation drift — mitigated by traceability and change control.
 
-### Stage 1A — Workspace and standards
-- **Objectives:** pnpm monorepo, TypeScript strict, lint/format, test runners.
-- **Requirements:** NFR-019.
-- **Deliverables:** workspace config, package skeletons (honest, empty), tooling, CI skeleton.
-- **DB/BE/FE:** scaffolding only.
-- **Security:** secret-scan config, dependency policy.
-- **Tests:** runner smoke tests.
-- **Exit:** install/lint/typecheck/tests green.
-- **Risks:** over-scaffolding — avoid fake functionality.
+### Stage 1A — Workspace and development foundation ✅
+- **Objectives:** pnpm monorepo, strict TypeScript, toolchain, package skeletons,
+  web/API/worker foundations, shared packages, tests.
+- **Requirements:** NFR-019 partial (local Git); infrastructure readiness for later stages.
+- **Deliverables:** `apps/{web,api,worker}`, `packages/{shared,validation,config,ui,database}`,
+  root scripts, ESLint/Prettier/EditorConfig, `.env.example`, tests, docs.
+- **DB/BE/FE:** Prisma tooling only (no models); health/readiness API; branded landing.
+- **Security:** restricted CORS, headers, config validation, request IDs, safe logs,
+  secret scan, dependency audit.
+- **Tests:** 33 unit/API, 2 integration, 5 E2E (all passing).
+- **Exit:** `pnpm verify` equivalent checks green; report. ✅
+- **Risks:** Node 26/Prisma support (advisory); Nest 12 ESM (resolved by Nest 11).
 
-### Stage 1B — Docker dev environment and CI
+### Stage 1B — Docker development environment and CI
 - **Objectives:** reproducible stack + CI gates.
 - **Requirements:** NFR-016/017/020/021/022/024/027/031.
 - **Deliverables:** dev/test compose, internal networks, healthchecks, CI/security workflows.
@@ -154,7 +153,15 @@ FR-075 is modeled in 3C and fully wired in 5A. FR-061/069 appear in both 6 and 7
 - **Tests:** TC-DENT-001/002/005.
 - **Risks:** timezone errors.
 
+### Stage 5A — Services and pricing
+- **Requirements:** FR-037–042, FR-073/075/081.
+- **Deliverables:** catalog, categories, durations, fees, branch pricing/availability.
+- **Tests:** TC-SVC-001…005.
+- **Exit:** price/eligibility resolution correct before scheduling begins.
+- **Risks:** price drift — snapshot on invoices.
+
 ### Stage 4A — Scheduling engine
+- **Depends on:** 5A (services/pricing/eligibility) and 3C (dentist schedules).
 - **Requirements:** FR-013, FR-021–028, NFR-013.
 - **Deliverables:** availability, holds, exclusion constraint, calendar, reassignment.
 - **Tests:** TC-APPT-001…005/008, TC-DENT-003/004/006.
@@ -172,12 +179,6 @@ FR-075 is modeled in 3C and fully wired in 5A. FR-061/069 appear in both 6 and 7
 - **Deliverables:** fee recording/deduction/refunds, reschedule/cancel, expiry worker.
 - **Tests:** TC-RES-003…010.
 - **Risks:** double application — unique constraint.
-
-### Stage 5A — Services and pricing
-- **Requirements:** FR-037–042, FR-073/075/081.
-- **Deliverables:** catalog, categories, durations, fees, branch pricing/availability.
-- **Tests:** TC-SVC-001…005.
-- **Risks:** price drift — snapshot.
 
 ### Stage 5B — Billing
 - **Requirements:** FR-043/044/046/049.
@@ -233,8 +234,8 @@ FR-075 is modeled in 3C and fully wired in 5A. FR-061/069 appear in both 6 and 7
 | Milestone | Stages | Outcome |
 | --- | --- | --- |
 | Foundation | 0–2C | Secure, branded, deployable skeleton |
-| Clinic core | 3A–4C | Branches, patients, dentists, scheduling, reservations |
-| Revenue | 5A–6 | Services, billing, payments, HMO |
+| Clinic core | 3A–3C, 5A–4C | Branches, patients, dentists, services, scheduling, reservations |
+| Revenue | 5B–6 | Billing, payments, HMO |
 | Insight | 7 | Reporting |
 | Release | 9–11 | Validated, staged, production |
 

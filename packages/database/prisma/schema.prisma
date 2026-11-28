@@ -1,0 +1,16 @@
+// ADCMS Prisma schema foundation.
+//
+// Stage 1A intentionally defines NO business models and NO migrations.
+// Identity, branch, patient, scheduling, billing and HMO models are introduced
+// in the authorized stages defined in docs/development/IMPLEMENTATION-PLAN.md
+// (starting with Stage 2A). Do not add speculative models here.
+//
+// Prisma 7: the datasource URL lives in prisma.config.ts, not in this file.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}

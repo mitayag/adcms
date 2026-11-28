@@ -18,6 +18,32 @@ only in the environment/secret store.
 
 ---
 
+## 1.1 Implemented configuration (Stage 1A)
+
+The safe template is [`.env.example`](../../.env.example). Actual variables read by
+the implemented foundation:
+
+| Variable | Default | Secret | Used by |
+| --- | --- | --- | --- |
+| `NODE_ENV` | `development` | No | Web, API, worker |
+| `APP_NAME` | Alejandrino Dental Clinic Management System | No | API/config |
+| `APP_VERSION` | `0.1.0` | No | API/config/worker |
+| `APP_TIMEZONE` | `Asia/Manila` | No | API/config/worker |
+| `LOG_LEVEL` | `info` | No | API/worker logging |
+| `API_PORT` | `4000` | No | API |
+| `WEB_PORT` | `3000` | No | Web |
+| `CORS_ORIGINS` | `http://localhost:3000` | No | API CORS (comma-separated) |
+| `DATABASE_URL` | unset | Yes | Reserved for Stage 2A (optional now) |
+| `REDIS_URL` | unset | Yes | Reserved for jobs (optional now) |
+
+- Validation is performed by `@adcms/validation` (`serverEnvSchema`) and fails fast
+  on invalid values. Future `DATABASE_URL`/`REDIS_URL` are optional and never block
+  Stage 1A startup.
+- Browser code imports only `@adcms/config` (public constants). Server code imports
+  `@adcms/config/server`; Next.js client bundles never receive server env values.
+- `APP_VERSION` is non-secret foundation version `0.1.0`; target release is `1.0.0`.
+- No `.env` file is committed; copy `.env.example` locally only if needed.
+
 ## 2. Environments
 
 | Environment | Purpose | Data | Secrets |
@@ -129,6 +155,9 @@ Defaults seeded for development are **not approved policy**.
 
 ## 7. What is NOT configured yet
 
-- No live environment files, secrets, TLS certificates or DNS.
-- No production values exist; all paths and names are design targets.
-- Domain (OQ-033) and hosting location (OQ-034) are unresolved.
+- No database or Redis connection is created; readiness accurately reports
+  `not_configured` in Stage 1A.
+- No live production environment files, secrets, TLS certificates, DNS, containers
+  or CI/CD secrets.
+- Domain (OQ-033) and hosting location (OQ-034) remain unresolved.
+- Docker/infrastructure environment files are Stage 1B+.

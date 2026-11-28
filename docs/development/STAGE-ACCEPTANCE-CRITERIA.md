@@ -8,6 +8,9 @@ A stage is accepted only when **all** criteria are met with recorded evidence, t
 completion report is written, and the owner authorizes the next stage. Tests must be
 executed (not merely planned), and results reported honestly.
 
+**Revised order (Stage 1A):** 3A → 3B → 3C → 5A → 4A → 4B → 4C → 5B → 5C.
+Services/pricing precede scheduling so eligibility and prices exist before booking.
+
 ---
 
 ## Stage 0 — Documentation baseline ✅
@@ -28,16 +31,19 @@ executed (not merely planned), and results reported honestly.
 
 ---
 
-## Stage 1A — Workspace and standards
+## Stage 1A — Workspace and standards ✅
 
-- [ ] pnpm workspace builds; TypeScript strict config active.
-- [ ] ESLint/Prettier configured; lint and format clean.
-- [ ] Package skeletons exist without fake functionality.
-- [ ] Test runners (Jest/Vitest) execute a smoke test.
-- [ ] CI skeleton validates format/lint/typecheck/tests.
-- [ ] Docs validation script runs.
-- [ ] No secrets; `.env.example` only.
-- **Evidence:** commands + outputs; report.
+- [x] pnpm workspace builds; TypeScript strict config active.
+- [x] ESLint/Prettier configured; lint and format clean.
+- [x] Package skeletons exist without fake functionality.
+- [x] Test runners (Jest/Vitest) execute real tests (33 unit/API).
+- [x] CI skeleton validates format/lint/typecheck/tests (Stage 1B activates it).
+- [x] Docs validation + secret-scan scripts run.
+- [x] No secrets; `.env.example` only.
+- [x] Integration tests (2) and E2E smoke tests (5) pass.
+- [x] Web, API and worker production builds pass.
+- **Evidence:** `docs/reports/STAGE-1A-COMPLETION-REPORT.md`,
+  `docs/evidence/stage-1a/`.
 
 ## Stage 1B — Docker dev env and CI
 

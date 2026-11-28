@@ -1,0 +1,12 @@
+ADCMS branding checksum verification (Stage 1A)
+Algorithm: SHA-256
+
+Original assets (preserved):
+  296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0  assets/branding/clinic-logo.png
+  469fe9b9e163c407ddf4556392a6d5b4f710bb542250ddb0af65d2d31912a0c4  assets/branding/clinic-logo.jpg
+
+Served copy (web public asset):
+  296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0  apps/web/public/branding/clinic-logo.png
+  Match: YES
+
+The original assets were not modified or regenerated.

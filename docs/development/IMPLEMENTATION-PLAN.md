@@ -8,6 +8,16 @@ Stages are sequential. Each stage ends with a completion report and stops for ex
 owner authorization. Requirements listed are the primary scope; see the RTM for exact
 mapping.
 
+### Revised execution order (Stage 1A decision)
+
+Dental services and pricing (5A) are implemented **before** the scheduling engine
+(4A) and reservation workflow (4B/4C), so service eligibility and prices exist before
+appointments are created:
+
+`3A → 3B → 3C → 5A → 4A → 4B → 4C → 5B → 5C`
+
+Stage identifiers and requirement IDs are unchanged. The roadmap reflects this order.
+
 ---
 
 ## Stage 0 — Documentation and architectural baseline ✅ COMPLETE
@@ -20,24 +30,26 @@ mapping.
 
 ---
 
-## Stage 1A — Repository structure, monorepo and development standards
+## Stage 1A — Repository structure, monorepo and development standards ✅ COMPLETE
 
 - **Objectives:** Create the pnpm workspace and toolchain so later stages build on a
   consistent foundation.
 - **Dependencies:** Stage 0.
 - **Requirements:** NFR-019; supports all later work.
-- **Deliverables:** `pnpm-workspace.yaml`, root `package.json`, TypeScript base config,
-  ESLint/Prettier, shared tsconfig, `apps/*` and `packages/*` package skeletons with
-  **empty, honest** modules (no fake features), test runners configured, CI skeleton
-  files (not deploying), docs validation script.
-- **Database:** none.
-- **Backend/Frontend:** project scaffolding only; no domain behavior.
-- **Security:** secret-scan config, dependency policy, editorconfig.
-- **Tests:** toolchain smoke tests (e.g., a trivial unit test per package) proving the
-  runners work; no fabricated feature tests.
-- **Acceptance:** `pnpm install`, lint, typecheck and tests run green locally.
-- **Risks:** over-scaffolding; avoid empty files that imply functionality.
-- **Exit criteria:** Workspace builds and validates; report submitted.
+- **Deliverables (actual):** `pnpm-workspace.yaml`, root scripts, strict TypeScript
+  base config, ESLint/Prettier/EditorConfig, `.nvmrc`/engines, `.env.example`,
+  `packages/{shared,validation,config,ui,database}` and
+  `apps/{web,api,worker}` foundations, tests, docs validation and secret-scan scripts.
+- **Database:** Prisma 7 tooling + model-free schema; no migrations or connection.
+- **Backend/Frontend:** health/readiness API, branded landing page, worker lifecycle;
+  no business behavior.
+- **Security:** restricted CORS, security headers, Zod config validation, request IDs,
+  structured safe logging, secret scan, dependency audit.
+- **Tests (actual):** 33 unit/API, 2 integration, 5 Playwright E2E — all passing.
+- **Acceptance:** install, format, lint, typecheck, tests and builds green.
+- **Risks:** Node 26/Prisma official support (advisory); Nest 12 ESM (resolved with
+  Nest 11 + ADR-009); over-scaffolding (avoided).
+- **Exit criteria:** Workspace builds and validates; report submitted. ✅
 
 ---
 

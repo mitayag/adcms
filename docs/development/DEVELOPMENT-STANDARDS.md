@@ -21,6 +21,49 @@ These standards apply to all human and AI contributors. They are enforced by too
 
 ---
 
+### 1.1 Pinned toolchain (Stage 1A)
+
+| Tool | Version | Constraint / rationale |
+| --- | --- | --- |
+| Node.js | `26.8.1` (`.nvmrc`) | Engines `>=22.12.0 <27`; Vitest 5 requires Node 22.12+ |
+| pnpm | `11.24.0` | `packageManager` field; frozen lockfile |
+| TypeScript | `5.9.3` | `ts-jest` supports `<7`; `@typescript-eslint` supports `<6.1` |
+| Next.js / React | `16.4.6` / `19.3.1` | App Router, Tailwind CSS v4 |
+| NestJS | `11.2.12` | CJS; Nest 12 is ESM-only (ADR-009) |
+| Prisma | `7.10.1` | Stable (not the 8.0 RC); datasource URL in `prisma.config.ts` |
+| Jest / ts-jest | `30.5.2` / `29.4.15` | API/worker; ts-jest supports Jest 29/30 |
+| Vitest | `5.1.2` | Web and packages |
+| Playwright | `1.65.1` | Chromium E2E |
+| ESLint / Prettier | `10.16.0` / `3.10.1` | Flat config |
+| Zod | `4.6.7` | Shared validation |
+
+### 1.2 Commands (must remain accurate)
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev                 # web:3000, api:4000, worker
+pnpm build               # packages, then apps (topological)
+pnpm lint
+pnpm typecheck
+pnpm format / format:check
+pnpm test:unit
+pnpm test:integration
+pnpm test:e2e
+pnpm docs:validate
+pnpm security:secrets
+pnpm security:audit
+pnpm verify
+```
+
+- Packages compile to `dist`; apps resolve workspace packages through their package
+  exports. Build packages before apps/tests.
+- TypeScript uses `module`/`moduleResolution` `Node16` for Node apps/packages and
+  `Bundler` for Next.js.
+- The API dev runner is `nest start --watch` (tsc). Never use `tsx`/esbuild for
+  NestJS: esbuild does not emit decorator metadata and breaks DI.
+- `@typescript-eslint/consistent-type-imports` is intentionally disabled because it
+  can rewrite NestJS DI constructor dependencies as type-only imports.
+
 ## 2. Repository structure and boundaries
 
 - `apps/web` (Next.js), `apps/api` (NestJS), `apps/worker` (BullMQ).

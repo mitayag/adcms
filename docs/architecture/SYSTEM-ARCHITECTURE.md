@@ -71,6 +71,25 @@ Containers are introduced only when their stage needs them (Section 11 of the br
 
 ---
 
+## 3.1 Implemented foundation (Stage 1A)
+
+The repository now contains a working development foundation; production containers
+and business modules are not implemented.
+
+| Component | Implemented | Notes |
+| --- | --- | --- |
+| `apps/web` | Next.js 16 App Router, Tailwind v4, branded landing, `/api/health` | No shell/auth/business screens |
+| `apps/api` | NestJS 11 at `/api/v1`, health/readiness, error envelope, CORS, request IDs, OpenAPI | No business endpoints |
+| `apps/worker` | Validated config, lifecycle, graceful shutdown | No jobs, no Redis connection |
+| `packages/shared` | Identity constants, API types, utilities | Foundation only |
+| `packages/validation` | Zod config schemas | Foundation only |
+| `packages/config` | Public/server config separation | Server entry `@adcms/config/server` |
+| `packages/ui` | Brand tokens + badge | Minimal |
+| `packages/database` | Prisma 7 tooling, model-free schema | No models/migrations |
+
+Readiness endpoint intentionally returns `503`/`ready:false` because PostgreSQL and
+Redis are not configured or connected. See `../reports/STAGE-1A-COMPLETION-REPORT.md`.
+
 ## 4. Module decomposition (API)
 
 Each module owns controllers, services, repositories, DTOs and domain rules. Cross-

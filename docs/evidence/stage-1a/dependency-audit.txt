@@ -1,0 +1,23 @@
+ADCMS Stage 1A dependency audit
+Timestamp: 2026-11-28Z
+Commands:
+  pnpm audit --json
+  pnpm audit --audit-level low
+
+Result:
+  critical: 0
+  high: 0
+  moderate: 2
+  low: 0
+  info: 0
+
+Remediation:
+  High advisory GHSA-7589-6fvf-x4pw (effect <=3.22.0)
+  -> overridden effect to 3.22.5 in pnpm-workspace.yaml; re-audited: high = 0.
+
+Residual (moderate, dev-only):
+  glob     -> Jest / @nestjs/cli transitive; patched 14.0.2 not yet compatible
+  minimatch -> Jest / @nestjs/cli transitive; patched 11.0.1 not yet compatible
+
+Production runtime: no deployed artifacts in Stage 1A; both findings are build/test
+tooling transitive dependencies, not part of the web/API/worker runtime bundles.

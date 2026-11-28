@@ -1,0 +1,18 @@
+ADCMS Stage 1A consolidated verification summary
+Timestamp: 2026-11-28Z
+Command: pnpm install --frozen-lockfile && pnpm verify
+
+frozen install: PASS (lockfile up to date)
+docs:validate: PASS (59/59 artifacts; 114/114 RTM; 37 links, 0 broken)
+security:secrets: PASS (183 files scanned, 0 findings)
+format:check: PASS
+lint: PASS (0 errors, 0 warnings)
+typecheck: PASS (all workspaces)
+test:unit: PASS (33 tests)
+test:integration: PASS (2 tests)
+build: PASS (web, api, worker, packages)
+test:e2e (separate): PASS (5 Chromium tests)
+security:audit (separate): 0 critical, 0 high, 2 moderate dev-only
+prisma:validate (separate): PASS (model-free schema)
+
+verify_exit = 0

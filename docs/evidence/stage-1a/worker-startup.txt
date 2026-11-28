@@ -1,0 +1,5 @@
+ADCMS worker startup evidence (timestamp-normalized)
+Timestamp: 2026-11-28T08:06:49Z
+$ tsx watch src/main.ts
+{"service":"adcms-worker","version":"0.1.0","environment":"development","timezone":"Asia/Manila","registeredJobs":0,"redis":"not_configured","timestamp":"<timestamp>","level":"info","message":"worker.started"}
+{"service":"adcms-worker","version":"0.1.0","environment":"development","note":"No background jobs are registered in Stage 1A.","timestamp":"<timestamp>","level":"info","message":"worker.ready"}

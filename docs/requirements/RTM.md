@@ -134,7 +134,7 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 | NFR-016 | Containerize application components using Docker. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Infrastructure (Docker) | TC-OPS-001 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | NFR-017 | Manage deployments using Docker Compose. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Infrastructure (Compose) | TC-OPS-001, TC-OPS-006 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | NFR-018 | Support deployment on a Linux virtual machine. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | Infrastructure (Linux VM) | TC-OPS-001 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
-| NFR-019 | Maintain source code and documentation in GitHub. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1A | Repository (.github + docs) | TC-OPS-012 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
+| NFR-019 | Maintain source code and documentation in GitHub. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1A | Repository (.github + docs) | TC-OPS-012 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 1A: local Git monorepo + docs; GitHub remote deliberately not created |
 | NFR-020 | Implement automated CI/CD using GitHub Actions. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | .github/workflows | TC-OPS-013 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | NFR-021 | Publish versioned application images to GitHub Container Registry. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | .github/workflows + Docker | TC-OPS-014 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | NFR-022 | Separate development, staging and production environments. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Infrastructure (env config) | TC-OPS-015 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
@@ -152,6 +152,12 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 
 ## Traceability notes
 
+- **Stage 1A (development foundation):** no functional requirement is implemented.
+  NFR-019 is `IN_PROGRESS` because source and documentation are under local Git
+  version control; the GitHub remote is intentionally not created (prohibited in
+  Stage 1A). All other requirement rows remain `NOT_STARTED`. Stage 1A foundation
+  tests are implementation evidence for infrastructure only, not business
+  requirements.
 - Every row maps to at least one test case in `docs/testing/TEST-CASE-INVENTORY.md`.
 - Requirements marked `PROPOSED` (FR-036, FR-076–FR-080) are **not approved for Release 1.0** and
   require scope validation; their target release is intentionally `TBD`.

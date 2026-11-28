@@ -11,8 +11,11 @@
 
 This SDD describes how the ADCMS modular monolith is structured internally: packages,
 module boundaries, request lifecycle, cross-cutting concerns, domain services and the
-design patterns used to enforce clinic rules. It guides implementation in later stages
-and is not itself an implementation.
+design patterns used to enforce clinic rules. It guides implementation in later stages.
+
+**Stage 1A status:** the workspace, web/API/worker foundations and shared packages
+(config, validation, shared, ui, database tooling) are implemented. Only the health
+API surface exists; no domain modules, models, auth or business endpoints are present.
 
 ---
 
@@ -28,6 +31,7 @@ adcms/
 │   ├── database/   # Prisma schema, client, migrations, seeds (synthetic)
 │   ├── shared/     # Types, enums, constants, result types
 │   ├── validation/ # Zod schemas shared by web and api
+│   ├── config/     # Public vs server-only configuration
 │   └── ui/         # Design-system components (shadcn-based)
 ├── infrastructure/ # Docker, Nginx, backup, monitoring
 ├── scripts/        # install/deploy/update/backup/restore/rollback/healthcheck

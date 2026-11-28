@@ -1,0 +1,27 @@
+{
+  "name": "@adcms/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ADCMS Prisma tooling and database package (schema foundation only)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "prisma"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prisma:validate": "prisma validate",
+    "prisma:format": "prisma format"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  }
+}

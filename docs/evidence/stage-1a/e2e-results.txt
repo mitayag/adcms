@@ -1,0 +1,15 @@
+ADCMS Stage 1A Playwright E2E results
+Timestamp: 2026-11-28T08:03Z (UTC)
+Command: pnpm test:e2e
+Browser: Chromium 159.0.8154.6 (Playwright 1.65.1)
+Base URL: http://127.0.0.1:3000
+API URL: http://127.0.0.1:4000
+
+PASS  web health endpoint reports liveness
+PASS  API health endpoint reports liveness with restricted CORS
+PASS  API readiness does not claim unconfigured dependencies are ready
+PASS  landing page renders clinic identity and the original logo
+PASS  landing page has no critical layout overflow at mobile width
+
+Result: 5 passed / 5 total (0 failed, 0 skipped)
+Evidence: landing-desktop.png (1440x1000), landing-mobile.png (375x1700)
