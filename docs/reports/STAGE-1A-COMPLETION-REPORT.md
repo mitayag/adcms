@@ -327,7 +327,7 @@ alternative text. Evidence: `docs/evidence/stage-1a/branding-checksums.txt`.
 
 ## 20. Modified file summary
 
-Approximately **133 changed/added paths**, grouped as:
+**134 changed/added paths**, grouped as:
 
 | Area | Paths |
 | --- | --- |
@@ -345,12 +345,12 @@ remote deployment configuration are tracked. Exact list: `git show --stat <commi
 
 ## 21. Git commit reference
 
-- Stage 1A commit message:
+- **Stage 1A baseline commit:** `2bb0af1` (full hash
+  `2bb0af1deea4f1c1f4f121f0908889f8a46b95ba`), message:
   `feat: establish ADCMS Stage 1A monorepo and development foundation`
 - The commit is local only. No remote was created and nothing was pushed.
-- The hash is reported in the terminal summary and recorded via `git log -1`; a small
-  follow-up documentation commit records the hash in this report (the baseline hash
-  remains stable).
+- This hash was recorded in a small follow-up documentation commit so the baseline
+  hash remains stable.
 
 ---
 
