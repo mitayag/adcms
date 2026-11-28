@@ -53,27 +53,30 @@ Stage identifiers and requirement IDs are unchanged. The roadmap reflects this o
 
 ---
 
-## Stage 1B — Docker development environment and CI
+## Stage 1B — Docker, PostgreSQL/Redis, GitHub and CI foundation ✅ LOCAL COMPLETE (remote blocked)
 
-- **Objectives:** Reproducible local stack and automated CI gates.
+- **Objectives:** reproducible container stack, Node/Prisma remediation, container
+  security, CI/GitHub foundation.
 - **Dependencies:** 1A.
 - **Requirements:** NFR-016, NFR-017, NFR-020, NFR-021, NFR-022, NFR-024, NFR-027,
-  NFR-031 (CI parts).
-- **Deliverables:** `infrastructure/docker/docker-compose.dev.yml`,
-  `docker-compose.test.yml`; PostgreSQL/Redis services with internal networks; health
-  checks; non-root app images; `.env.example`; GitHub Actions `ci.yml` and
-  `security.yml` (validation only, no deploy); GHCR build on tags (design).
-- **Database:** containerized PostgreSQL, no app schema yet.
-- **Backend/Frontend:** containerized dev boot, no domain behavior.
-- **Security:** secret scanning, dependency scanning, container scanning, no public DB/
-  Redis ports, secrets via env.
-- **Tests:** TC-OPS-001, TC-OPS-006, TC-OPS-007, TC-OPS-008, TC-OPS-012, TC-OPS-013,
-  TC-OPS-014, TC-OPS-015.
-- **Acceptance:** stack starts healthy; failing lint/test breaks CI.
-- **Risks:** CI cost/time; pin actions and cache.
-- **Exit criteria:** CI green; compose startup verified; report.
-
----
+  NFR-031; partial NFR-018/019/030/033.
+- **Deliverables (actual):** Node 24.22.3; multi-stage web/API/worker + dev images;
+  Compose base/development/test/production-like; PostgreSQL 17.12; Redis 7.4.12;
+  Nginx proxy; real readiness probes; worker health; scripts; Trivy/SBOM; CI/security/
+  release workflows; ADR-010/011 and deployment/security docs.
+- **Database:** empty PostgreSQL, UTF8/C.UTF-8, UTC, `btree_gist`; **no business tables
+  or migrations**.
+- **Backend/Frontend/Worker:** container runtime only; worker has no jobs.
+- **Security:** non-root, read-only FS, cap drop, no Docker socket, no DB/Redis ports,
+  required secrets, clean image scans, gitleaks/actionlint.
+- **Tests:** 40 unit/API, 2 integration, 5 host E2E, 5 container E2E; Docker smoke,
+  outage/recovery, persistence, non-root, isolation, graceful shutdown; linux/amd64
+  builds executed under emulation.
+- **Acceptance:** all local Docker/security/application gates pass.
+- **Blocked:** GitHub push, Actions execution and GHCR publication because
+  `mitayag/adcms` exists as a public repository; explicit owner authorization required.
+- **Exit criteria:** local implementation/report complete; remote integration reported
+  blocked. Do not proceed to Stage 2A without authorization.
 
 ## Stage 2A — Database foundation and migration framework
 

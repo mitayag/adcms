@@ -2,7 +2,7 @@ import { loadEnvFile, loadServerConfig } from '@adcms/config/server';
 import { createWorkerLogger } from './logger';
 import { WorkerApp } from './worker-app';
 
-function bootstrap(): void {
+async function bootstrap(): Promise<void> {
   loadEnvFile();
 
   let config;
@@ -25,16 +25,25 @@ function bootstrap(): void {
   const worker = new WorkerApp(config, logger);
 
   const shutdown = (signal: string): void => {
-    worker.stop(signal);
-    process.exitCode = 0;
+    void worker
+      .stop(signal)
+      .catch((error: unknown) => {
+        logger.event('error', 'worker.shutdown_failed', {
+          error: error instanceof Error ? error.message : String(error),
+        });
+      })
+      .finally(() => {
+        process.exitCode = 0;
+      });
   };
   process.on('SIGTERM', () => shutdown('SIGTERM'));
   process.on('SIGINT', () => shutdown('SIGINT'));
 
-  worker.start();
+  await worker.start();
   logger.event('info', 'worker.ready', {
-    note: 'No background jobs are registered in Stage 1A.',
+    note: 'No background jobs are registered in Stage 1B; readiness is intentionally false.',
+    health: `http://${config.workerHealthHost}:${worker.healthPort}/health`,
   });
 }
 
-bootstrap();
+void bootstrap();

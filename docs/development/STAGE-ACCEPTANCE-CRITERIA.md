@@ -45,16 +45,39 @@ Services/pricing precede scheduling so eligibility and prices exist before booki
 - **Evidence:** `docs/reports/STAGE-1A-COMPLETION-REPORT.md`,
   `docs/evidence/stage-1a/`.
 
-## Stage 1B — Docker dev env and CI
+## Stage 1B — Docker environment and CI
 
-- [ ] `docker compose` dev/test stacks start; health checks pass.
-- [ ] PostgreSQL/Redis not publicly exposed.
-- [ ] Data persists across container recreation.
-- [ ] CI runs gates; failing lint/type/test fails the pipeline.
-- [ ] Secret/dependency/container scans run.
-- [ ] GHCR build design verified (no production deploy).
-- **Evidence:** compose ps/health output; CI run; report.
-- **Tests:** TC-OPS-001/006/007/008/012/013/014/015.
+### Locally complete ✅
+
+- [x] Node 24.22.3 LTS pinned and compatible with Prisma 7.
+- [x] Frozen install, docs validation, format, lint, typecheck, 40 unit/API,
+  2 integration, 5 host E2E, builds and Prisma validation pass.
+- [x] Compose configs (base/dev/test/production-like) validate.
+- [x] Web/API/worker images build; linux/amd64 images also build and run.
+- [x] Non-root UID/GID 1001, read-only FS, cap drop, no Docker socket.
+- [x] PostgreSQL/Redis internal-only; no published DB/Redis ports.
+- [x] API readiness uses real DB/Redis probes; outage degrades readiness, liveness stays.
+- [x] Worker health reports lifecycle and Redis connectivity; job processing never
+  claimed; `/ready` is 503 with zero jobs.
+- [x] Persistence across container restarts verified; volumes are not backups.
+- [x] Containerized Playwright E2E passes (5 tests).
+- [x] Graceful shutdown exit code 0 for web/API/worker.
+- [x] Trivy image scans 0 at all severities; Dockerfile config scan 0; SBOMs generated.
+- [x] Dependency audit 0 high/critical; `--prod` 0 findings.
+- [x] Missing required secrets fail Compose interpolation.
+- [x] CI/security/release workflows pass actionlint locally.
+- **Evidence:** `docs/reports/STAGE-1B-COMPLETION-REPORT.md`,
+  `docs/evidence/stage-1b/`.
+
+### Blocked ⛔
+
+- [ ] GitHub private repository established and Stage 1B pushed.
+- [ ] GitHub Actions executed and green.
+- [ ] GHCR images published with verified digests.
+- **Reason:** existing `mitayag/adcms` is public and empty; explicit owner authorization
+  is required to change visibility/push. No remote, Actions run or GHCR image exists.
+- **Not performed:** VM/staging/production deployment, TLS, backups, migrations,
+  rollback, production secrets.
 
 ## Stage 2A — Database foundation
 

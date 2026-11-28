@@ -25,12 +25,13 @@ These standards apply to all human and AI contributors. They are enforced by too
 
 | Tool | Version | Constraint / rationale |
 | --- | --- | --- |
-| Node.js | `26.8.1` (`.nvmrc`) | Engines `>=22.12.0 <27`; Vitest 5 requires Node 22.12+ |
+| Node.js | `24.22.3` (`.nvmrc`) | Engines `>=24.0.0 <25`; Prisma 7-compatible |
 | pnpm | `11.24.0` | `packageManager` field; frozen lockfile |
 | TypeScript | `5.9.3` | `ts-jest` supports `<7`; `@typescript-eslint` supports `<6.1` |
 | Next.js / React | `16.4.6` / `19.3.1` | App Router, Tailwind CSS v4 |
 | NestJS | `11.2.12` | CJS; Nest 12 is ESM-only (ADR-009) |
 | Prisma | `7.10.1` | Stable (not the 8.0 RC); datasource URL in `prisma.config.ts` |
+| PostgreSQL / Redis | `17.12` / `7.4.12` | Pinned container images, internal network only |
 | Jest / ts-jest | `30.5.2` / `29.4.15` | API/worker; ts-jest supports Jest 29/30 |
 | Vitest | `5.1.2` | Web and packages |
 | Playwright | `1.65.1` | Chromium E2E |
@@ -53,6 +54,10 @@ pnpm docs:validate
 pnpm security:secrets
 pnpm security:audit
 pnpm verify
+scripts/docker-build.sh
+scripts/test-docker.sh
+scripts/container-scan.sh
+scripts/dev-up.sh / scripts/dev-down.sh
 ```
 
 - Packages compile to `dist`; apps resolve workspace packages through their package
@@ -63,6 +68,21 @@ pnpm verify
   NestJS: esbuild does not emit decorator metadata and breaks DI.
 - `@typescript-eslint/consistent-type-imports` is intentionally disabled because it
   can rewrite NestJS DI constructor dependencies as type-only imports.
+
+### 1.3 Container conventions
+
+- Multi-stage builds; pinned base image tags + digests.
+- Runtime non-root (`1001:1001`), read-only root filesystem, `cap_drop: ALL`,
+  `no-new-privileges`, no Docker socket, no host networking.
+- Do not publish PostgreSQL/Redis ports. Only the proxy is public in production-like
+  mode; dev/test health ports are loopback-only.
+- Docker healthchecks use **liveness**, not readiness; readiness reports dependency
+  state and must not trigger restart loops.
+- Never use `latest` for released images; never embed secrets in images, build args,
+  Compose files, or logs.
+- Rebuild and rescan images after base/dependency changes; SBOMs are evidence.
+- `scripts/test-docker.sh` is the mandatory local container suite before accepting a
+  container change.
 
 ## 2. Repository structure and boundaries
 

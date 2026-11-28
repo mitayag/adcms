@@ -9,21 +9,33 @@ test('web health endpoint reports liveness', async ({ request }) => {
   expect(JSON.stringify(body)).not.toContain('DATABASE_URL');
 });
 
+const apiBaseUrl = process.env.API_BASE_URL ?? 'http://127.0.0.1:4200';
+const webOrigin = process.env.E2E_WEB_ORIGIN ?? 'http://127.0.0.1:3200';
+
 test('API health endpoint reports liveness with restricted CORS', async ({ request }) => {
-  const response = await request.get('http://127.0.0.1:4000/api/v1/health', {
-    headers: { Origin: 'http://127.0.0.1:3000' },
+  const response = await request.get(`${apiBaseUrl}/api/v1/health`, {
+    headers: { Origin: webOrigin },
   });
   expect(response.status()).toBe(200);
   const body = await response.json();
   expect(body.status).toBe('ok');
   expect(body.app).toBe('adcms-api');
-  expect(response.headers()['access-control-allow-origin']).toBe('http://127.0.0.1:3000');
+  expect(response.headers()['access-control-allow-origin']).toBe(webOrigin);
 });
 
-test('API readiness does not claim unconfigured dependencies are ready', async ({ request }) => {
-  const response = await request.get('http://127.0.0.1:4000/api/v1/health/ready');
-  expect(response.status()).toBe(503);
+test('API readiness reflects actual configured dependencies', async ({ request }) => {
+  const expectReady = process.env.E2E_EXPECT_READY === '1';
+  const response = await request.get(`${apiBaseUrl}/api/v1/health/ready`);
   const body = await response.json();
-  expect(body.ready).toBe(false);
-  expect(body.dependencies.database.status).toBe('not_configured');
+
+  if (expectReady) {
+    expect(response.status()).toBe(200);
+    expect(body.ready).toBe(true);
+    expect(body.dependencies.database.status).toBe('up');
+    expect(body.dependencies.redis.status).toBe('up');
+  } else {
+    expect(response.status()).toBe(503);
+    expect(body.ready).toBe(false);
+    expect(body.dependencies.database.status).toBe('not_configured');
+  }
 });

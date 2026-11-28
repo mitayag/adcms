@@ -10,6 +10,22 @@
 
 ---
 
+## 0. Stage 1B implemented local procedures
+
+- Build: `scripts/docker-build.sh` (Node 24.22.3; images `adcms-*:0.1.0-stage1b`).
+- Development: `scripts/dev-up.sh` / `scripts/dev-down.sh` (3300/4300/4310).
+- Isolated test: `scripts/test-docker.sh` (smoke, outage/recovery, persistence, E2E,
+  graceful shutdown, scoped cleanup).
+- Production-like local: `compose.yaml` + `compose.production.yaml` (proxy 8080;
+  PostgreSQL/Redis internal only).
+- Scans/SBOM: `scripts/container-scan.sh`.
+- Runtime: Node `24.22.3`; PostgreSQL `17.12`; Redis `7.4.12`.
+
+These are **local** validations. No VM, DNS, TLS certificate, production secret,
+staging/production deployment, backup/restore or migration job was created. The
+production procedures below remain future-stage designs. GitHub remote/CI/GHCR is
+blocked because `mitayag/adcms` is public; see `GITHUB-REPOSITORY-SETUP.md`.
+
 ## 1. Prerequisites
 
 - Ubuntu Server 24.04 LTS VM (initial assumption: 4 vCPU / 8 GB / 150 GB SSD).

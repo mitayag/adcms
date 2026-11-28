@@ -1,0 +1,61 @@
+# syntax=docker/dockerfile:1.7
+ARG NODE_RUNTIME_IMAGE="node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5"
+ARG NODE_IMAGE="node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530"
+
+FROM ${NODE_IMAGE} AS base
+ENV CI=true \
+    PNPM_HOME=/pnpm \
+    PATH=/pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates openssl python3 make g++ \
+ && rm -rf /var/lib/apt/lists/* \
+ && npm install --global pnpm@11.24.0 --no-audit --no-fund
+WORKDIR /app
+
+FROM base AS deps
+COPY pnpm-workspace.yaml pnpm-lock.yaml package.json tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/
+COPY packages/validation/package.json packages/validation/
+COPY packages/config/package.json packages/config/
+COPY packages/ui/package.json packages/ui/
+COPY packages/database/package.json packages/database/
+COPY apps/worker/package.json apps/worker/
+RUN --mount=type=cache,id=adcms-pnpm-store,target=/pnpm/store \
+    pnpm install --frozen-lockfile --store-dir=/pnpm/store
+
+FROM deps AS build-worker
+COPY packages ./packages
+COPY infrastructure/docker/entrypoint.sh ./infrastructure/docker/entrypoint.sh
+COPY apps/worker ./apps/worker
+RUN pnpm build:packages \
+ && pnpm --filter @adcms/worker build \
+ && pnpm --filter @adcms/worker deploy --legacy --prod /out/worker \
+ && rm -rf /out/worker/src /out/worker/jest.config.cjs /out/worker/tsconfig.json /out/worker/tsconfig.build.json
+
+FROM ${NODE_RUNTIME_IMAGE} AS runtime-worker
+ARG APP_VERSION="0.1.0-stage1b"
+ARG GIT_COMMIT="unknown"
+LABEL org.opencontainers.image.title="ADCMS Worker" \
+      org.opencontainers.image.description="Alejandrino Dental Clinic Management System background worker" \
+      org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.revision="${GIT_COMMIT}" \
+      org.opencontainers.image.licenses="Proprietary" \
+      org.opencontainers.image.vendor="Alejandrino Dental Clinic"
+ENV NODE_ENV=production \
+    APP_VERSION="${APP_VERSION}" \
+    WORKER_HEALTH_PORT=4100 \
+    WORKER_HEALTH_HOST=0.0.0.0
+RUN apk upgrade --no-cache \
+ && apk add --no-cache ca-certificates \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+ && addgroup -S -g 1001 adcms \
+ && adduser -S -D -H -u 1001 -G adcms adcms
+WORKDIR /app
+COPY --from=build-worker --chown=adcms:adcms /out/worker ./
+COPY --from=build-worker --chmod=0755 /app/infrastructure/docker/entrypoint.sh /usr/local/bin/adcms-entrypoint
+USER 1001:1001
+EXPOSE 4100
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=5 \
+  CMD node -e "fetch('http://127.0.0.1:4100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+ENTRYPOINT ["/usr/local/bin/adcms-entrypoint"]
+CMD ["node", "dist/main.js"]

@@ -1,8 +1,12 @@
 # Backup and Restore Plan
 
 **Project:** ADCMS
-**Status:** Design baseline (Stage 0). **No backups have been created; no scripts
-implemented.**
+**Status:** Design baseline; **Stage 1B did not implement backups**. No backups or restore drills exist yet.
+
+> **Stage 1B note:** PostgreSQL/Redis persistent volumes were verified across container
+> restarts. Persistent volumes are **not backups**: they do not protect against host
+> loss, corruption, ransomware or accidental deletion, and no encrypted off-site copy or
+> restore drill has been performed. Backup/restore scripts remain future work (Stage 11).
 **Related:** `DISASTER-RECOVERY-PLAN.md`, `ENVIRONMENT-CONFIGURATION.md`, NFR-009/010/028, OQ-035/036
 
 ---

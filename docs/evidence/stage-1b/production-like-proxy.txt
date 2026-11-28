@@ -1,0 +1,44 @@
+ADCMS Stage 1B production-like proxy verification
+Timestamp: 2026-11-28T09:13:16Z
+/ -> 200
+/api/health -> 200
+/api/v1/health -> 200
+/api/v1/health/ready -> 200
+/api/v1/docs-json -> 200
+/healthz -> 200
+--- Security headers ---
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cross-Origin-Opener-Policy: same-origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+--- API headers through proxy (no X-Powered-By expected) ---
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+x-request-id: 8df954fedb38ec90c5041ff0020d02f4
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: X-Request-Id
+--- CORS allowed origin ---
+Access-Control-Allow-Origin: http://localhost:8080
+Access-Control-Allow-Credentials: true
+Access-Control-Expose-Headers: X-Request-Id
+--- Logo checksum ---
+296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0  -
+--- Published ports ---
+api none
+postgres none
+proxy 8080:80,8080:80
+redis none
+web none
+worker none
+--- Runtime UIDs ---
+web uid=1001
+api uid=1001
+worker uid=1001
+--- API readiness body ---
+{"status":"ok","ready":true,"app":"adcms-api","version":"0.1.0-stage1b","timestamp":"2026-11-28T09:13:16.951Z","dependencies":{"database":{"configured":true,"status":"up"},"redis":{"configured":true,"status":"up"}}}

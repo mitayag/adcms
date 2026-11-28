@@ -1,7 +1,7 @@
 # Dependency Inventory
 
 **Project:** ADCMS
-**Stage:** 1A (development foundation)
+**Stage:** 1B (container and CI foundation)
 **Lockfile:** `pnpm-lock.yaml` (all versions exact; `pnpm install --frozen-lockfile`)
 **Related:** `../decisions/ADR-009-DEVELOPMENT-TOOLCHAIN.md`, `LOCAL-DEVELOPMENT-GUIDE.md`
 
@@ -14,7 +14,7 @@ dependencies) and locked in `pnpm-lock.yaml`. Workspace packages use `workspace:
 
 | Package | Version | Purpose |
 | --- | --- | --- |
-| Node.js | `26.8.1` | Runtime (`.nvmrc`; engines `>=22.12.0 <27`) |
+| Node.js | `24.22.3` | Runtime (`.nvmrc`; engines `>=24.0.0 <25`); Prisma 7-compatible |
 | pnpm | `11.24.0` | Package manager (`packageManager`) |
 | TypeScript | `5.9.3` | Strict type checking / compilation |
 | ESLint | `10.16.0` | Linting (flat config) |
@@ -62,6 +62,8 @@ them by package name.
 | `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` | `11.2.12` | NestJS CJS runtime |
 | `@nestjs/swagger` | `11.4.8` | OpenAPI foundation |
 | `swagger-ui-express` | `5.0.1` | Swagger UI |
+| `pg` | `8.23.1` | Real PostgreSQL readiness probe (`SELECT 1`) |
+| `ioredis` | `6.1.0` | Real Redis readiness/health probe (`PING`) |
 | `reflect-metadata` | `0.2.2` | Decorator metadata runtime |
 | `rxjs` | `7.8.2` | Nest peer |
 | `class-validator` / `class-transformer` | `0.15.1` / `0.5.1` | Nest/Swagger peers (Zod is the project validator) |
@@ -75,12 +77,14 @@ them by package name.
 | `@types/jest` | `30.0.0` | Jest types |
 | `@types/supertest` | `7.2.1` | Supertest types |
 | `@types/swagger-ui-express` | `4.1.8` | Swagger UI types |
+| `@types/pg` | `8.23.1` | PostgreSQL driver types |
 
 ### `@adcms/worker`
 
 | Package | Version | Purpose |
 | --- | --- | --- |
 | `@adcms/config`, `@adcms/shared` | workspace | Config/identity |
+| `ioredis` | `6.1.0` | Redis connectivity health probe |
 | `tsx` | `4.23.15` | Dev runner (no decorators used) |
 | `jest` / `ts-jest` | `30.5.2` / `29.4.15` | Worker tests |
 | `@types/jest` | `30.0.0` | Jest types |
@@ -105,6 +109,8 @@ The Prisma CLI is used only to validate/format the model-free schema.
 | Dependency | Resolution | Reason |
 | --- | --- | --- |
 | `effect` | overridden to `3.22.5` | Remediate high advisory GHSA-7589-6fvf-x4pw in `prisma > @prisma/config` |
+| Container base images | Node 24.22.3 (bookworm-slim builder / alpine3.24 runtime), PostgreSQL 17.12, Redis 7.4.12, Nginx 1.31.10 | Pinned by digest; see ADR-010/011 |
+| Scan/build tools | Trivy 0.76.2, Gitleaks 8.30.1, actionlint 1.7.12 | Pinned image digests / local validation |
 | `glob` | `10.5.0` (transitive, dev) | Moderate advisory; patched 14.0.2 not compatible with Jest/Nest CLI yet |
 | `minimatch` | transitive (dev) | Moderate advisory; patched 11.0.1 may break `glob`/Jest; deferred |
 | Build scripts | allow-list | Only `esbuild`, `prisma`, `@prisma/engines`, `@parcel/watcher` run; `@scarf/scarf` denied |
@@ -114,30 +120,27 @@ from `package.json`).
 
 ---
 
-## 4. Dependency audit (actual, 2026-11-28)
+## 4. Dependency audit (actual, Stage 1B)
 
-Command: `pnpm audit --json` (network available).
+Commands: `pnpm audit --json` and `pnpm audit --prod --json` under Node 24.22.3.
 
-| Severity | Count | Notes |
-| --- | --- | --- |
-| Critical | 0 | — |
-| High | 0 | Fixed by `effect` override |
-| Moderate | 2 | `glob`, `minimatch` — dev-only via Jest/Nest CLI |
-| Low | 0 | — |
-| Info | 0 | — |
+| Graph | Critical | High | Moderate | Low | Info |
+| --- | --- | --- | --- | --- | --- |
+| Full | 0 | 0 | 2 | 0 | 0 |
+| Production (`--prod`) | 0 | 0 | 0 | 0 | 0 |
 
-Remediation performed: `effect` override `3.22.5`; Prisma schema re-validated after
-the override. The two moderate findings are not in production runtime bundles and do
-not affect deployed artifacts in Stage 1A (there are no artifacts deployed). They are
-tracked in `../RISK-REGISTER.md` (R-07) and must be re-evaluated at each stage.
+The two moderate findings (`glob`, `minimatch`) are dev-only via Jest/Nest CLI. The high
+`effect` advisory remains remediated by the `effect@3.22.5` override. Prisma schema was
+re-validated after the override.
 
 ---
 
 ## 5. Update policy
 
 - No `latest` ranges; versions are exact and lockfile-enforced.
-- Security patches: apply patch/minor updates, run `pnpm verify`, `pnpm test:e2e` and
-  `pnpm security:audit`, then update this inventory and the changelog.
+- Security patches: apply patch/minor updates, run `pnpm verify`, `pnpm test:e2e`,
+  `scripts/test-docker.sh`, `scripts/container-scan.sh` and `pnpm security:audit`, then
+  update this inventory and the changelog.
 - TypeScript major (7) and Nest major (12) require an ADR and toolchain compatibility
   review (ts-jest, decorator metadata, ESM, Jest).
 - Prisma major/RC upgrades require an ADR; do not adopt prereleases without approval.

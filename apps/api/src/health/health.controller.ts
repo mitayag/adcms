@@ -1,10 +1,11 @@
-import { Controller, Get, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Res } from '@nestjs/common';
 import {
   ApiOkResponse,
   ApiOperation,
   ApiServiceUnavailableResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import type { Response } from 'express';
 import type { LivenessPayload, ReadinessPayload } from '@adcms/shared';
 import { HealthService } from './health.service';
 
@@ -21,10 +22,14 @@ export class HealthController {
   }
 
   @Get('ready')
-  @HttpCode(HttpStatus.SERVICE_UNAVAILABLE)
-  @ApiOperation({ summary: 'Application readiness (not ready until dependencies are implemented)' })
-  @ApiServiceUnavailableResponse({ description: 'Dependencies are not configured or connected.' })
-  readiness(): ReadinessPayload {
-    return this.health.readiness();
+  @ApiOperation({ summary: 'Application readiness based on real dependency probes' })
+  @ApiOkResponse({ description: 'Required configured dependencies are reachable.' })
+  @ApiServiceUnavailableResponse({
+    description: 'A required dependency is unavailable or unconfigured.',
+  })
+  async readiness(@Res({ passthrough: true }) response: Response): Promise<ReadinessPayload> {
+    const payload = await this.health.readiness();
+    response.status(payload.ready ? 200 : 503);
+    return payload;
   }
 }

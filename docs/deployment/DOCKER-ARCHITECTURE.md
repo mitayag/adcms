@@ -1,175 +1,141 @@
 # Docker Architecture
 
 **Project:** ADCMS
-**Status:** Design baseline (Stage 0). **No containers, images or infrastructure were
-created or run.**
-**Related:** `DEPLOYMENT-GUIDE.md`, `CI-CD-DESIGN.md`, ADR-004, `../architecture/SYSTEM-ARCHITECTURE.md`
+**Stage:** 1B — implemented locally
+**Status:** Development/test/production-like stacks validated; **no VM deployment**
+**Related:** `LOCAL-DOCKER-GUIDE.md`, `CI-CD-DESIGN.md`, ADR-004, ADR-010, ADR-011
 
 ---
 
-## 1. Target topology
-
-A single Linux VM (Ubuntu Server 24.04 LTS) runs Docker Compose. Only the reverse proxy
-exposes public ports; the database and Redis are on an internal network.
+## 1. Runtime topology
 
 ```mermaid
 flowchart TB
-    I[Internet] -->|443/80| PX[adcms-proxy<br/>Nginx + TLS]
-    PX --> WEB[adcms-web]
-    PX --> API[adcms-api]
-    WEB --> API
-    API --> DB[(adcms-db)]
-    API --> RD[(adcms-redis)]
-    API --> ST[(uploads volume)]
-    WK[adcms-worker] --> DB
-    WK --> RD
-    WK --> ST
-    MG[adcms-migrate<br/>one-shot] --> DB
-    BK[adcms-backup<br/>scheduled] --> DB
-    BK --> ST
-    BK --> OFF[(encrypted off-site)]
+    U[Local browser] -->|8080 HTTP| PX[adcms-proxy<br/>Nginx]
+    PX -->|/| WEB[adcms-web<br/>Next.js standalone]
+    PX -->|/api/v1/*| API[adcms-api<br/>NestJS]
+    PX -->|/api/health| WEB
+    API --> DB[(adcms-postgres<br/>17.12)]
+    API --> RD[(adcms-redis<br/>7.4.12)]
+    WK[adcms-worker] --> RD
+    WK -->|health 4100 internal| WK
+    WEB -->|edge network| API
 ```
 
-### Networks
+Only the proxy publishes a port (production-like). PostgreSQL and Redis are on an
+internal Docker network with **no published ports**. The worker is internal-only in
+production-like mode; development/test publish only its health port on loopback.
+
+---
+
+## 2. Images
+
+| Image | Dockerfile | Build base | Runtime base | User | Size |
+| --- | --- | --- | --- | --- | --- |
+| `adcms-web:0.1.0-stage1b` | `infrastructure/docker/Dockerfile.web` | Node 24.22.3 bookworm-slim | Node 24.22.3 alpine3.24 | 1001:1001 | ~305 MB |
+| `adcms-api:0.1.0-stage1b` | `Dockerfile.api` | Node 24.22.3 bookworm-slim | Node 24.22.3 alpine3.24 | 1001:1001 | ~354 MB |
+| `adcms-worker:0.1.0-stage1b` | `Dockerfile.worker` | Node 24.22.3 bookworm-slim | Node 24.22.3 alpine3.24 | 1001:1001 | ~261 MB |
+| `adcms-dev-*:dev` | `Dockerfile.dev` | Node 24.22.3 bookworm-slim | same | 1000:1000 | dev-only |
+
+- Build stages install pnpm 11.24.0 and use `pnpm install --frozen-lockfile`.
+- Runtime stages remove npm/npx/corepack and apply `apk upgrade`; final Trivy scans show
+  **0 vulnerabilities at all severities**.
+- Runtime images include OCI labels (title, description, version, revision, license,
+  vendor) and a PID-1 signal-forwarding entrypoint.
+- Web uses Next.js `standalone` output (enabled only for Docker builds) plus static and
+  public assets (including the preserved logo).
+- API/worker use `pnpm deploy --legacy --prod` staging and exclude source, tests,
+  tsconfig and dev dependencies.
+- No secrets, `.env` files or Git tokens are copied into images.
+
+---
+
+## 3. Compose strategy
+
+| File | Purpose |
+| --- | --- |
+| `compose.yaml` | Base services, networks, volumes, healthchecks, resource limits, required env |
+| `compose.development.yaml` | Dev image, source mounts, loopback 3300/4300/4310 |
+| `compose.test.yaml` | Isolated test stack, loopback 3100/4100/4110 |
+| `compose.production.yaml` | Prebuilt images + Nginx proxy on 8080; no source mounts |
+
+- Development and test publish loopback-only ports.
+- Production-like publishes only the proxy.
+- PostgreSQL/Redis never publish ports.
+- Required variables (`POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`,
+  `REDIS_PASSWORD`) fail interpolation when missing; no insecure fallback.
+- App containers: `read_only: true`, `/tmp` tmpfs, `cap_drop: ALL`,
+  `no-new-privileges`, `init: true`, `stop_grace_period: 20s`, resource limits.
+- Healthchecks use liveness for restart decisions; readiness is separate.
+
+---
+
+## 4. Networks and volumes
 
 | Network | Members | Exposure |
 | --- | --- | --- |
-| `edge` | proxy, web, api | proxy publishes 80/443 |
-| `internal` | api, worker, db, redis, migrate, backup | `internal: true`; no external access |
-| `storage` (optional) | api, worker, backup | volume-only, if separating |
+| `edge` | proxy, web, API (dev/test: worker health) | only proxy publishes |
+| `internal` (`internal: true`) | PostgreSQL, Redis, API, worker | no external access |
 
-- Database and Redis have **no published ports** (NFR-017).
-- Only the proxy is internet-facing.
-
-### Volumes
-
-| Volume | Contents | Backup |
+| Volume | Purpose | Backup? |
 | --- | --- | --- |
-| `adcms_pgdata` | PostgreSQL data | Yes (pg_dump + physical snapshot) |
-| `adcms_redisdata` | Redis persistence (optional) | No (ephemeral jobs) |
-| `adcms_uploads` | Protected patient documents | Yes |
-| `adcms_backups` | Local staging of backups | Replicated off-site |
+| `postgres-data` | PostgreSQL data | Not a backup; future backup/DR |
+| `redis-data` | Redis AOF | Not a backup; job queue is reconstructible |
 
-Data survives container recreation (NFR-024).
-
----
-
-## 2. Containers
-
-| Container | Image | User | Purpose | Healthcheck |
-| --- | --- | --- | --- | --- |
-| `adcms-web` | built from `apps/web` | non-root | Next.js UI | HTTP `/` or health route |
-| `adcms-api` | built from `apps/api` | non-root | NestJS API | `GET /api/v1/health/ready` |
-| `adcms-worker` | built from `apps/worker` | non-root | BullMQ jobs | process/heartbeat check |
-| `adcms-db` | `postgres:16` (pinned digest) | postgres | Database | `pg_isready` |
-| `adcms-redis` | `redis:7` (pinned digest) | redis | Job queue | `redis-cli ping` |
-| `adcms-migrate` | API image | non-root | One-shot `prisma migrate deploy` | exit code |
-| `adcms-backup` | backup image | non-root | Scheduled dump + uploads archive | exit code/manifest |
-| `adcms-proxy` | `nginx` (pinned digest) | root→worker | TLS/routing (optional if external proxy) | HTTP check |
-
-Containers are introduced only in the stage that needs them.
+Persistence was verified across container restarts with synthetic markers. This does
+**not** establish backup, restore, RPO or RTO capability.
 
 ---
 
-## 3. Compose configurations
+## 5. Health model
 
-| File | Purpose | Notes |
+| Service | Liveness | Readiness |
 | --- | --- | --- |
-| `infrastructure/docker/docker-compose.dev.yml` | Local development | Hot reload, dev DB, exposed dev ports on localhost only, synthetic data |
-| `docker-compose.test.yml` | CI/integration tests | Ephemeral DB, real PostgreSQL for constraint tests, no public exposure |
-| `docker-compose.staging.yml` | Staging | Production-like, TLS, restricted access, synthetic data |
-| `docker-compose.prod.yml` | Production | TLS, internal DB/Redis, resource limits, restart policies, secrets |
+| Web | `/api/health` | No dependency claims |
+| API | `/api/v1/health` | `/api/v1/health/ready` — real `SELECT 1` + Redis `PING` |
+| Worker | `/health` (4100 internal) | `/ready` — always 503; `jobProcessingReady:false`, `registeredJobs:0`; Redis status separate |
 
-All files pin image tags/digests. No `latest` in staging/production.
-
----
-
-## 4. Production hardening
-
-- **Non-root** application containers; read-only root filesystem where feasible;
-  `no-new-privileges`.
-- **Restart policies:** `unless-stopped` for long-running services.
-- **Resource limits:** CPU/memory for each service; DB tuned separately.
-- **Healthchecks** and readiness probes; dependent `depends_on` with conditions.
-- **Secrets** injected via environment/secret files from `/etc/adcms/` (mode 0600) or a
-  secret store; never baked into images.
-- **Logging:** structured JSON to stdout with rotation (`json-file` max-size/max-file)
-  or a log driver; no PHI/secrets.
-- **Migrations** run as a one-shot job before app rollout, not on app startup.
-- **Backups** run on a schedule and write encrypted archives off-site.
-- **Time** synchronized via NTP; container timezone UTC with app display in Asia/Manila.
-- **No public DB/Redis**; no Docker socket mounted into app containers.
+- Database/Redis outage: API liveness 200, readiness 503; recovery restores readiness.
+- Compose healthchecks target liveness, so dependency outages do not cause restart loops.
+- Readiness does not establish business schema readiness.
 
 ---
 
-## 5. Image strategy
+## 6. PostgreSQL
 
-- Multi-stage builds; production images contain only runtime artifacts.
-- One image per app (web, api, worker may share a base or be separate).
-- Images tagged with semantic version and commit SHA; pushed to GHCR.
-- Production references immutable digests (NFR-021/025).
-- Vulnerability scan before publication (NFR-031).
-
----
-
-## 6. Host directories (production)
-
-| Path | Purpose | Owner/permissions |
-| --- | --- | --- |
-| `/opt/adcms/` | Compose files, deployment metadata | deploy user; 0750 |
-| `/etc/adcms/` | Environment/secret files | root:adcms; 0640/0600 |
-| `/var/lib/adcms/` | Persistent app data | adcms; 0750 |
-| `/var/lib/adcms/uploads/` | Patient documents | adcms; 0700 |
-| `/var/backups/adcms/` | Local backup staging | adcms; 0700 |
-
-These are **planned**; nothing is provisioned in Stage 0.
+- Image `postgres:17.12-bookworm` pinned by digest.
+- UTF8 / `C.UTF-8`, UTC server timezone, `btree_gist` extension.
+- Empty application database prepared for Stage 2A.
+- **No business tables, no migrations, no patient data.**
+- Internal network only; no host port; persistent volume.
+- ADR-011 documents the version rationale.
 
 ---
 
-## 7. Initial sizing (assumption, not verified capacity)
+## 7. Redis
 
-| Resource | Initial assumption |
-| --- | --- |
-| vCPU | 4 |
-| RAM | 8 GB |
-| Disk | 150 GB SSD |
-| OS | Ubuntu Server 24.04 LTS |
-
-Sizing must be validated with load/performance testing before production; it is an
-architectural assumption, not a capacity guarantee.
+- Image `redis:7.4.12-bookworm` pinned by digest; BSD-licensed 7.4 line.
+- Password authentication; AOF persistence; internal network; no host port.
+- Real `PING` probe. No BullMQ queues/jobs exist in Stage 1B.
+- Worker readiness never claims job processing.
 
 ---
 
-## 8. Compose skeleton (illustrative, not active)
+## 8. Reverse proxy
 
-```yaml
-# Illustrative only. Not created/run in Stage 0.
-services:
-  db:
-    image: postgres:16@sha256:<pinned>
-    networks: [internal]
-    volumes: [adcms_pgdata:/var/lib/postgresql/data]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-  redis:
-    image: redis:7@sha256:<pinned>
-    networks: [internal]
-    command: ["redis-server", "--appendonly", "no"]
-  api:
-    build: { context: ../.., dockerfile: apps/api/Dockerfile }
-    networks: [edge, internal]
-    depends_on:
-      db: { condition: service_healthy }
-      redis: { condition: service_started }
-    env_file: [/etc/adcms/api.env]
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/v1/health/ready"]
-    read_only: true
-    security_opt: ["no-new-privileges:true"]
-```
+- Nginx `1.31.10-alpine` pinned by digest.
+- `/` → web; `/api/v1/` → API; `/api/health` → web; `/healthz` → proxy health.
+- Security headers and `X-Request-Id` forwarding.
+- TLS is **not** configured locally; production TLS termination is future work.
 
-Values (images, ports, limits) are finalized in Stage 1B/11.
+---
+
+## 9. Environment limitations
+
+- Host is macOS arm64; native arm64 and linux/amd64 images were built and executed under
+  emulation. No ARM64-only claim is made.
+- No production Linux VM, DNS, TLS, external proxy, monitoring or backup was provisioned.
+- Host port 3000 was occupied by an unrelated service; ADCMS uses configurable ports.
+- Prisma on Alpine/musl must be validated at Stage 2A; Prisma is not in the Stage 1B
+  runtime image.
+- Docker Desktop is used locally; production Linux Docker behavior is not fully verified.

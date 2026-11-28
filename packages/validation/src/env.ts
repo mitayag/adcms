@@ -36,6 +36,8 @@ export const serverEnvSchema = z.object({
   API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   WEB_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   CORS_ORIGINS: csvOrigins,
+  WORKER_HEALTH_PORT: z.coerce.number().int().min(0).max(65535).default(4100),
+  WORKER_HEALTH_HOST: z.string().min(1).default('127.0.0.1'),
   DATABASE_URL: optionalUrl,
   REDIS_URL: optionalUrl,
 });

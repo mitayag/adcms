@@ -44,6 +44,54 @@ the implemented foundation:
 - `APP_VERSION` is non-secret foundation version `0.1.0`; target release is `1.0.0`.
 - No `.env` file is committed; copy `.env.example` locally only if needed.
 
+## 1.2 Docker environment configuration (Stage 1B)
+
+Safe templates:
+
+| File | Purpose |
+| --- | --- |
+| `.env.development.example` | Docker development stack (loopback 3300/4300/4310) |
+| `.env.test.example` | Isolated test stack (loopback 3100/4100/4110) |
+| `.env.production.example` | Production-like local stack + proxy 8080 |
+
+Required Docker variables (Compose fails if absent; no insecure fallback):
+
+| Variable | Secret | Purpose |
+| --- | --- | --- |
+| `POSTGRES_USER` | No | Database user |
+| `POSTGRES_PASSWORD` | **Yes** | Database password |
+| `POSTGRES_DB` | No | Database name |
+| `REDIS_PASSWORD` | **Yes** | Redis authentication |
+| `ADCMS_IMAGE_PREFIX` | No | `adcms` locally or `ghcr.io/OWNER/adcms` when authorized |
+| `ADCMS_IMAGE_TAG` | No | e.g. `0.1.0-stage1b` |
+| `APP_VERSION` | No | `0.1.0-stage1b` |
+| `APP_TIMEZONE` | No | `Asia/Manila` |
+| `LOG_LEVEL` | No | `info`/`debug` |
+| `PUBLIC_ORIGIN` | No | Production-like CORS origin (e.g. `http://localhost:8080`) |
+| `PROXY_PORT` | No | Production-like proxy host port (default 8080) |
+
+`DATABASE_URL` and `REDIS_URL` are constructed inside Compose from the required values;
+they are not committed. Passwords containing URL-reserved characters must be
+URL-encoded or replaced with URL-safe generated values.
+
+Docker secrets rules:
+
+- `.env` files are ignored by Git; only `.example` templates are tracked.
+- Test scripts generate random synthetic credentials in a mode-600 temp file.
+- No secrets in Dockerfiles, build args, image layers, logs, Compose files, workflows or
+  evidence.
+- Production should use a secret store or Docker secret files in a future stage.
+
+Docker ports:
+
+| Environment | Web | API | Worker health | Proxy | DB/Redis |
+| --- | --- | --- | --- | --- | --- |
+| Development | 127.0.0.1:3300 | 127.0.0.1:4300 | 127.0.0.1:4310 | — | none |
+| Test | 127.0.0.1:3100 | 127.0.0.1:4100 | 127.0.0.1:4110 | — | none |
+| Production-like | — | — | — | 8080 | none |
+
+Node runtime is `24.22.3`; see ADR-010.
+
 ## 2. Environments
 
 | Environment | Purpose | Data | Secrets |

@@ -14,12 +14,12 @@ marked as future.
 
 | Tool | Version | Verify |
 | --- | --- | --- |
-| Node.js | `26.8.1` pinned in `.nvmrc`; engines `>=22.12.0 <27` | `node -v` |
+| Node.js | `24.22.3` pinned in `.nvmrc`; engines `>=24.0.0 <25` | `node -v` |
 | pnpm | `11.24.0` pinned via `packageManager` | `pnpm -v` |
 | Git | 2.x | `git --version` |
 | Chromium (Playwright) | Installed by `pnpm exec playwright install chromium` | `pnpm exec playwright --version` |
 
-Docker is **not** required in Stage 1A. A database is **not** required.
+Docker is optional for host-only development and required for the Docker workflows. A local PostgreSQL/Redis is not required for host-only unit/build work.
 
 ---
 
@@ -54,6 +54,8 @@ startup and fail fast on invalid values.
 | `LOG_LEVEL` | `info` | API/worker structured logs |
 | `APP_TIMEZONE` | `Asia/Manila` | Display/policy time zone |
 | `DATABASE_URL` | unset | Reserved for Stage 2A; optional now |
+| `WORKER_HEALTH_PORT` | `4100` | Worker health server |
+| `WORKER_HEALTH_HOST` | `127.0.0.1` | Worker health bind (containers set `0.0.0.0`) |
 | `REDIS_URL` | unset | Reserved for jobs; optional now |
 
 **Never** put server secrets in `NEXT_PUBLIC_*` variables. Browser code imports only
@@ -120,7 +122,7 @@ pnpm lint              # ESLint (flat config)
 pnpm typecheck         # strict TypeScript, all workspaces
 pnpm test:unit         # Jest (API/worker) + Vitest (web/packages)
 pnpm test:integration  # workspace package resolution
-pnpm test:e2e          # builds apps, starts web+API, runs Chromium tests
+pnpm test:e2e          # builds apps, starts web:3200 + API:4200, runs Chromium
 pnpm docs:validate     # artifact/requirement/RTM/link checks
 pnpm security:secrets  # secret scan over tracked files
 pnpm security:audit    # dependency audit
@@ -158,8 +160,8 @@ Start production builds locally with `pnpm --filter @adcms/web start` and
 | Workspace resolution | Vitest | `tests/integration` |
 | Browser smoke/responsive | Playwright | `tests/e2e` |
 
-All tests use synthetic data only. Stage 1A tests cover foundation behavior; business
-tests are planned in `../testing/TEST-CASE-INVENTORY.md` for later stages.
+All tests use synthetic data only. Stage 1A/1B tests cover foundation and container
+behavior; business tests are planned in `../testing/TEST-CASE-INVENTORY.md`.
 
 ---
 
@@ -171,13 +173,29 @@ tests are planned in `../testing/TEST-CASE-INVENTORY.md` for later stages.
 | Nest DI error: `argument Function at index [0]` / dependency undefined | API was started with `tsx`/esbuild or a class was imported as `import type`; use `nest start --watch` and runtime imports for injected classes |
 | `Cannot find module '@adcms/config/server'` | Packages not built or `moduleResolution` not `Node16`; run `pnpm build:packages`, do not switch to legacy `Node` resolution |
 | Vitest JSX parse error | Ensure `apps/web/vitest.config.mts` uses `@vitejs/plugin-react` |
+| Docker web EACCES `.next` | Dev overlay must reset base tmpfs and run as UID 1000 |
+| Docker worker health unreachable | Dev/test overlays attach worker to edge for the loopback health port |
 | `prisma validate` complains about datasource `url` | Prisma 7 uses `packages/database/prisma.config.ts`; set `DATABASE_URL` in the environment |
-| Prisma preinstall prints Node support notice | Node 26 is newer than Prisma 7.10.1's listed matrix; validation works, but Stage 2A must confirm support (pin Node 24 or upgrade Prisma) |
+| Prisma Node support | Resolved: Node 24.22.3 is within Prisma 7.10.1's supported range |
 | Playwright: executable not found | `pnpm exec playwright install chromium` |
 | `pnpm format:check` fails after editing docs | Docs are intentionally ignored by Prettier; format code only |
 | Frozen install fails after dependency change | Run `pnpm install`, review `pnpm-lock.yaml`, commit it |
 
 ---
+
+## 9.1 Docker workflows
+
+```bash
+cp .env.development.example .env.development   # dev-only values; never commit
+scripts/dev-up.sh                               # web 3300, API 4300, worker 4310
+scripts/dev-down.sh
+scripts/docker-build.sh
+scripts/test-docker.sh                          # isolated test + smoke + outage + persistence + E2E
+scripts/container-scan.sh
+```
+
+See [Local Docker Guide](../deployment/LOCAL-DOCKER-GUIDE.md). Production-like local
+proxy runs on `http://localhost:8080`; it is not a production deployment.
 
 ## 10. Evidence
 

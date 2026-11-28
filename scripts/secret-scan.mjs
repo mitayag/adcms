@@ -57,7 +57,19 @@ for (const file of files) {
     continue;
   }
   for (const pattern of patterns) {
-    if (pattern.re.test(text)) findings.push(`${file}: possible ${pattern.name}`);
+    const match = text.match(pattern.re);
+    if (!match) continue;
+    const hit = match[0];
+    // Ignore template expressions, documentation regex examples and placeholders.
+    if (
+      hit.includes('$') ||
+      hit.includes('{') ||
+      hit.includes('[') ||
+      hit.includes('<') ||
+      /CHANGE_ME|change_me|example|placeholder/i.test(hit)
+    )
+      continue;
+    findings.push(`${file}: possible ${pattern.name}`);
   }
 }
 

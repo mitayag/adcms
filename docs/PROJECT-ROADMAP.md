@@ -2,7 +2,7 @@
 
 **Project:** ADCMS
 **Target release:** 1.0.0
-**Status:** Stage 1A complete; Stage 1B awaits authorization
+**Status:** Stage 1B locally complete; GitHub remote blocked; Stage 2A awaits authorization
 **Related:** `../development/IMPLEMENTATION-PLAN.md` (full per-stage detail), `PROJECT-STATUS.md`, `../requirements/RTM.md`
 
 Every stage ends with a report and stops for explicit owner authorization. Full
@@ -20,7 +20,7 @@ dentist eligibility exist before appointments are created.
 | --- | --- | --- | --- | --- | --- |
 | 1 | 0 | Documentation & architecture baseline ✅ | — | All (baseline) | Validation passes; no code |
 | 2 | 1A | Workspace, toolchain, standards ✅ | 0 | NFR-019 (partial) | Builds/lint/tests green |
-| 3 | 1B | Docker dev env & CI | 1A | NFR-016/017/020/021/022/024/027/031 | Stack healthy; CI gates |
+| 3 | 1B | Docker, Compose, GitHub/CI foundation ✅ (remote blocked) | 1A | NFR-016/017/020/021/022/024/027/031 | Stack tested; CI prepared; remote blocked |
 | 4 | 2A | Database foundation & migrations | 1B | FR-002, NFR-026 | Migrations + rollback |
 | 5 | 2B | Auth, RBAC, audit | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass |
 | 6 | 2C | Branding, shell, navigation | 2B | FR-001/072, NFR-012 | Accessible responsive shell |
@@ -101,16 +101,24 @@ in 5A.
 - **Exit:** `pnpm verify` equivalent checks green; report. ✅
 - **Risks:** Node 26/Prisma support (advisory); Nest 12 ESM (resolved by Nest 11).
 
-### Stage 1B — Docker development environment and CI
-- **Objectives:** reproducible stack + CI gates.
-- **Requirements:** NFR-016/017/020/021/022/024/027/031.
-- **Deliverables:** dev/test compose, internal networks, healthchecks, CI/security workflows.
-- **DB:** containerized PostgreSQL, no app schema.
-- **BE/FE:** container boot only.
-- **Security:** no public DB/Redis, secret scanning, scans.
-- **Tests:** TC-OPS-001/006/007/008/012–015.
-- **Exit:** stack healthy; failing checks fail CI.
-- **Risks:** CI cost — cache/pin.
+### Stage 1B — Docker, PostgreSQL/Redis, GitHub and CI foundation ✅ (local; remote blocked)
+- **Objectives:** reproducible container stack, runtime remediation, container security,
+  GitHub/CI foundation.
+- **Requirements:** NFR-016/017/020/021/022/024/027/031 (partial), NFR-018/019/030/033
+  in progress.
+- **Deliverables:** Node 24.22.3; multi-stage web/API/worker images; Compose base +
+  development/test/production-like; PostgreSQL 17.12 + Redis 7.4.12; Nginx proxy; real
+  readiness probes; worker health; Trivy/SBOM; CI/security/release workflows.
+- **DB:** containerized empty PostgreSQL with `btree_gist`; no business tables or
+  migrations.
+- **BE/FE:** container runtime only; no new business behavior.
+- **Security:** non-root, read-only FS, cap drop, no Docker socket, no DB/Redis ports,
+  clean scans, required secrets, gitleaks/actionlint locally.
+- **Tests:** Docker smoke, outage/recovery, persistence, non-root, isolation, E2E,
+  graceful shutdown; 40 unit/API, 2 integration, 5 Playwright.
+- **Exit:** local stack passes; **GitHub push/Actions/GHCR blocked by public repo**.
+- **Risks:** Prisma/Alpine compatibility at 2A; remote authorization; image rebuild/scan
+  discipline.
 
 ### Stage 2A — Database foundation
 - **Objectives:** Prisma schema/migrations and identity/branch foundations.

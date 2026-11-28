@@ -12,24 +12,26 @@ A centralized, secure, responsive, web-based dental clinic management system sup
 
 | Field | Value |
 | --- | --- |
-| Current stage | **Stage 1A — Repository, Monorepo and Development Foundation (complete)** |
+| Current stage | **Stage 1B — Docker Environment, GitHub and CI/CD Foundation (locally complete; GitHub remote blocked)** |
 | Release target | `1.0.0` |
 | Requirements baseline | `0.3` |
-| Implementation status | **Foundation only** — no business modules, auth, database models or deployment |
+| Implementation status | **Infrastructure foundation** — no business modules, auth, database models or deployment |
 | Architecture | Modular monolith (Next.js + NestJS + PostgreSQL) |
-| Deployment | Docker Compose planned for later stages (not implemented) |
-| Repository | `adcms` (local Git only; no remote created) |
-| Runtime | Node.js `26.8.1` (`.nvmrc`), pnpm `11.24.0` |
+| Deployment | Docker Compose dev/test/production-like validated locally; no VM deployment |
+| Repository | Local Git only; GitHub remote **blocked** (existing `mitayag/adcms` is public) |
+| Runtime | Node.js `24.22.3` (`.nvmrc`), pnpm `11.24.0` |
 | Currency / time zone | PHP / Asia/Manila |
 
 > Stage 0 established requirements, architecture, database, security and deployment
-> documentation. Stage 1A adds a working pnpm monorepo, Next.js web foundation,
-> NestJS API foundation, worker foundation, shared packages, pinned toolchain, and
-> automated tests. **No business modules, authentication, database models,
-> migrations, containers, remote repositories, or deployments exist.**
+> documentation. Stage 1A added the pnpm monorepo and application foundations. Stage 1B
+> adds multi-stage Docker images, Compose development/test/production-like environments,
+> PostgreSQL/Redis with real readiness probes, container security scans/SBOMs, and
+> CI/security/GHCR workflows. **No business modules, authentication, database models,
+> migrations, remote push, image publication, or VM deployment exist.**
 >
 > Reports: [Stage 0](docs/reports/STAGE-0-COMPLETION-REPORT.md) ·
-> [Stage 1A](docs/reports/STAGE-1A-COMPLETION-REPORT.md)
+> [Stage 1A](docs/reports/STAGE-1A-COMPLETION-REPORT.md) ·
+> [Stage 1B](docs/reports/STAGE-1B-COMPLETION-REPORT.md)
 
 ---
 
@@ -62,10 +64,10 @@ and must not be regenerated or replaced.
 | Requirements | [SRS](docs/requirements/SRS.md) · [RTM](docs/requirements/RTM.md) · [Business Rules](docs/requirements/BUSINESS-RULES.md) · [Open Questions](docs/requirements/OPEN-QUESTIONS.md) |
 | Architecture | [System Architecture](docs/architecture/SYSTEM-ARCHITECTURE.md) · [SDD](docs/architecture/SDD.md) · [Database Design](docs/architecture/DATABASE-DESIGN.md) · [API Design](docs/architecture/API-DESIGN.md) |
 | UI/UX | [UI/UX Specification](docs/design/UI-UX-SPECIFICATION.md) · [Wireframes](docs/design/WORKFLOW-WIREFRAMES.md) · [Branding](docs/design/BRANDING-GUIDELINES.md) |
-| Security | [Security Requirements](docs/security/SECURITY-REQUIREMENTS.md) · [Threat Model](docs/security/THREAT-MODEL.md) · [RBAC Matrix](docs/security/RBAC-MATRIX.md) · [Data Privacy](docs/security/DATA-PRIVACY.md) |
+| Security | [Security Requirements](docs/security/SECURITY-REQUIREMENTS.md) · [Threat Model](docs/security/THREAT-MODEL.md) · [RBAC Matrix](docs/security/RBAC-MATRIX.md) · [Container Security](docs/security/CONTAINER-SECURITY-BASELINE.md) |
 | Development | [Local Development Guide](docs/development/LOCAL-DEVELOPMENT-GUIDE.md) · [Implementation Plan](docs/development/IMPLEMENTATION-PLAN.md) · [Standards](docs/development/DEVELOPMENT-STANDARDS.md) · [Dependency Inventory](docs/development/DEPENDENCY-INVENTORY.md) |
 | Testing | [Testing Strategy](docs/testing/TESTING-STRATEGY.md) · [Test Case Inventory](docs/testing/TEST-CASE-INVENTORY.md) |
-| Deployment | [Docker Architecture](docs/deployment/DOCKER-ARCHITECTURE.md) · [Deployment Guide](docs/deployment/DEPLOYMENT-GUIDE.md) · [CI/CD Design](docs/deployment/CI-CD-DESIGN.md) · [Backup/Restore](docs/deployment/BACKUP-RESTORE-PLAN.md) |
+| Deployment | [Docker Architecture](docs/deployment/DOCKER-ARCHITECTURE.md) · [Local Docker Guide](docs/deployment/LOCAL-DOCKER-GUIDE.md) · [CI/CD Design](docs/deployment/CI-CD-DESIGN.md) · [GitHub Setup](docs/deployment/GITHUB-REPOSITORY-SETUP.md) · [Registry Guide](docs/deployment/CONTAINER-REGISTRY-GUIDE.md) · [Backup/Restore](docs/deployment/BACKUP-RESTORE-PLAN.md) |
 | Decisions | [ADR index](docs/decisions/) |
 | Project management | [Status](docs/PROJECT-STATUS.md) · [Roadmap](docs/PROJECT-ROADMAP.md) · [Risks](docs/RISK-REGISTER.md) |
 
@@ -128,6 +130,9 @@ foundations; Docker and CI are Stage 1B.
 | `@adcms/config` | Browser-safe and server-only configuration separation | Working |
 | `@adcms/ui` | Brand tokens and a minimal accessible badge | Working |
 | `@adcms/database` | Prisma 7 tooling + model-free schema; no migrations | Foundation only |
+| Docker images | `Dockerfile.web/api/worker/dev`, non-root Alpine runtime, labeled, healthchecked | Built and tested |
+| Compose | Base + development/test/production-like overlays, PostgreSQL 17.12, Redis 7.4.12 | Validated locally |
+| CI workflows | `ci.yml`, `security.yml`, `release.yml` | Local actionlint pass; remote run blocked |
 
 ### Local commands
 
@@ -140,15 +145,23 @@ pnpm typecheck                   # strict TypeScript
 pnpm format:check                # Prettier verification
 pnpm test:unit                   # Jest + Vitest unit/API tests
 pnpm test:integration            # workspace package resolution tests
-pnpm test:e2e                    # Playwright browser smoke tests
+pnpm test:e2e                    # Playwright browser smoke tests (ports 3200/4200)
 pnpm verify                      # docs + secrets + format + lint + types + tests + build
+pnpm security:audit              # dependency audit
+scripts/docker-build.sh          # build web/api/worker images
+scripts/test-docker.sh           # isolated Docker smoke/outage/persistence/E2E
+scripts/container-scan.sh        # Trivy critical/high + SPDX SBOMs
+scripts/dev-up.sh / dev-down.sh  # Docker development stack
 ```
 
-Environment is documented in [`.env.example`](.env.example) and the
-[Local Development Guide](docs/development/LOCAL-DEVELOPMENT-GUIDE.md).
-Default endpoints: web `http://localhost:3000`, web health
+Host development: web `http://localhost:3000`, web health
 `http://localhost:3000/api/health`, API health `http://localhost:4000/api/v1/health`,
-OpenAPI `http://localhost:4000/api/v1/docs`.
+OpenAPI `http://localhost:4000/api/v1/docs` (overridable via `WEB_PORT`/`API_PORT`).
+
+Docker: development `3300/4300/4310`, isolated test `3100/4100/4110`, production-like
+proxy `8080`. See [Local Docker Guide](docs/deployment/LOCAL-DOCKER-GUIDE.md). The
+existing public GitHub repository remains a **blocker** for remote CI/GHCR; see
+[GitHub Setup](docs/deployment/GITHUB-REPOSITORY-SETUP.md).
 
 ## Safety and compliance notes
 

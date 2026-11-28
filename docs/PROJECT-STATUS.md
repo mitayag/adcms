@@ -2,11 +2,11 @@
 
 **Project:** ADCMS
 **As of:** 2026-11-28
-**Current stage:** **Stage 1A — COMPLETE** (awaiting owner authorization for Stage 1B)
-**Last accepted stage:** Stage 0
+**Current stage:** **Stage 1B — local implementation complete; GitHub remote blocked**
+**Last accepted stage:** Stage 1A
 **Release target:** 1.0.0
 **Requirements baseline:** 0.3
-**Foundation version:** 0.1.0
+**Foundation version:** 0.1.0-stage1b
 
 ---
 
@@ -15,92 +15,88 @@
 | Dimension | Status |
 | --- | --- |
 | Documentation baseline (Stage 0) | ✅ Complete |
-| Requirements (81 FR + 33 NFR) | ✅ Defined and traced |
-| Traceability matrix | ✅ 114/114 mapped to planned tests |
-| Monorepo / toolchain | ✅ Implemented and verified |
-| Shared packages | ✅ Implemented (foundation scope) |
-| Web foundation | ✅ Next.js app, landing, health |
-| API foundation | ✅ NestJS health/readiness/OpenAPI/errors |
-| Worker foundation | ✅ Lifecycle, config validation, no jobs |
-| Automated tests | ✅ 33 unit/API + 2 integration + 5 E2E passing |
-| Dependency audit | ✅ 0 critical, 0 high; 2 moderate dev-only |
-| Application business features | ⛔ Not started (by design) |
-| Authentication / RBAC | ⛔ Not started (Stage 2B) |
-| Database models / migrations | ⛔ Not started (Stage 2A) |
-| Docker / CI workflows | ⛔ Not implemented (Stage 1B) |
-| Remote repository / deployment | ⛔ Not performed (prohibited) |
+| Requirements (81 FR + 33 NFR) | ✅ Preserved and traced |
+| Monorepo / application foundations | ✅ Stage 1A |
+| Node.js 24.22.3 / Prisma 7 compatibility | ✅ Resolved and verified |
+| Docker images (web/API/worker/dev) | ✅ Built, non-root, scanned clean |
+| Compose development/test/production-like | ✅ Validated locally |
+| PostgreSQL 17.12 / Redis 7.4.12 | ✅ Pinned; internal; persistence verified |
+| API dependency readiness/outage recovery | ✅ Verified |
+| Worker lifecycle/health (no jobs) | ✅ Verified |
+| Container tests/E2E/graceful shutdown | ✅ Pass |
+| Container vulnerability scan | ✅ 0 at all severities |
+| SBOMs | ✅ SPDX generated |
+| CI/security/release workflows | ✅ Local actionlint pass |
+| GitHub remote push | ⛔ **BLOCKED** (existing repo is public) |
+| GitHub Actions execution | ⛔ **BLOCKED** (no remote) |
+| GHCR publication | ⛔ **BLOCKED** (no private remote) |
+| Business modules / auth / DB models | ⛔ Not started (by design) |
+| VM/staging/production deployment | ⛔ Not performed |
 
 ---
 
-## 2. Completed in Stage 1A
+## 2. Completed in Stage 1B
 
-- Verified Stage 0 baseline (55/55 artifacts, 81 FR, 33 NFR, 114 IDs, 121 test cases,
-  0 broken links, 0 secrets, 0 source files at start).
-- Preserved branding assets and verified checksums.
-- Created pnpm workspace with `apps/web`, `apps/api`, `apps/worker` and packages
-  `shared`, `validation`, `config`, `ui`, `database`.
-- Pinned Node 26.8.1 / pnpm 11.24.0 / TypeScript 5.9.3, Next 16.4.6, React 19.3.1,
-  NestJS 11.2.12, Prisma 7.10.1, Jest 30.5.2, Vitest 5.1.2, Playwright 1.65.1.
-- Implemented the branded responsive Next.js landing page and `/api/health`.
-- Implemented the NestJS API foundation with health/readiness, error envelope,
-  Zod validation foundation, request IDs, structured logging, restricted CORS and
-  OpenAPI.
-- Implemented the worker lifecycle foundation without jobs or Redis.
-- Implemented shared configuration/validation/UI utilities with browser/server
-  separation.
-- Added unit, API, integration and browser tests; captured local smoke and screenshot
+- Node 24 LTS remediation and full regression under Node 24.22.3.
+- Multi-stage Dockerfiles for web, API, worker and development; OCI labels, pinned
+  base images, non-root UID/GID 1001, healthchecks, signal-forwarding entrypoint.
+- Compose base + development/test/production-like overlays; internal data network;
+  no PostgreSQL/Redis public ports; resource limits; Nginx proxy.
+- Real PostgreSQL `SELECT 1` and Redis `PING` readiness probes; liveness/readiness
+  separation; no restart loops on dependency outage.
+- Worker HTTP health with Redis status and explicit `jobProcessingReady:false`.
+- Persistence, outage/recovery, network isolation, public-port, non-root, secret and
+  graceful-shutdown tests.
+- Trivy image scans (0 all severities), Dockerfile config scan (0), SBOM generation,
+  dependency audits (0 high/critical, 0 production).
+- Active CI, security and gated GHCR workflows; actionlint passes.
+- ADR-010, ADR-011, local Docker/GitHub/registry/security docs, Stage 1B report and
   evidence.
-- Added documentation: ADR-009, local development guide, dependency inventory,
-  Stage 1A report; updated README, AGENTS, changelog, roadmap and RTM.
 
 ---
 
-## 3. Test and build results
+## 3. Verification highlights
 
 | Check | Result |
 | --- | --- |
-| Unit/API tests | 33 passed (7 files/suites) |
+| Node 24 unit/API tests | 40 passed |
 | Integration tests | 2 passed |
-| E2E (Playwright Chromium) | 5 passed |
-| Web production build | Pass |
-| API production build | Pass |
-| Worker production build | Pass |
-| Format / lint / typecheck | Pass |
-| Dependency audit | 0 critical, 0 high, 2 moderate (dev-only) |
-| Secret scan | 0 findings |
-| Branding checksums | Match originals |
+| Playwright (host + containers) | 5 + 5 passed |
+| Docker smoke/outage/persistence | Pass |
+| Graceful shutdown (web/API/worker) | Exit code 0 |
+| Image scans (all severities) | 0 findings |
+| Dockerfile config scan | 0 findings |
+| Dependency audit (full / prod) | 0 high/critical; 2 moderate dev-only / 0 |
+| linux/amd64 images | Built and executed under emulation |
+| Branding checksum | Matches original |
 
-Exact commands and outcomes are in
-`reports/STAGE-1A-COMPLETION-REPORT.md`.
+Exact evidence: `evidence/stage-1b/`.
 
 ---
 
-## 4. Known advisories
+## 4. Blockers and advisories
 
-1. **Node 26 vs Prisma support:** Prisma 7.10.1's preinstall notice lists Node
-   20.19+/22.12+/24. Schema validation succeeds on Node 26.8.1, but Stage 2A must
-   confirm Prisma/Node support (pin Node 24 LTS or adopt a Prisma release that
-   officially supports Node 26) before database work.
-2. **Two moderate dev-only audit findings** (`glob`, `minimatch`) are transitive
-   through Jest and the Nest CLI. They are not in production runtime bundles. Revisit
-   when upstream tooling adopts patched versions; do not force incompatible overrides.
-3. **Business policy values** (fees, holds, refunds, retention, RTO/RPO) remain
-   unresolved/configurable; see `requirements/OPEN-QUESTIONS.md`.
-4. **Proposed requirements** FR-036 and FR-076–FR-080 remain unapproved for 1.0.
-5. **Legal/privacy review** (RA 10173) is still required; architecture is not proof.
-6. **NestJS 11 chosen over 12** because Nest 12 is ESM-only and conflicts with the
-   required Jest/CJS toolchain (ADR-009).
+1. **GitHub remote blocked:** `mitayag/adcms` exists but is **public** and empty.
+   Pushing or changing visibility requires explicit owner authorization. See
+   `deployment/GITHUB-REPOSITORY-SETUP.md`. No remote, Actions run or GHCR image exists.
+2. **Stage 2A Prisma/Alpine validation:** runtime images use Alpine (musl). Prisma is not
+   in the Stage 1B runtime image; Stage 2A must verify Prisma musl/OpenSSL support or
+   switch the API runtime to a minimal Debian image with documented exceptions.
+3. **Two moderate dev-only dependencies** (`glob`, `minimatch`) remain through Jest/Nest
+   CLI; production dependency audit is clean.
+4. Business policies (fees, holds, refunds, retention, RTO/RPO) remain unresolved.
+5. Proposed requirements FR-036 and FR-076–FR-080 remain unapproved for 1.0.
+6. Legal/privacy review remains required; no production readiness is claimed.
+7. No TLS, VM hardening, backups, migrations, rollback or production monitoring.
 
 ---
 
 ## 5. Next steps
 
-1. Owner reviews the Stage 1A report and advisories.
-2. Owner authorizes **Stage 1B** (Docker development environment + CI).
-3. Stage 1B adds Docker Compose for development/testing, active CI/security
-   workflows and container health — not business modules.
-4. Stages 3A → 3B → 3C → 5A → 4A → 4B → 4C → 5B → 5C thereafter, per the revised
-   roadmap.
+1. Owner authorizes or declines making `mitayag/adcms` private and pushing Stage 1B.
+2. Owner authorizes **Stage 2A** only after the Stage 1B decision.
+3. Stage 2A adds the database schema/migration framework and the controlled migration
+   job; it must not add business tables beyond the authorized Stage 2A scope.
 
 ---
 
@@ -108,18 +104,17 @@ Exact commands and outcomes are in
 
 | Check | Status |
 | --- | --- |
-| All Stage 0/1A required files present | ✅ (validated by `pnpm docs:validate`) |
-| Requirement counts (81/33) | ✅ |
-| Unique IDs / RTM coverage | ✅ 114/114 |
-| Roadmap coverage/deferrals | ✅ |
-| No secrets or real patient data | ✅ |
-| Branding assets preserved | ✅ |
-| Local development guide matches commands | ✅ |
+| Stage 0/1A/1B required files | ✅ (validated by `pnpm docs:validate` after updates) |
+| 114 requirements / RTM coverage | ✅ Preserved |
+| Roadmap/deferrals | ✅ Updated |
+| No secrets or real patient data | ✅ Scans clean |
+| Branding preserved | ✅ Checksums match |
+| CI workflows valid | ✅ actionlint |
 
 ---
 
 ## 7. Change control
 
-Status is updated at each stage boundary. Requirements, scope and architecture
-changes follow `requirements/REQUIREMENTS-CHANGE-LOG.md`, `AGENTS.md`, and ADR
-supersession.
+Status is updated at each stage boundary. Remote GitHub actions require explicit owner
+authorization. Requirements, scope and architecture changes follow
+`requirements/REQUIREMENTS-CHANGE-LOG.md`, `AGENTS.md`, and ADR supersession.

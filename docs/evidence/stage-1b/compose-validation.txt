@@ -1,0 +1,27 @@
+ADCMS Stage 1B Compose validation
+Commands:
+  docker compose --env-file <synthetic-temp-env> -f compose.yaml config
+  docker compose ... -f compose.development.yaml config
+  docker compose ... -f compose.test.yaml config
+  docker compose ... -f compose.production.yaml config
+
+Result: all four configurations PASS.
+
+Network/port matrix (from rendered config):
+  postgres   networks: internal                  published ports: none
+  redis      networks: internal                  published ports: none
+  api        networks: edge, internal            test: 127.0.0.1:4100->4000
+  web        networks: edge                      test: 127.0.0.1:3100->3000
+  worker     networks: internal (prod)           test/dev: 127.0.0.1:4110->4100
+  proxy      networks: edge                      production-like: 8080->80
+
+Development:  127.0.0.1:3300 web, 4300 API, 4310 worker health; no DB/Redis ports.
+Test:         127.0.0.1:3100 web, 4100 API, 4110 worker health; no DB/Redis ports.
+Production-like: only proxy 8080; web/API/worker/DB/Redis not published.
+
+Missing secret behavior:
+  POSTGRES_PASSWORD omitted -> compose interpolation fails with exit 1 and
+  "required variable POSTGRES_PASSWORD is missing a value"; no insecure fallback.
+
+Docker secrets used for tests were generated into a temporary file with mode 600 and
+were never committed or printed.

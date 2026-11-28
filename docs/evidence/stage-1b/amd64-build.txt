@@ -1,0 +1,13 @@
+ADCMS Stage 1B linux/amd64 validation
+Command:
+  DOCKER_PLATFORM=linux/amd64 ADCMS_IMAGE_TAG=0.1.0-stage1b-amd64 scripts/docker-build.sh
+
+Result: PASS for adcms-web, adcms-api, adcms-worker.
+Executed under emulation:
+  web:    linux x64 v24.22.3
+  api:    linux x64 v24.22.3
+  worker: linux x64 v24.22.3
+Trivy critical/high: 0 for all three amd64 images.
+
+Limitation: this is a container image build/runtime check, not deployment to a Linux VM.
+Production VM compatibility and performance remain unverified.

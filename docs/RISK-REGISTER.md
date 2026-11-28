@@ -39,6 +39,12 @@ revisited each stage.
 | R-23 | Data migration of existing patient records unsafe | Data | 2 | 4 | 8 | Not in 1.0 by default; separate assessment (OQ-032) | Owner | Open |
 | R-24 | Third-party integration abuse (future reminders/payments) | Security/Privacy | 2 | 4 | 8 | Adapter isolation, vendor review, consent; deferred | Security Lead | Open |
 
+| R-25 | Existing `mitayag/adcms` repository is public; remote push/GHCR blocked | Governance/Security | 3 | 4 | 12 | No push; require explicit owner authorization; make private before any push | Owner | Open |
+| R-26 | Prisma 7 on Alpine/musl runtime may require engine/OpenSSL validation | Technical | 3 | 4 | 12 | Verify in Stage 2A; fallback to minimal Debian runtime with documented exceptions | Eng Lead | Open |
+| R-27 | Runtime Alpine packages drift; `apk upgrade` changes package state at build time | Supply chain | 3 | 3 | 9 | Pin base digest, rebuild/scan in CI, record digests | Eng Lead | Open |
+| R-28 | CI workflows have not executed on GitHub; local actionlint only | Delivery | 3 | 3 | 9 | Run after authorized private remote; remediate failures within stage | Eng Lead | Open |
+| R-29 | Docker image labels reference pre-Stage-1B revision | Release | 2 | 2 | 4 | Rebuild images after commit with final GIT_COMMIT in release workflow | Eng Lead | Open |
+
 ---
 
 ## 2. Top risks (score ≥ 15)

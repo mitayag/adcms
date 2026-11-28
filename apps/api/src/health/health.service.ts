@@ -1,11 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { DependencyStatus, LivenessPayload, ReadinessPayload } from '@adcms/shared';
+import type { LivenessPayload, ReadinessPayload } from '@adcms/shared';
 import type { ServerConfig } from '@adcms/config/server';
 import { APP_CONFIG } from '../config/app-config.module';
+import { DependenciesService } from './dependencies.service';
 
 @Injectable()
 export class HealthService {
-  constructor(@Inject(APP_CONFIG) private readonly config: ServerConfig) {}
+  constructor(
+    @Inject(APP_CONFIG) private readonly config: ServerConfig,
+    private readonly dependencies: DependenciesService,
+  ) {}
 
   liveness(): LivenessPayload {
     return {
@@ -19,36 +23,20 @@ export class HealthService {
   }
 
   /**
-   * Readiness is intentionally not "ready" in Stage 1A: no database or Redis
-   * integration exists yet, so claiming readiness would be false.
+   * Readiness is based on actual probes. Database is required; Redis is required
+   * only when configured. No schema/business readiness is claimed in Stage 1B.
    */
-  readiness(): ReadinessPayload {
-    const database: DependencyStatus = this.config.databaseUrl
-      ? {
-          configured: true,
-          status: 'not_checked',
-          message: 'Database integration is not implemented in Stage 1A.',
-        }
-      : {
-          configured: false,
-          status: 'not_configured',
-          message: 'DATABASE_URL is not configured.',
-        };
-    const redis: DependencyStatus = this.config.redisUrl
-      ? {
-          configured: true,
-          status: 'not_checked',
-          message: 'Redis integration is not implemented in Stage 1A.',
-        }
-      : {
-          configured: false,
-          status: 'not_configured',
-          message: 'REDIS_URL is not configured.',
-        };
+  async readiness(): Promise<ReadinessPayload> {
+    const [database, redis] = await Promise.all([
+      this.dependencies.checkDatabase(),
+      this.dependencies.checkRedis(),
+    ]);
+
+    const ready = database.status === 'up' && (redis.configured ? redis.status === 'up' : true);
 
     return {
-      status: 'degraded',
-      ready: false,
+      status: ready ? 'ok' : 'degraded',
+      ready,
       app: 'adcms-api',
       version: this.config.appVersion,
       timestamp: new Date().toISOString(),

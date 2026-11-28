@@ -71,3 +71,48 @@ Requirement identifiers (FR-xxx / NFR-xxx) refer to
 
 - No business modules, authentication, database models, migrations, Docker
   Compose, active GitHub workflows, remote repository, images, or deployment.
+
+## [0.1.0] — 2026-11-28 (Stage 1B — Docker, GitHub and CI/CD foundation)
+
+### Changed
+
+- Standardized on Node.js `24.22.3` LTS (Prisma 7-compatible) from Node 26.8.1;
+  updated engines, `.nvmrc`, docs, Docker and CI. ADR-010 supersedes the runtime part
+  of ADR-009.
+- Production runtime images use a pinned minimal Alpine Node image with npm removed
+  and `apk upgrade`; build stages remain Debian slim for toolchain compatibility.
+- E2E/local test ports moved to 3200/4200 (host port 3000 was occupied by an unrelated
+  service); Docker dev/test use 3300/4300/4310 and 3100/4100/4110.
+
+### Added
+
+- Multi-stage, non-root, OCI-labeled Docker images for web, API and worker, plus a
+  development image; PID-1 signal-forwarding entrypoint; healthchecks.
+- Compose base + development/test/production-like overlays with PostgreSQL 17.12 and
+  Redis 7.4.12 pinned by digest, internal networks, persistent volumes, resource limits,
+  Nginx reverse proxy and required-secret interpolation.
+- Real API readiness probes (`SELECT 1`, Redis `PING`); worker health server reporting
+  liveness and Redis connectivity separately with no job-processing claim.
+- Docker build/smoke/outage/persistence/E2E/scan scripts; isolated test project cleanup.
+- Trivy image scans (0 vulnerabilities at all severities), SPDX SBOMs, Dockerfile config
+  scan, dependency audits (0 high/critical; 0 production findings).
+- Active `ci.yml`, `security.yml`, and gated `release.yml` workflows; actionlint passes.
+- ADR-010, ADR-011, local Docker guide, GitHub setup, registry guide, container security
+  baseline, Stage 1B report and evidence.
+
+### Security
+
+- API liveness remains available during PostgreSQL/Redis outages; readiness degrades
+  and recovers; Docker healthchecks use liveness to avoid restart loops.
+- No DB/Redis public ports; only the proxy is published in production-like mode.
+- Production images scan clean; no npm/undici base findings remain.
+- Missing required secrets fail configuration; test credentials are generated
+  synthetically outside Git.
+
+### Blocked / not included
+
+- GitHub push, remote Actions execution and GHCR publication are **blocked** because
+  the existing `mitayag/adcms` repository is public and requires explicit owner
+  authorization to change visibility. No remote was created or pushed.
+- No business modules, authentication, database models, migrations, VM deployment,
+  backups, TLS or production readiness.

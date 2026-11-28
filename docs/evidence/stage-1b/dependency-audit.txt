@@ -1,0 +1,10 @@
+ADCMS Stage 1B dependency audit (Node 24.22.3, pnpm 11.24.0)
+Command: pnpm audit --json
+Full dependency graph:
+  critical 0, high 0, moderate 2, low 0, info 0
+Production dependency graph (pnpm audit --prod):
+  critical 0, high 0, moderate 0, low 0, info 0
+
+The two moderate findings are dev-only transitive dependencies of Jest/Nest CLI
+(glob/minimatch). They are not present in production runtime images. The high `effect`
+advisory remains remediated by the `effect@3.22.5` override.

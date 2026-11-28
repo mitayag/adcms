@@ -149,3 +149,33 @@ Playwright (E2E), shell/container checks (Ops/CI).
 - Operational tests (TC-OPS-*) are executed in staging during Stage 11 unless noted.
 - Proposed-feature tests (TC-FUT-*) remain deferred until scope approval; they must
   not be implemented as part of Release 1.0 without authorization.
+
+## Stage 1B execution status (2026-11-28)
+
+These are actual Stage 1B results for foundation/operational cases. Business cases
+remain planned and unexecuted.
+
+| Test ID | Stage 1B result | Evidence |
+| --- | --- | --- |
+| TC-OPS-001 | PASS — Compose startup and healthchecks (dev/test/prod-like) | `docs/evidence/stage-1b/docker-test-suite.txt` |
+| TC-OPS-002 | PASS — PostgreSQL/Redis persistence across restarts | `docs/evidence/stage-1b/docker-test-suite.txt` |
+| TC-OPS-003 | NOT RUN — backup/restore not implemented | — |
+| TC-OPS-004 | NOT RUN — migrations not implemented (Stage 2A) | — |
+| TC-OPS-005 | NOT RUN — deployment rollback not implemented | — |
+| TC-OPS-006 | PASS — DB/Redis no host ports, internal network | `docs/evidence/stage-1b/docker-test-suite.txt` |
+| TC-OPS-007 | PASS — secrets outside source; required-secret failure | `docs/evidence/stage-1b/missing-secret.txt` |
+| TC-OPS-008 | PASS — Trivy/SBOM/dependency audit | `docs/evidence/stage-1b/container-scan-summary.txt` |
+| TC-OPS-009 | NOT RUN — no deployment | — |
+| TC-OPS-010 | NOT RUN — no production deployment | — |
+| TC-OPS-011 | NOT RUN — local HTTP only; no TLS | — |
+| TC-OPS-012 | BLOCKED — GitHub remote is public; no push | `docs/evidence/stage-1b/github-status.txt` |
+| TC-OPS-013 | BLOCKED — CI not executed on GitHub | `docs/evidence/stage-1b/ci-validation.txt` |
+| TC-OPS-014 | BLOCKED — GHCR publication not authorized/executed | `docs/security/CONTAINER-REGISTRY-GUIDE.md` |
+| TC-OPS-015 | PASS — dev/test/prod-like separation | `docs/evidence/stage-1b/compose-validation.txt` |
+| TC-OPS-016 | NOT RUN — install/deploy scripts future | — |
+| TC-OPS-017 | PARTIAL — docs exist; recovery not validated | `docs/deployment/` |
+
+Additional Stage 1B checks executed outside the original TC inventory: non-root UID,
+read-only filesystem, graceful shutdown exit 0, worker `/ready` 503 with zero jobs,
+linux/amd64 image build/run, and Dockerfile config scan. Results are in the Stage 1B
+completion report.

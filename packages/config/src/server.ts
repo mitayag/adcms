@@ -24,6 +24,8 @@ export interface ServerConfig {
   apiPort: number;
   webPort: number;
   corsOrigins: string[];
+  workerHealthPort: number;
+  workerHealthHost: string;
   databaseUrl?: string;
   redisUrl?: string;
 }
@@ -40,6 +42,8 @@ export function loadServerConfig(raw: NodeJS.ProcessEnv = process.env): ServerCo
     apiPort: env.API_PORT,
     webPort: env.WEB_PORT,
     corsOrigins: env.CORS_ORIGINS,
+    workerHealthPort: env.WORKER_HEALTH_PORT,
+    workerHealthHost: env.WORKER_HEALTH_HOST,
   };
   if (env.DATABASE_URL) config.databaseUrl = env.DATABASE_URL;
   if (env.REDIS_URL) config.redisUrl = env.REDIS_URL;

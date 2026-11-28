@@ -1,0 +1,12 @@
+ADCMS Stage 1B CI workflow validation
+Tool: actionlint v1.7.12 (darwin/arm64, downloaded from official release)
+Command: actionlint .github/workflows/*.yml
+Result: PASS (exit 0)
+
+Workflows present:
+  .github/workflows/ci.yml       quality, Docker build/tests/scans
+  .github/workflows/security.yml secret scan, dependency audit, container scan
+  .github/workflows/release.yml  GHCR publication (manual/tag, gated on validation)
+
+No deployment workflow exists. No remote GitHub execution occurred (remote blocked),
+so local actionlint validation is NOT evidence of a successful GitHub Actions run.

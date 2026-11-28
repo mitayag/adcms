@@ -1,173 +1,116 @@
 # CI/CD Design
 
 **Project:** ADCMS
-**Status:** Design baseline (Stage 0). **No workflows are active; no images are
-published; no remote repository exists.**
-**Related:** `DOCKER-ARCHITECTURE.md`, `DEPLOYMENT-GUIDE.md`, ADR-005, NFR-019–022, NFR-029–032
+**Stage:** 1B — workflows implemented locally
+**Status:** actionlint pass; **GitHub execution BLOCKED** (existing repo is public)
+**Related:** `GITHUB-REPOSITORY-SETUP.md`, `CONTAINER-REGISTRY-GUIDE.md`, ADR-005, ADR-010
 
 ---
 
 ## 1. Principles
 
-- Every change is validated automatically; `main` is always releasable.
-- Production is **never** deployed automatically on push to `main`.
-- Production uses **approved, immutable image digests**.
-- Secrets are never exposed to untrusted pull requests.
-- Deployment access is restricted (no unrestricted root SSH).
-- Rollback is planned and tested.
+- Validate every change automatically.
+- Never auto-deploy to production.
+- Production uses approved immutable image digests.
+- Secrets never reach untrusted PRs.
+- No `pull_request_target` executing untrusted code.
+- Minimum `GITHUB_TOKEN` permissions per job.
 
 ---
 
-## 2. Proposed workflows
+## 2. Implemented workflows
 
-| Workflow | File | Triggers | Purpose |
+| Workflow | Trigger | Purpose | Status |
 | --- | --- | --- | --- |
-| CI | `.github/workflows/ci.yml` | PR, push to `main` | Format, lint, typecheck, unit, integration, build |
-| Security | `.github/workflows/security.yml` | PR, push, schedule | Secret scan, dependency scan, container scan, SBOM |
-| Release | `.github/workflows/release.yml` | Tag `v*` | Build/publish versioned images to GHCR |
-| Deploy staging | `.github/workflows/deploy-staging.yml` | Manual / release candidate | Deploy RC to staging, run smoke |
-| Deploy production | `.github/workflows/deploy-production.yml` | Manual with required approval | Deploy approved digest, verify, rollback on failure |
+| `.github/workflows/ci.yml` | PR, push `main` | Quality, tests, build, audit, gitleaks, Docker build/tests/scans | actionlint PASS; remote BLOCKED |
+| `.github/workflows/security.yml` | PR, push, weekly | gitleaks, dependency audit, container scan/SBOM | actionlint PASS; remote BLOCKED |
+| `.github/workflows/release.yml` | manual/tag `v*` | Validate, then multi-arch GHCR publish (no v1.0.0) | actionlint PASS; not run |
 
-> Stage 0 creates none of these as active workflows (only `.gitkeep` keeps the folder).
+No deployment workflow exists. No production SSH runner, Docker socket or secrets were
+configured.
 
----
+### CI jobs
 
-## 3. CI pipeline (`ci.yml`)
+- **quality:** checkout, pnpm/Node 24, frozen install, docs validation, local secret
+  scan, format, lint, typecheck, unit, integration, build, Prisma validate,
+  `pnpm audit --audit-level high`, gitleaks.
+- **docker:** needs quality; installs Playwright Chromium, runs
+  `scripts/test-docker.sh` (build, smoke, outage/recovery, persistence, container E2E,
+  graceful shutdown), then `scripts/container-scan.sh`; uploads sanitized scan/SBOM
+  artifacts.
 
-Jobs (fail fast, run in parallel where safe):
+### Security jobs
 
-1. **Install** — pnpm with lockfile; cache store.
-2. **Format** — Prettier check.
-3. **Lint** — ESLint.
-4. **Typecheck** — `tsc --noEmit` across packages.
-5. **Unit tests** — Jest/Vitest with coverage.
-6. **Integration tests** — service containers for PostgreSQL (and Redis); real DB for
-   constraints/transactions.
-7. **Build** — build all apps/packages.
-8. **Docs validation** — links/IDs/requirement counts (Stage 0 script extended).
+- gitleaks history scan.
+- `pnpm audit --audit-level high`.
+- Build images, Trivy critical/high scan and SPDX SBOMs; upload artifacts.
 
-Required for merge. No bypass.
+### Release job
 
-E2E (Playwright) may run on PRs labeled `e2e` and nightly to control cost, and must run
-before release.
-
----
-
-## 4. Security pipeline (`security.yml`)
-
-- **Secret scanning** (e.g., gitleaks) on PR and full history on schedule.
-- **Dependency scanning** (e.g., `pnpm audit`, Dependabot/OSV) — fail on high/critical
-  without approved exception.
-- **Container scanning** (e.g., Trivy) on built images.
-- **SBOM** generation and retention.
-- **Static analysis** where supported.
-- Scheduled weekly full scans.
-
-Findings block merge per severity policy in `../security/SECURITY-REQUIREMENTS.md`.
+- Runs validation first.
+- QEMU + Buildx for `linux/amd64,linux/arm64`.
+- GHCR login with `GITHUB_TOKEN` (`packages: write`).
+- Tags: commit SHA and `foundation-0.1.0-stage1b`.
+- SBOM/provenance enabled.
+- **No `v1.0.0` tag** and no production-ready claim.
 
 ---
 
-## 5. Release pipeline (`release.yml`)
+## 3. Action pinning
 
-Trigger: semantic tag `v*` on `main` after CI success.
+Official actions are pinned to commit SHAs verified on 2026-11-28:
 
-1. Verify tag commit passed required checks.
-2. Build multi-stage images (web, api, worker) for the target platform.
-3. Scan images; fail on high/critical without exception.
-4. Tag with semver and commit SHA; push to GHCR.
-5. Record image digests in the release notes/artifact.
-6. Generate SBOM and provenance attestation where available.
-
-Production deployments reference the **digest**, not a mutable tag (NFR-021/025).
-
----
-
-## 6. Staging deployment (`deploy-staging.yml`)
-
-Trigger: manual or after release candidate.
-
-- GitHub Environment `staging` with restricted reviewers.
-- Connects over restricted credentials (SSH key limited to a deploy user, or a runner
-  on the network).
-- Pulls the RC digest, runs migrations, deploys, runs smoke/E2E, reports.
-- Staging uses synthetic data only.
-
----
-
-## 7. Production deployment (`deploy-production.yml`)
-
-Trigger: manual dispatch only, with **required reviewers** on the `production`
-environment.
-
-Guards:
-
-- Only approved image digests from the release pipeline.
-- Pre-deployment backup verified.
-- Migration plan/rollback documented.
-- Deployment credential limited to the deploy user on the VM.
-- Post-deployment verification (health, smoke, TLS, ports) mandatory.
-- Automatic rollback to previous digest on failed verification.
-- Deployment and approval recorded in the audit/changelog.
-
-**Never** deploy every push to `main`. **Never** auto-deploy to production.
-
----
-
-## 8. Environments and approvals
-
-| Environment | Protection |
+| Action | SHA |
 | --- | --- |
-| `staging` | Restricted reviewers; limited secrets; synthetic data |
-| `production` | Required reviewers; owner approval; separate secrets; audit |
+| `actions/checkout` | `11d5960a326750d5838078e36cf38b85af677262` |
+| `pnpm/action-setup` | `b906affcce14559ad1aafd4ab0e942779e9f58b1` |
+| `actions/setup-node` | `49933ea5288caeca8642d1e84afbd3f7d6820020` |
+| `actions/upload-artifact` | `ea165f8d65b6e75b540449e92b4886f43607fa02` |
+| `docker/setup-buildx-action` | `8d2750c68a42422c14e847fe6c8ac0403b4cbd6f` |
+| `docker/setup-qemu-action` | `c7c53464625b32c7a7e944ae62b3e17d2b600130` |
+| `docker/login-action` | `c94ce9fb468520275223c153574b00df6fe4bcc9` |
+| `docker/build-push-action` | `10e90e3645eae34f1e60eeb005ba3a3d33f178e8` |
 
-Secrets are environment-scoped. Untrusted fork PRs receive no secrets and cannot run
-deploy jobs.
-
----
-
-## 9. Access and credentials
-
-- Use a dedicated service account and restricted deploy key.
-- No unrestricted root SSH for the pipeline.
-- Prefer a self-hosted runner or a VPN/allow-listed IP for deployment.
-- Rotate tokens; least privilege; read-only GHCR token on the host.
+Third-party scanners are pinned by image digest: gitleaks `v8.30.1`, Trivy `0.76.2`.
+`actionlint 1.7.12` passes locally.
 
 ---
 
-## 10. Rollback
+## 4. Secrets and permissions
 
-- Keep prior image digests available in GHCR.
-- Rollback workflow/step selects the previous digest and redeploys.
-- Database rollback follows the migration's documented path; restore from backup only
-  with approval.
-- Verify after rollback; record the event.
-
----
-
-## 11. Branch protection
-
-- Require PR, review, up-to-date branch, passing required checks.
-- No force-push; linear history via squash.
-- Restrict who can push tags and approve production.
+- Workflow default `permissions: contents: read`.
+- Only the release workflow adds `packages: write`.
+- No application secrets are needed by CI; test credentials are generated locally by
+  `scripts/test-docker.sh` in a mode-600 temp file.
+- No secrets in workflow files, logs, build args or artifacts.
+- Gitleaks scans full history on checkout with `fetch-depth: 0`.
 
 ---
 
-## 12. Pipeline security
+## 5. Caching
 
-- Pin third-party actions to commit SHAs.
-- Least-privilege `GITHUB_TOKEN` permissions per job.
-- No `pull_request_target` with untrusted code execution.
-- Do not print secrets; mask them.
-- Validate artifacts before deployment.
+- pnpm store cached via `actions/setup-node` `cache: pnpm`.
+- Docker build uses BuildKit layer caching; registry cache may be added later.
+- No secrets or sensitive files are cached.
 
 ---
 
-## 13. What Stage 0 did NOT do
+## 6. Blocked remote operations
 
-- Did not create a GitHub repository or remote.
-- Did not create active workflows.
-- Did not build or publish images.
-- Did not configure secrets or environments.
-- Did not deploy anywhere.
+- Existing `mitayag/adcms` is **public** and empty; Stage 1B requires private.
+- No remote was added, no push, no GitHub Actions run, no GHCR publication.
+- Once the owner authorizes a private repo:
+  1. push `main`;
+  2. confirm `CI` and `Security` runs;
+  3. remediate failures within Stage 1B;
+  4. only then consider the GHCR workflow with explicit publication authorization.
 
-These require explicit authorization.
+A local actionlint pass is **not** evidence of a successful GitHub Actions run.
+
+---
+
+## 7. Future deployment workflows (not created)
+
+Staging/production deployment, migrations, backup verification, health verification and
+rollback workflows remain Stage 10/11. They must use immutable digests, approved
+environments, restricted deploy credentials and no unrestricted root SSH.

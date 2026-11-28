@@ -1,0 +1,13 @@
+ADCMS Stage 1B development overlay verification
+Project: adcms-stage1b-dev (removed after verification)
+Images: adcms-dev-web/api/worker:dev (dev-only, non-root UID 1000)
+
+Health through loopback:
+  http://127.0.0.1:3300/                    200
+  http://127.0.0.1:3300/api/health          200
+  http://127.0.0.1:4300/api/v1/health       200
+  http://127.0.0.1:4300/api/v1/health/ready 200
+  http://127.0.0.1:4310/health              200
+Container UIDs: web 1000, api 1000, worker 1000.
+Source mounts: apps/web/app, apps/web/public, apps/api/src, apps/worker/src and package
+src directories. Dev stack and volumes were removed after verification.

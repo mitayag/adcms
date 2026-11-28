@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@adcms/config": "workspace:*",
-    "@adcms/shared": "workspace:*"
+    "@adcms/shared": "workspace:*",
+    "ioredis": "6.1.0"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",

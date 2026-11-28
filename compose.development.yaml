@@ -1,0 +1,71 @@
+# Development overlay. Use with compose.yaml.
+services:
+  web:
+    image: ${ADCMS_DEV_IMAGE_PREFIX:-adcms-dev}-web:${ADCMS_DEV_IMAGE_TAG:-dev}
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.dev
+      target: dev
+    command: ['sh', '-c', 'pnpm build:packages && pnpm --filter @adcms/web dev']
+    environment:
+      NODE_ENV: development
+      WEB_PORT: '3000'
+      PORT: '3000'
+      HOSTNAME: 0.0.0.0
+    ports:
+      - '127.0.0.1:${DEV_WEB_PORT:-3300}:3000'
+    user: '1000:1000'
+    read_only: false
+    tmpfs: !reset []
+    volumes:
+      - ./apps/web/app:/app/apps/web/app
+      - ./apps/web/public:/app/apps/web/public
+      - ./packages/shared/src:/app/packages/shared/src
+      - ./packages/validation/src:/app/packages/validation/src
+      - ./packages/config/src:/app/packages/config/src
+      - ./packages/ui/src:/app/packages/ui/src
+
+  api:
+    image: ${ADCMS_DEV_IMAGE_PREFIX:-adcms-dev}-api:${ADCMS_DEV_IMAGE_TAG:-dev}
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.dev
+      target: dev
+    command: ['sh', '-c', 'pnpm build:packages && pnpm --filter @adcms/api dev']
+    environment:
+      NODE_ENV: development
+      API_PORT: '4000'
+      CORS_ORIGINS: http://localhost:${DEV_WEB_PORT:-3300},http://127.0.0.1:${DEV_WEB_PORT:-3300}
+    ports:
+      - '127.0.0.1:${DEV_API_PORT:-4300}:4000'
+    user: '1000:1000'
+    read_only: false
+    tmpfs: !reset []
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./packages/shared/src:/app/packages/shared/src
+      - ./packages/validation/src:/app/packages/validation/src
+      - ./packages/config/src:/app/packages/config/src
+
+  worker:
+    image: ${ADCMS_DEV_IMAGE_PREFIX:-adcms-dev}-worker:${ADCMS_DEV_IMAGE_TAG:-dev}
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.dev
+      target: dev
+    command: ['sh', '-c', 'pnpm build:packages && pnpm --filter @adcms/worker dev']
+    environment:
+      NODE_ENV: development
+      WORKER_HEALTH_PORT: '4100'
+      WORKER_HEALTH_HOST: 0.0.0.0
+    ports:
+      - '127.0.0.1:${DEV_WORKER_HEALTH_PORT:-4310}:4100'
+    networks: [edge, internal]
+    user: '1000:1000'
+    read_only: false
+    tmpfs: !reset []
+    volumes:
+      - ./apps/worker/src:/app/apps/worker/src
+      - ./packages/shared/src:/app/packages/shared/src
+      - ./packages/validation/src:/app/packages/validation/src
+      - ./packages/config/src:/app/packages/config/src

@@ -87,8 +87,10 @@ and business modules are not implemented.
 | `packages/ui` | Brand tokens + badge | Minimal |
 | `packages/database` | Prisma 7 tooling, model-free schema | No models/migrations |
 
-Readiness endpoint intentionally returns `503`/`ready:false` because PostgreSQL and
-Redis are not configured or connected. See `../reports/STAGE-1A-COMPLETION-REPORT.md`.
+Stage 1A readiness returned `503`/`ready:false` before dependencies existed. **Stage 1B**
+adds containerized PostgreSQL/Redis and real `SELECT 1`/`PING` readiness probes; the
+worker is containerized with a liveness/readiness health server but no registered jobs.
+See `../reports/STAGE-1B-COMPLETION-REPORT.md`.
 
 ## 4. Module decomposition (API)
 

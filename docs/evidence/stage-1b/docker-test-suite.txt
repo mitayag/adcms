@@ -1,0 +1,444 @@
+== Build images ==
+Building adcms-web:0.1.0-stage1b
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.web
+#1 transferring dockerfile: 2.97kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 410B done
+#6 DONE 0.0s
+
+#7 [base 1/3] FROM docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime-web 1/7] FROM docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#8 resolve docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 702.80kB 0.0s done
+#9 DONE 0.0s
+
+#10 [build-web 4/4] RUN pnpm build:packages  && pnpm --filter @adcms/web build
+#10 CACHED
+
+#11 [runtime-web 3/7] WORKDIR /app
+#11 CACHED
+
+#12 [deps 5/8] COPY packages/ui/package.json packages/ui/
+#12 CACHED
+
+#13 [runtime-web 6/7] COPY --from=build-web --chown=adcms:adcms /app/apps/web/public ./apps/web/public
+#13 CACHED
+
+#14 [base 2/3] RUN apt-get update  && apt-get install -y --no-install-recommends ca-certificates openssl python3 make g++  && rm -rf /var/lib/apt/lists/*  && npm install --global pnpm@11.24.0 --no-audit --no-fund
+#14 CACHED
+
+#15 [runtime-web 2/7] RUN apk upgrade --no-cache  && apk add --no-cache ca-certificates  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack  && addgroup -S -g 1001 adcms  && adduser -S -D -H -u 1001 -G adcms adcms
+#15 CACHED
+
+#16 [deps 7/8] COPY apps/web/package.json apps/web/
+#16 CACHED
+
+#17 [deps 2/8] COPY packages/shared/package.json packages/shared/
+#17 CACHED
+
+#18 [build-web 1/4] COPY packages ./packages
+#18 CACHED
+
+#19 [build-web 2/4] COPY infrastructure/docker/entrypoint.sh ./infrastructure/docker/entrypoint.sh
+#19 CACHED
+
+#20 [deps 4/8] COPY packages/config/package.json packages/config/
+#20 CACHED
+
+#21 [base 3/3] WORKDIR /app
+#21 CACHED
+
+#22 [runtime-web 4/7] COPY --from=build-web --chown=adcms:adcms /app/apps/web/.next/standalone ./
+#22 CACHED
+
+#23 [deps 6/8] COPY packages/database/package.json packages/database/
+#23 CACHED
+
+#24 [runtime-web 5/7] COPY --from=build-web --chown=adcms:adcms /app/apps/web/.next/static ./apps/web/.next/static
+#24 CACHED
+
+#25 [build-web 3/4] COPY apps/web ./apps/web
+#25 CACHED
+
+#26 [deps 1/8] COPY pnpm-workspace.yaml pnpm-lock.yaml package.json tsconfig.base.json ./
+#26 CACHED
+
+#27 [deps 3/8] COPY packages/validation/package.json packages/validation/
+#27 CACHED
+
+#28 [deps 8/8] RUN --mount=type=cache,id=adcms-pnpm-store,target=/pnpm/store     pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#28 CACHED
+
+#29 [runtime-web 7/7] COPY --from=build-web --chmod=0755 /app/infrastructure/docker/entrypoint.sh /usr/local/bin/adcms-entrypoint
+#29 CACHED
+
+#30 exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:eba2325ea3b07566ade66dfec0caa16f3eb2d6efef8ae8465deeb7a7a1eaef16 done
+#30 exporting config sha256:edb6e29d6105713a2b5926130d8277f9946b78fe80cc284281beb3af71bc983c done
+#30 exporting attestation manifest sha256:9a04e00ea588b85f0c871f06c54cd60d7901f539fc9807232610d27f73e25b6d done
+#30 exporting manifest list sha256:aac40e0a95efe75e6c6c4f160ee3b3eda14a3b3fc511b4dc26323c9613517f1f done
+#30 naming to docker.io/library/adcms-web:0.1.0-stage1b
+#30 naming to docker.io/library/adcms-web:0.1.0-stage1b done
+#30 unpacking to docker.io/library/adcms-web:0.1.0-stage1b done
+#30 DONE 0.1s
+Building adcms-api:0.1.0-stage1b
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.api
+#1 transferring dockerfile: 2.87kB done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 410B done
+#6 DONE 0.0s
+
+#7 [runtime-api 1/5] FROM docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#7 resolve docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 0.0s done
+#7 DONE 0.0s
+
+#8 [base 1/3] FROM docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#8 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 33.09kB done
+#9 DONE 0.0s
+
+#10 [deps 3/8] COPY packages/validation/package.json packages/validation/
+#10 CACHED
+
+#11 [deps 8/8] RUN --mount=type=cache,id=adcms-pnpm-store,target=/pnpm/store     pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#11 CACHED
+
+#12 [deps 1/8] COPY pnpm-workspace.yaml pnpm-lock.yaml package.json tsconfig.base.json ./
+#12 CACHED
+
+#13 [build-api 4/4] RUN pnpm build:packages  && pnpm --filter @adcms/api build  && pnpm --filter @adcms/api deploy --legacy --prod /out/api  && rm -rf /out/api/src /out/api/jest.config.cjs /out/api/tsconfig.json /out/api/tsconfig.build.json /out/api/nest-cli.json
+#13 CACHED
+
+#14 [deps 4/8] COPY packages/config/package.json packages/config/
+#14 CACHED
+
+#15 [build-api 3/4] COPY apps/api ./apps/api
+#15 CACHED
+
+#16 [build-api 1/4] COPY packages ./packages
+#16 CACHED
+
+#17 [deps 5/8] COPY packages/ui/package.json packages/ui/
+#17 CACHED
+
+#18 [base 3/3] WORKDIR /app
+#18 CACHED
+
+#19 [build-api 2/4] COPY infrastructure/docker/entrypoint.sh ./infrastructure/docker/entrypoint.sh
+#19 CACHED
+
+#20 [deps 7/8] COPY apps/api/package.json apps/api/
+#20 CACHED
+
+#21 [runtime-api 3/5] WORKDIR /app
+#21 CACHED
+
+#22 [deps 2/8] COPY packages/shared/package.json packages/shared/
+#22 CACHED
+
+#23 [deps 6/8] COPY packages/database/package.json packages/database/
+#23 CACHED
+
+#24 [runtime-api 4/5] COPY --from=build-api --chown=adcms:adcms /out/api ./
+#24 CACHED
+
+#25 [runtime-api 2/5] RUN apk upgrade --no-cache  && apk add --no-cache ca-certificates  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack  && addgroup -S -g 1001 adcms  && adduser -S -D -H -u 1001 -G adcms adcms
+#25 CACHED
+
+#26 [base 2/3] RUN apt-get update  && apt-get install -y --no-install-recommends ca-certificates openssl python3 make g++  && rm -rf /var/lib/apt/lists/*  && npm install --global pnpm@11.24.0 --no-audit --no-fund
+#26 CACHED
+
+#27 [runtime-api 5/5] COPY --from=build-api --chmod=0755 /app/infrastructure/docker/entrypoint.sh /usr/local/bin/adcms-entrypoint
+#27 CACHED
+
+#28 exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:df01d80dbda65307dd4dfb636e182a730d402b2d9bd66ceec0cb6a88605118eb done
+#28 exporting config sha256:318f27acef474c09a1f15ee04c8f7e4bba5adc6a312b839e1417b608dd5c4024 done
+#28 exporting attestation manifest sha256:5f64b57a55a07a1bcef8ce69a6767b65aeec8cd62573ff1b13eb4c3cc097ca3d 0.0s done
+#28 exporting manifest list sha256:8ed73f0aa12c0a7370ce58bcb81067ecf3f70af655508b1dcea9b5f4e5373918 0.0s done
+#28 naming to docker.io/library/adcms-api:0.1.0-stage1b
+#28 naming to docker.io/library/adcms-api:0.1.0-stage1b done
+#28 unpacking to docker.io/library/adcms-api:0.1.0-stage1b 0.0s done
+#28 DONE 0.1s
+Building adcms-worker:0.1.0-stage1b
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.worker
+#1 transferring dockerfile: 2.95kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 410B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [base 1/3] FROM docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#8 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#8 DONE 0.0s
+
+#9 [runtime-worker 1/5] FROM docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#9 resolve docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#9 resolve docker.io/library/node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 0.0s done
+#9 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 15.89kB done
+#7 DONE 0.0s
+
+#10 [build-worker 2/4] COPY infrastructure/docker/entrypoint.sh ./infrastructure/docker/entrypoint.sh
+#10 CACHED
+
+#11 [deps 1/8] COPY pnpm-workspace.yaml pnpm-lock.yaml package.json tsconfig.base.json ./
+#11 CACHED
+
+#12 [runtime-worker 3/5] WORKDIR /app
+#12 CACHED
+
+#13 [deps 4/8] COPY packages/config/package.json packages/config/
+#13 CACHED
+
+#14 [build-worker 3/4] COPY apps/worker ./apps/worker
+#14 CACHED
+
+#15 [runtime-worker 2/5] RUN apk upgrade --no-cache  && apk add --no-cache ca-certificates  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack  && addgroup -S -g 1001 adcms  && adduser -S -D -H -u 1001 -G adcms adcms
+#15 CACHED
+
+#16 [base 2/3] RUN apt-get update  && apt-get install -y --no-install-recommends ca-certificates openssl python3 make g++  && rm -rf /var/lib/apt/lists/*  && npm install --global pnpm@11.24.0 --no-audit --no-fund
+#16 CACHED
+
+#17 [build-worker 1/4] COPY packages ./packages
+#17 CACHED
+
+#18 [runtime-worker 4/5] COPY --from=build-worker --chown=adcms:adcms /out/worker ./
+#18 CACHED
+
+#19 [deps 8/8] RUN --mount=type=cache,id=adcms-pnpm-store,target=/pnpm/store     pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#19 CACHED
+
+#20 [deps 3/8] COPY packages/validation/package.json packages/validation/
+#20 CACHED
+
+#21 [deps 5/8] COPY packages/ui/package.json packages/ui/
+#21 CACHED
+
+#22 [deps 7/8] COPY apps/worker/package.json apps/worker/
+#22 CACHED
+
+#23 [deps 2/8] COPY packages/shared/package.json packages/shared/
+#23 CACHED
+
+#24 [base 3/3] WORKDIR /app
+#24 CACHED
+
+#25 [deps 6/8] COPY packages/database/package.json packages/database/
+#25 CACHED
+
+#26 [build-worker 4/4] RUN pnpm build:packages  && pnpm --filter @adcms/worker build  && pnpm --filter @adcms/worker deploy --legacy --prod /out/worker  && rm -rf /out/worker/src /out/worker/jest.config.cjs /out/worker/tsconfig.json /out/worker/tsconfig.build.json
+#26 CACHED
+
+#27 [runtime-worker 5/5] COPY --from=build-worker --chmod=0755 /app/infrastructure/docker/entrypoint.sh /usr/local/bin/adcms-entrypoint
+#27 CACHED
+
+#28 exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:3edf661bf0ab43adba23b725aafdd4299cad2c0eb8cb895ff2d065004f402f6b done
+#28 exporting config sha256:d002f92892cbb1893a0cadf7e1edcf63e5d3851b057716eaad18a98e049449c8 done
+#28 exporting attestation manifest sha256:68cde8b5215919e1366cce64ddf34437dbc0db37d7f6aa58e24797d923311e73 done
+#28 exporting manifest list sha256:0ff1b7b9ff2bac87647feb0fdac2769dc5496577cbea20872c25db7571f44f94 done
+#28 naming to docker.io/library/adcms-worker:0.1.0-stage1b done
+#28 unpacking to docker.io/library/adcms-worker:0.1.0-stage1b done
+#28 DONE 0.0s
+Built images: adcms-web:0.1.0-stage1b, adcms-api:0.1.0-stage1b, adcms-worker:0.1.0-stage1b
+== Start isolated test stack ==
+ Network adcms-stage1b-test_internal Creating
+ Volume adcms-stage1b-test_redis-data Creating
+ Network adcms-stage1b-test_edge Creating
+ Volume adcms-stage1b-test_redis-data Creating
+ Network adcms-stage1b-test_internal Creating
+ Network adcms-stage1b-test_edge Creating
+ Volume adcms-stage1b-test_postgres-data Creating
+ Volume adcms-stage1b-test_postgres-data Creating
+ Volume adcms-stage1b-test_redis-data Created
+ Volume adcms-stage1b-test_redis-data Created
+ Volume adcms-stage1b-test_postgres-data Created
+ Volume adcms-stage1b-test_postgres-data Created
+ Network adcms-stage1b-test_internal Created
+ Network adcms-stage1b-test_internal Created
+ Container adcms-stage1b-test-postgres-1 Creating
+ Container adcms-stage1b-test-redis-1 Creating
+ Network adcms-stage1b-test_edge Created
+ Network adcms-stage1b-test_edge Created
+ Container adcms-stage1b-test-redis-1 Created
+ Container adcms-stage1b-test-worker-1 Creating
+ Container adcms-stage1b-test-postgres-1 Created
+ Container adcms-stage1b-test-api-1 Creating
+ Container adcms-stage1b-test-worker-1 Created
+ Container adcms-stage1b-test-api-1 Created
+ Container adcms-stage1b-test-web-1 Creating
+ Container adcms-stage1b-test-web-1 Created
+ Container adcms-stage1b-test-redis-1 Starting
+ Container adcms-stage1b-test-postgres-1 Starting
+ Container adcms-stage1b-test-redis-1 Started
+ Container adcms-stage1b-test-redis-1 Waiting
+ Container adcms-stage1b-test-postgres-1 Started
+ Container adcms-stage1b-test-redis-1 Waiting
+ Container adcms-stage1b-test-postgres-1 Waiting
+ Container adcms-stage1b-test-redis-1 Healthy
+ Container adcms-stage1b-test-worker-1 Starting
+ Container adcms-stage1b-test-postgres-1 Healthy
+ Container adcms-stage1b-test-redis-1 Healthy
+ Container adcms-stage1b-test-api-1 Starting
+ Container adcms-stage1b-test-worker-1 Started
+ Container adcms-stage1b-test-api-1 Started
+ Container adcms-stage1b-test-web-1 Starting
+ Container adcms-stage1b-test-web-1 Started
+== Wait for services ==
+== Smoke ==
+== HTTP ==
+web landing: HTTP 200 (http://127.0.0.1:3100/)
+web health: HTTP 200 (http://127.0.0.1:3100/api/health)
+api liveness: HTTP 200 (http://127.0.0.1:4100/api/v1/health)
+api readiness: HTTP 200 (http://127.0.0.1:4100/api/v1/health/ready)
+worker liveness: HTTP 200 (http://127.0.0.1:4110/health)
+worker readiness (no jobs): HTTP 503 (http://127.0.0.1:4110/ready)
+== Branding ==
+logo sha256: 296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0
+== Security headers ==
+headers ok
+== Non-root ==
+web uid=1001
+api uid=1001
+worker uid=1001
+== Network isolation / published ports ==
+postgres published bindings: {}
+postgres networks: adcms-stage1b-test_internal
+redis published bindings: {}
+redis networks: adcms-stage1b-test_internal
+== Image metadata ==
+--- web: adcms-web:0.1.0-stage1b
+labels={"org.opencontainers.image.description":"Alejandrino Dental Clinic Management System web frontend","org.opencontainers.image.licenses":"Proprietary","org.opencontainers.image.revision":"db8b8f3","org.opencontainers.image.title":"ADCMS Web","org.opencontainers.image.vendor":"Alejandrino Dental Clinic","org.opencontainers.image.version":"0.1.0-stage1b"} arch=arm64 os=linux
+--- api: adcms-api:0.1.0-stage1b
+labels={"org.opencontainers.image.description":"Alejandrino Dental Clinic Management System API","org.opencontainers.image.licenses":"Proprietary","org.opencontainers.image.revision":"db8b8f3","org.opencontainers.image.title":"ADCMS API","org.opencontainers.image.vendor":"Alejandrino Dental Clinic","org.opencontainers.image.version":"0.1.0-stage1b"} arch=arm64 os=linux
+--- worker: adcms-worker:0.1.0-stage1b
+labels={"org.opencontainers.image.description":"Alejandrino Dental Clinic Management System background worker","org.opencontainers.image.licenses":"Proprietary","org.opencontainers.image.revision":"db8b8f3","org.opencontainers.image.title":"ADCMS Worker","org.opencontainers.image.vendor":"Alejandrino Dental Clinic","org.opencontainers.image.version":"0.1.0-stage1b"} arch=arm64 os=linux
+== OpenAPI ==
+openapi 3.0.0
+Docker smoke test PASS
+== Outage/recovery ==
+== initial readiness ==
+ready with dependencies up: 200
+== PostgreSQL outage ==
+ Container adcms-stage1b-test-postgres-1 Stopping
+ Container adcms-stage1b-test-postgres-1 Stopped
+readiness degraded: 503
+liveness remains up: 200
+ Container adcms-stage1b-test-postgres-1 Starting
+ Container adcms-stage1b-test-postgres-1 Started
+readiness recovered after Postgres restart: 200
+== Redis outage ==
+ Container adcms-stage1b-test-redis-1 Stopping
+ Container adcms-stage1b-test-redis-1 Stopped
+readiness degraded: 503
+liveness remains up: 200
+ Container adcms-stage1b-test-redis-1 Starting
+ Container adcms-stage1b-test-redis-1 Started
+readiness recovered after Redis restart: 200
+Outage/recovery test PASS
+== Persistence ==
+== PostgreSQL marker ==
+CREATE TABLE
+INSERT 0 1
+ Container adcms-stage1b-test-postgres-1 Restarting
+ Container adcms-stage1b-test-postgres-1 Started
+PostgreSQL marker survived container restart
+API readiness after Postgres restart: 200
+== Redis marker ==
+ Container adcms-stage1b-test-redis-1 Restarting
+ Container adcms-stage1b-test-redis-1 Started
+Redis marker survived container restart
+API readiness after Redis restart: 200
+Persistence test PASS
+== Browser E2E against containers ==
+
+Running 5 tests using 5 workers
+
+  ✓  4 [chromium] › tests/e2e/health.spec.ts:26:1 › API readiness reflects actual configured dependencies (40ms)
+  ✓  5 [chromium] › tests/e2e/health.spec.ts:15:1 › API health endpoint reports liveness with restricted CORS (32ms)
+  ✓  3 [chromium] › tests/e2e/health.spec.ts:3:1 › web health endpoint reports liveness (43ms)
+  ✓  1 [chromium] › tests/e2e/landing.spec.ts:31:1 › landing page has no critical layout overflow at mobile width (401ms)
+  ✓  2 [chromium] › tests/e2e/landing.spec.ts:10:1 › landing page renders clinic identity and the original logo (414ms)
+
+  5 passed (1.1s)
+== Graceful shutdown ==
+ Container adcms-stage1b-test-worker-1 Stopping
+ Container adcms-stage1b-test-web-1 Stopping
+ Container adcms-stage1b-test-web-1 Stopped
+ Container adcms-stage1b-test-api-1 Stopping
+ Container adcms-stage1b-test-worker-1 Stopped
+ Container adcms-stage1b-test-api-1 Stopped
+web exit code: 0
+api exit code: 0
+worker exit code: 0
+Docker test suite PASS
+Cleaning up isolated test project adcms-stage1b-test and its volumes

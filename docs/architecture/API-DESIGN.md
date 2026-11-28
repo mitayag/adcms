@@ -34,7 +34,7 @@ Only foundation endpoints exist; all business resources remain design targets.
 | Method | Path | Purpose | Status |
 | --- | --- | --- | --- |
 | GET | `/api/v1/health` | Liveness (no secrets) | Implemented |
-| GET | `/api/v1/health/ready` | Readiness; `503` while DB/Redis are unconfigured | Implemented |
+| GET | `/api/v1/health/ready` | Readiness via real PostgreSQL `SELECT 1` + Redis `PING`; `503` when required dependencies are down/unconfigured | Implemented (Stage 1B) |
 | GET | `/api/v1/docs` | Swagger UI | Implemented |
 | GET | `/api/v1/docs-json` | OpenAPI document | Implemented |
 

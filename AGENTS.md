@@ -224,12 +224,13 @@ scripts or bypass them.
 
 | Tool | Pinned version | Notes |
 | --- | --- | --- |
-| Node.js | `26.8.1` (`.nvmrc`) | Engines accept `>=22.12.0 <27`; tested on 26.8.1 |
+| Node.js | `24.22.3` (`.nvmrc`) | Engines `>=24.0.0 <25`; Prisma 7 requires 24+ |
 | pnpm | `11.24.0` (`packageManager`) | Use `pnpm install --frozen-lockfile` in CI |
 | TypeScript | `5.9.3` | `ts-jest` requires `<7`; do not jump to TS 7 without an ADR |
 | Next.js / React | `16.4.6` / `19.3.1` | App Router, Tailwind CSS v4 |
 | NestJS | `11.2.12` | CJS line; Nest 12 is ESM-only and conflicts with the Jest toolchain |
 | Prisma | `7.10.1` | Datasource URL lives in `prisma.config.ts`; no models yet |
+| PostgreSQL / Redis | `17.12` / `7.4.12` | Pinned container images; internal network only |
 | Jest / Vitest | `30.5.2` / `5.1.2` | Jest for API/worker, Vitest for web/packages |
 | Playwright | `1.65.1` | Chromium smoke tests |
 
@@ -246,14 +247,24 @@ pnpm verify              # docs + secrets + format + lint + types + tests + buil
 pnpm docs:validate
 pnpm security:secrets
 pnpm security:audit
+scripts/docker-build.sh
+scripts/test-docker.sh
+scripts/container-scan.sh
+scripts/dev-up.sh / scripts/dev-down.sh
 ```
 
 - The API dev runner is `nest start --watch` (tsc-based). **Do not** switch it to
   `tsx`/esbuild: esbuild does not emit decorator metadata, which breaks Nest DI.
 - API endpoints currently implemented: `/api/v1/health`, `/api/v1/health/ready`,
-  `/api/v1/docs`, `/api/v1/docs-json`. Do not add business endpoints in Stage 1A.
-- Docker Compose, active GitHub workflows, database models, authentication and
-  business modules remain out of scope until their authorized stages.
+  `/api/v1/docs`, `/api/v1/docs-json`. Do not add business endpoints in Stage 1B.
+- Docker rules: pinned images, non-root app containers, no DB/Redis published ports,
+  no Docker socket, no privileged/host networking, liveness healthchecks must not use
+  readiness, no `latest` for releases, no secrets in images/args/logs.
+- Worker has no jobs; `/ready` must remain false. Do not claim job processing.
+- GitHub remote is **blocked** because `mitayag/adcms` is public. Do not push or change
+  visibility without explicit owner authorization. Do not run GHCR publishing.
+- Database models, migrations, authentication and business modules remain out of scope
+  until their authorized stages.
 
 ## 10. Stop conditions
 

@@ -1,0 +1,24 @@
+ADCMS Stage 1B Docker environment discovery
+Timestamp: 2026-11-28Z
+
+Host: macOS 27.0.1 (Darwin 27.0.0), Apple Silicon arm64
+CPU allocation reported by Docker: 10
+Memory available to Docker: ~8.0 GB
+Host disk free: ~228 GB at discovery
+Docker Engine: 29.7.2
+Docker Compose: v5.5.0
+Docker Buildx: v0.36.1-desktop.1
+Buildx platforms: linux/amd64, linux/arm64, linux/ppc64le, linux/s390x (+ more)
+
+Pre-existing environment observed (not modified):
+  - No ADCMS containers or volumes existed.
+  - Host port 3000 was already bound by an unrelated Docker Desktop process/service;
+    ADCMS deliberately uses configurable ports (dev 3300/4300/4310, test 3100/4100/4110,
+    production-like proxy 8080).
+  - Playwright browsers: Chromium 159.0.8154.6.
+
+Architecture note:
+  - Native images built for linux/arm64 and validated.
+  - linux/amd64 images also built with Buildx and executed under emulation; Node reported
+    linux x64 v24.22.3. No ARM64-only claim is made.
+  - Production Linux VM deployment remains unverified.
