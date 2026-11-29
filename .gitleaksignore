@@ -1,0 +1,2 @@
+# False positive: Docker image ID in Stage 1B evidence, not a credential.
+7f0b38c7f1ac54d15be347a84fec43836276c86f:docs/evidence/stage-1b/image-inventory.txt:generic-api-key:11

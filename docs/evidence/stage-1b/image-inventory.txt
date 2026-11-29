@@ -1,15 +1,19 @@
 ADCMS Stage 1B image inventory (native linux/arm64)
 Timestamp: 2026-11-28Z
 
-Image                              ID (short)     Size    Architecture  Runtime UID
-adcms-web:0.1.0-stage1b            a9c9d89094a7   306MB   linux/arm64   1001 (adcms)
-adcms-api:0.1.0-stage1b            d87e84251c98   354MB   linux/arm64   1001 (adcms)
-adcms-worker:0.1.0-stage1b         37c436b39ce9   261MB   linux/arm64   1001 (adcms)
+| Image | Tag | ID (short) | Size | Architecture | Runtime UID |
+| --- | --- | --- | --- | --- | --- |
+| adcms-web | 0.1.0-stage1b | a9c9d89094a7 | 306MB | linux/arm64 | 1001 (adcms) |
+| adcms-api | 0.1.0-stage1b | d87e84251c98 | 354MB | linux/arm64 | 1001 (adcms) |
+| adcms-worker | 0.1.0-stage1b | 37c436b39ce9 | 261MB | linux/arm64 | 1001 (adcms) |
 
-linux/amd64 validation images:
-adcms-web:0.1.0-stage1b-amd64      286e0651be4a   310MB   linux/amd64   1001 (adcms)
-adcms-api:0.1.0-stage1b-amd64      59551629642f   359MB   linux/amd64   1001 (adcms)
-adcms-worker:0.1.0-stage1b-amd64   9be0403e2e0b   266MB   linux/amd64   1001 (adcms)
+linux/amd64 validation images (Stage 1B baseline; predate the UI web rebuild):
+
+| Image | Tag | ID (short) | Size | Architecture | Runtime UID |
+| --- | --- | --- | --- | --- | --- |
+| adcms-web | 0.1.0-stage1b-amd64 | 286e0651be4a | 310MB | linux/amd64 | 1001 (adcms) |
+| adcms-api | 0.1.0-stage1b-amd64 | 59551629642f | 359MB | linux/amd64 | 1001 (adcms) |
+| adcms-worker | 0.1.0-stage1b-amd64 | 9be0403e2e0b | 266MB | linux/amd64 | 1001 (adcms) |
 
 OCI labels present on all application images:
   org.opencontainers.image.title
@@ -24,6 +28,3 @@ upgraded at build time. Build stages: node:24.22.3-bookworm-slim pinned by diges
 
 Registry digests: not published. GHCR publication is BLOCKED pending private repository
 authorization; no digest or URL is fabricated.
-
-Note: linux/amd64 images listed above are Stage 1B validation images; they predate
-the UI Design Baseline v1.0 web rebuild and must be rebuilt before multi-arch release use.
