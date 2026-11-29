@@ -1,2 +1,4 @@
 # False positive: Docker image ID in Stage 1B evidence, not a credential.
 7f0b38c7f1ac54d15be347a84fec43836276c86f:docs/evidence/stage-1b/image-inventory.txt:generic-api-key:11
+# False positive: redacted SHA-256 evidence label, not a credential.
+e4457e418f7d61b70c3dadfa464a1b12eb3d477e:docs/evidence/stage-2a-closure/ui-baseline.txt:generic-api-key:3
