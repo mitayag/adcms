@@ -1,0 +1,15 @@
+{
+  "name": "adcms-migrate",
+  "version": "0.1.0-stage2a",
+  "private": true,
+  "dependencies": {
+    "prisma": "7.10.1"
+  },
+  "overrides": {
+    "effect": "3.22.5"
+  },
+  "allowScripts": {
+    "@prisma/engines": true,
+    "prisma": true
+  }
+}
