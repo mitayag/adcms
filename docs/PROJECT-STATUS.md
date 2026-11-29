@@ -1,9 +1,9 @@
 # Project Status
 
 **Project:** ADCMS
-**As of:** 2026-11-28
-**Current stage:** **Stage 1B — local implementation complete; GitHub remote blocked**
-**Last accepted stage:** Stage 1A
+**As of:** 2026-11-29
+**Current stage:** **Stage 2A — acceptance review complete: ACCEPTED WITH ADVISORIES; owner approval pending**
+**Last accepted stage:** Stage 1A (Stage 1B local implementation complete; remote blocked)
 **Release target:** 1.0.0
 **Requirements baseline:** 0.3
 **Foundation version:** 0.1.0-stage1b
@@ -31,7 +31,9 @@
 | GitHub remote push | ⛔ **BLOCKED** (existing repo is public) |
 | GitHub Actions execution | ⛔ **BLOCKED** (no remote) |
 | GHCR publication | ⛔ **BLOCKED** (no private remote) |
-| Business modules / auth / DB models | ⛔ Not started (by design) |
+| Database schema/migrations/roles | ✅ Stage 2A — 40 tables, 11 enums, 5 migrations, 84 tests |
+| Business modules / authentication | ⛔ Not started (by design) |
+| Independent Stage 2A review | ✅ Complete — **ACCEPTED WITH ADVISORIES**; owner approval pending |
 | VM/staging/production deployment | ⛔ Not performed |
 
 ---
@@ -70,22 +72,41 @@
   page has no horizontal overflow.
 - Visual evidence: `docs/evidence/ui-baseline-v1/`.
 
+## 2.2 Stage 2A — database foundation
+
+- Prisma schema: 40 models / 11 enums; five migrations: init, updated_at defaults, remaining defaults and two acceptance-remediation integrity migrations.
+- PostgreSQL 17.12 applied; local schema up to date; drift check reports no difference.
+- DB integrity: appointment GiST exclusion, composite branch FKs, financial checks,
+  primary-branch partial uniques, NULL-safe setting uniqueness, case-insensitive keys,
+  cross-branch/patient/provider guards, posted-refund and invoice-line immutability.
+- Roles: `adcms_app` runtime (deny-by-default; no schema CREATE; no append-only
+  UPDATE/DELETE), `adcms_migrator` DDL, `adcms_local` bootstrap-only superuser.
+- Synthetic seed: 2 branches / 5 users / 3 patients / 3 appointments / 1 invoice /
+  1 payment / 1 HMO claim; repeatable.
+- API runs as `adcms_app`; worker has no DB URL. Migration image runs as a one-shot
+  UID 1001 `tools` profile service and scans clean.
+- Database suite: 84/84 tests passed (fresh migrate, repeat deploy, drift, constraints,
+  branch rejection, decimal/timezone, transaction rollback, backup/restore, seed repeatability, privileges).
+- Evidence: `docs/evidence/stage-2a-acceptance/`; report:
+  `docs/reports/STAGE-2A-ACCEPTANCE-REVIEW.md` (completion report retained with addendum).
+
 ## 3. Verification highlights
 
 | Check | Result |
 | --- | --- |
-| Node 24 unit/API tests | 40 passed |
+| Node 24 unit/API tests | 44 passed |
 | Integration tests | 2 passed |
-| Playwright (host + containers) | 5 + 5 passed |
+| Playwright | 10 passed (incl. visual regression) |
+| Database suite | 84/84 passed |
 | Docker smoke/outage/persistence | Pass |
 | Graceful shutdown (web/API/worker) | Exit code 0 |
-| Image scans (all severities) | 0 findings |
+| Image scans | Stage 1B 0 at all severities; Stage 2A migrate 0 critical/high |
 | Dockerfile config scan | 0 findings |
 | Dependency audit (full / prod) | 0 high/critical; 2 moderate dev-only / 0 |
 | linux/amd64 images | Built and executed under emulation |
 | Branding checksum | Matches original |
 
-Exact evidence: `evidence/stage-1b/`.
+Exact evidence: `evidence/stage-1b/`, `evidence/stage-2a/`, `evidence/stage-2a-acceptance/`.
 
 ---
 
@@ -94,24 +115,23 @@ Exact evidence: `evidence/stage-1b/`.
 1. **GitHub remote blocked:** `mitayag/adcms` exists but is **public** and empty.
    Pushing or changing visibility requires explicit owner authorization. See
    `deployment/GITHUB-REPOSITORY-SETUP.md`. No remote, Actions run or GHCR image exists.
-2. **Stage 2A Prisma/Alpine validation:** runtime images use Alpine (musl). Prisma is not
-   in the Stage 1B runtime image; Stage 2A must verify Prisma musl/OpenSSL support or
-   switch the API runtime to a minimal Debian image with documented exceptions.
+2. **Stage 2A owner approval pending:** independent review recommends
+   **ACCEPTED WITH ADVISORIES**. Formal acceptance still requires owner sign-off;
+   Stage 2B is not authorized.
 3. **Two moderate dev-only dependencies** (`glob`, `minimatch`) remain through Jest/Nest
    CLI; production dependency audit is clean.
 4. Business policies (fees, holds, refunds, retention, RTO/RPO) remain unresolved.
 5. Proposed requirements FR-036 and FR-076–FR-080 remain unapproved for 1.0.
 6. Legal/privacy review remains required; no production readiness is claimed.
-7. No TLS, VM hardening, backups, migrations, rollback or production monitoring.
+7. No TLS, VM hardening, production backups, production migration rehearsal or monitoring.
 
 ---
 
 ## 5. Next steps
 
-1. Owner authorizes or declines making `mitayag/adcms` private and pushing Stage 1B.
-2. Owner authorizes **Stage 2A** only after the Stage 1B decision.
-3. Stage 2A adds the database schema/migration framework and the controlled migration
-   job; it must not add business tables beyond the authorized Stage 2A scope.
+1. Independent review and owner acceptance of Stage 2A.
+2. Owner decides the GitHub remote (currently public; push/visibility change blocked).
+3. Do not start Stage 2B until Stage 2A is accepted and explicitly authorized.
 
 ---
 
@@ -119,7 +139,7 @@ Exact evidence: `evidence/stage-1b/`.
 
 | Check | Status |
 | --- | --- |
-| Stage 0/1A/1B required files | ✅ (validated by `pnpm docs:validate` after updates) |
+| Stage 0/1A/1B/2A required files | ✅ (validated by `pnpm docs:validate` after updates) |
 | 114 requirements / RTM coverage | ✅ Preserved |
 | Roadmap/deferrals | ✅ Updated |
 | No secrets or real patient data | ✅ Scans clean |

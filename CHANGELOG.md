@@ -9,6 +9,67 @@ Requirement identifiers (FR-xxx / NFR-xxx) refer to
 
 ## [Unreleased]
 
+### Added (Stage 2A — database foundation)
+
+- Prisma 7.10.1 schema with **40 tables and 11 enums** covering branches, users/RBAC,
+  patients, dentists, scheduling, services/pricing, invoices, payments/refunds, HMO and
+  audit/settings.
+- Five versioned migrations: `20261129000100_init`,
+  `20261129000200_updated_at_defaults`, `20261129000300_updated_at_defaults_remaining`,
+  `20261129000400_stage2a_integrity_guards` and
+  `20261129000500_stage2a_cross_entity_guards`.
+- Database integrity controls: dentist-time GiST exclusion (`tstzrange`, half-open),
+  composite branch/patient/appointment FKs, financial amount/balance checks,
+  primary-branch partial uniques, NULL-safe setting uniqueness and `updated_at`
+  defaults.
+- Least-privilege PostgreSQL roles: `adcms_app` runtime DML with append-only
+  restrictions and `adcms_migrator` schema owner; bootstrap superuser restricted to
+  local administration.
+- Synthetic, repeatable seed (`prisma/seed.sql`, `scripts/seed-dev.sh`) with 2 branches,
+  5 users, 3 patients, 3 appointments, 1 invoice, 1 payment and 1 HMO claim.
+- One-shot migration image/service (`tools` Compose profile, Alpine, UID 1001, npm
+  removed) that applies runtime privilege hardening after deploy, plus tooling for
+  status/deploy/drift.
+- 84-test database suite (`scripts/test-database.sh`) covering fresh migration, repeat
+  deploy, drift, rollback, constraints, cross-branch rejection, decimals, timezone,
+  seed repeatability and runtime privileges.
+- Database documentation: data dictionary, requirements traceability, migration and
+  seeding guides, database security baseline and Stage 2A evidence/report.
+
+### Changed (Stage 2A)
+
+- API and worker connect as `adcms_app` instead of the bootstrap superuser.
+- Compose requires `APP_DB_*` and `MIGRATION_DB_*` variables; existing local volumes
+  receive roles through the idempotent init script.
+- README, project status, roadmap, RTM and environment documentation updated for the
+  database foundation.
+
+### Security (Stage 2A)
+
+- Runtime role cannot create schema objects or mutate append-only audit, payment,
+  allocation, adjustment, settlement or appointment-history records; posted refunds
+  and issued invoice lines are immutable by trigger.
+- Cross-branch and cross-patient payment/fee allocations, HMO claim/membership and
+  settlement/provider mismatches are rejected by database guards.
+- Migration image remediated to 0 critical/high findings; app images remain clean.
+- No database credentials are committed; local secrets stay in ignored files.
+
+### Not included (Stage 2A)
+
+- No authentication, RBAC request enforcement, business APIs, UI modules, remote push,
+  image publication or deployment. Stage 2A is not formally accepted pending
+  independent review.
+
+### Fixed (Stage 2A closure remediation)
+
+- PostgreSQL initialization now receives `APP_DB_*` and `MIGRATION_DB_*`, so a fresh
+  Compose volume creates the runtime/migration roles instead of only the bootstrap
+  superuser.
+- `/api/v1` is proxied to the API base path instead of falling through to the web
+  redirect that dropped the external port.
+- The migration image now uses a committed npm lockfile, UID 1001, a multi-stage build,
+  allow-listed Prisma install scripts and no bundled npm/corepack.
+
 ### Added (Stage 0 — documentation only)
 
 - Initial repository skeleton (documentation-first; no application code).

@@ -1,0 +1,27 @@
+          table_name          | sel | ins | upd | del
+------------------------------+-----+-----+-----+-----
+ payments                     | t   | t   | f   | f
+ audit_logs                   | t   | t   | f   | f
+ hmo_settlements              | t   | t   | f   | f
+ payment_allocations          | t   | t   | f   | f
+ invoice_items                | t   | t   | t   | f
+ invoice_adjustments          | t   | t   | f   | f
+ reservation_fee_applications | t   | t   | f   | f
+ hmo_settlement_allocations   | t   | t   | f   | f
+ refunds                      | t   | t   | t   | f
+ invoices                     | t   | t   | t   | f
+ appointments                 | t   | t   | t   | f
+ appointment_status_history   | t   | t   | f   | f
+ appointment_schedule_history | t   | t   | f   | f
+ patients                     | t   | t   | t   | f
+ users                        | t   | t   | t   | f
+ roles                        | t   | t   | t   | f
+ permissions                  | t   | t   | f   | f
+ hmo_providers                | t   | t   | t   | f
+ patient_hmo_memberships      | t   | t   | t   | f
+ hmo_authorizations           | t   | t   | t   | f
+ service_categories           | t   | t   | t   | f
+ sessions                     | t   | t   | t   | t
+ user_roles                   | t   | t   | f   | t
+ branch_holidays              | t   | t   | f   | t
+(24 rows)

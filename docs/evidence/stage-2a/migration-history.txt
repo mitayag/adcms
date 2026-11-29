@@ -1,0 +1,22 @@
+=== DB MIGRATIONS ===
+                migration_name                |          started_at           | applied
+----------------------------------------------+-------------------------------+---------
+ 20261129000100_init                          | 2026-11-29 05:26:02.725399+00 | t
+ 20261129000200_updated_at_defaults           | 2026-11-29 05:28:25.679725+00 | t
+ 20261129000300_updated_at_defaults_remaining | 2026-11-29 05:28:50.717837+00 | t
+(3 rows)
+
+=== MIGRATE STATUS ===
+ Container adcms-local-postgres-1 Running
+ Container adcms-local-postgres-1 Waiting
+ Container adcms-local-postgres-1 Healthy
+ Container adcms-local-migrate-run-49eeb7f86f7d Creating
+ Container adcms-local-migrate-run-49eeb7f86f7d Created
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "adcms_local", schema "public" at "postgres:5432"
+
+3 migrations found in prisma/migrations
+
+Database schema is up to date!

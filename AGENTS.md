@@ -249,7 +249,7 @@ scripts or bypass them.
 | TypeScript | `5.9.3` | `ts-jest` requires `<7`; do not jump to TS 7 without an ADR |
 | Next.js / React | `16.4.6` / `19.3.1` | App Router, Tailwind CSS v4 |
 | NestJS | `11.2.12` | CJS line; Nest 12 is ESM-only and conflicts with the Jest toolchain |
-| Prisma | `7.10.1` | Datasource URL lives in `prisma.config.ts`; no models yet |
+| Prisma | `7.10.1` | Datasource URL lives in `prisma.config.ts`; 40-table schema and 5 migrations (Stage 2A) |
 | PostgreSQL / Redis | `17.12` / `7.4.12` | Pinned container images; internal network only |
 | Jest / Vitest | `30.5.2` / `5.1.2` | Jest for API/worker, Vitest for web/packages |
 | Playwright | `1.65.1` | Chromium smoke tests |
@@ -270,21 +270,26 @@ pnpm security:audit
 scripts/docker-build.sh
 scripts/test-docker.sh
 scripts/container-scan.sh
+scripts/seed-dev.sh                # synthetic local fixtures only
+scripts/test-database.sh          # isolated fresh-migrate/constraint/privilege tests
 scripts/dev-up.sh / scripts/dev-down.sh
 ```
 
 - The API dev runner is `nest start --watch` (tsc-based). **Do not** switch it to
   `tsx`/esbuild: esbuild does not emit decorator metadata, which breaks Nest DI.
 - API endpoints currently implemented: `/api/v1/health`, `/api/v1/health/ready`,
-  `/api/v1/docs`, `/api/v1/docs-json`. Do not add business endpoints in Stage 1B.
+  `/api/v1/docs`, `/api/v1/docs-json`. Do not add business endpoints without the
+  authorized stage.
 - Docker rules: pinned images, non-root app containers, no DB/Redis published ports,
   no Docker socket, no privileged/host networking, liveness healthchecks must not use
   readiness, no `latest` for releases, no secrets in images/args/logs.
 - Worker has no jobs; `/ready` must remain false. Do not claim job processing.
 - GitHub remote is **blocked** because `mitayag/adcms` is public. Do not push or change
   visibility without explicit owner authorization. Do not run GHCR publishing.
-- Database models, migrations, authentication and business modules remain out of scope
-  until their authorized stages.
+- The Stage 2A database foundation is implemented. Use `adcms_app` for runtime and
+  `adcms_migrator` for migrations; never use the bootstrap superuser in the app.
+  Authentication, request-level RBAC and business modules remain out of scope until
+  their authorized stages. Do not start Stage 2B without owner authorization.
 
 ## 10. Stop conditions
 

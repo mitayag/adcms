@@ -1,0 +1,11 @@
+prisma_models=40
+prisma_enums=11
+migration_dirs=5
+application_tables=40
+enums=11
+foreign_keys=87
+check_constraints=43
+primary_keys=41
+indexes=149
+exclusion_constraints=1
+user_triggers=10

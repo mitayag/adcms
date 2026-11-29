@@ -1,0 +1,2 @@
+=== GITLEAKS ===
+gitleaks not installed; local secret-scan covers repository patterns

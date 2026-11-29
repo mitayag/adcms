@@ -1,0 +1,48 @@
+=== ROLE ATTRIBUTES/MEMBERSHIPS ===
+    rolname     | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls | member_of
+----------------+----------+-------------+---------------+----------------+--------------+-----------
+ adcms_app      | f        | f           | f             | f              | f            |
+ adcms_local    | t        | t           | t             | t              | t            |
+ adcms_migrator | f        | f           | f             | f              | f            |
+(3 rows)
+
+=== DATABASE PUBLIC PRIVILEGES ===
+    grantee     | privilege_type
+----------------+----------------
+ adcms_migrator | CREATE
+ adcms_migrator | TEMPORARY
+ adcms_migrator | CONNECT
+ adcms_app      | CONNECT
+(4 rows)
+
+=== TABLE OWNERSHIP ===
+   tableowner   | count
+----------------+-------
+ adcms_migrator |    41
+(1 row)
+
+=== APP TABLE PRIVILEGE TOTALS ===
+ sel | ins | upd | del | count
+-----+-----+-----+-----+-------
+ t   | t   | f   | t   |     4
+ t   | t   | f   | f   |    10
+ t   | t   | t   | t   |     3
+ t   | t   | t   | f   |    23
+ f   | f   | f   | f   |     1
+(5 rows)
+
+=== APP SENSITIVE PRIVILEGES ===
+          table_name          | upd | del
+------------------------------+-----+-----
+ payments                     | f   | f
+ payment_allocations          | f   | f
+ audit_logs                   | f   | f
+ hmo_settlements              | f   | f
+ hmo_settlement_allocations   | f   | f
+ reservation_fee_applications | f   | f
+ invoice_adjustments          | f   | f
+ appointment_status_history   | f   | f
+ appointment_schedule_history | f   | f
+ refunds                      | t   | f
+ invoice_items                | t   | f
+(11 rows)

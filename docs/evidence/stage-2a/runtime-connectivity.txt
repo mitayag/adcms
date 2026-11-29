@@ -1,0 +1,4 @@
+=== RUNTIME USER ===
+url_user=adcms_app
+{"current_user":"adcms_app","current_database":"adcms_local","tz":"UTC"}
+{"status":"ok","ready":true,"app":"adcms-api","version":"0.1.0-stage1b","timestamp":"2026-11-29T05:33:43.026Z","dependencies":{"database":{"configured":true,"status":"up"},"redis":{"configured":true,"status":"up"}}}

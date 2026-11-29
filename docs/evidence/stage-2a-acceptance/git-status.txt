@@ -1,0 +1,52 @@
+=== GIT STATUS FINAL ===
+head=c08aa2b44e3c3125fd7f65141b11f9a69c416b91
+branch=main
+commits_since_baseline=0
+ui_diff_since_baseline=0
+prior_review_tracked=no
+prior_review_sha256=259cf4fe3ba7499e219dc080d594cad82ad81f8cd67dad0a463603e94295da70
+tracked_secrets=0
+diff_check_exit=0
+status_short:
+ M .env.development.example
+ M .env.production.example
+ M .env.test.example
+ M AGENTS.md
+ M CHANGELOG.md
+ M README.md
+ M compose.yaml
+ M docs/PROJECT-ROADMAP.md
+ M docs/PROJECT-STATUS.md
+ M docs/architecture/DATABASE-DESIGN.md
+ M docs/architecture/SYSTEM-ARCHITECTURE.md
+ M docs/deployment/DOCKER-ARCHITECTURE.md
+ M docs/deployment/ENVIRONMENT-CONFIGURATION.md
+ M docs/development/DEPENDENCY-INVENTORY.md
+ M docs/development/IMPLEMENTATION-PLAN.md
+ M docs/development/LOCAL-DEVELOPMENT-GUIDE.md
+ M docs/development/STAGE-ACCEPTANCE-CRITERIA.md
+ M docs/requirements/RTM.md
+ M docs/security/CONTAINER-SECURITY-BASELINE.md
+ M docs/testing/TEST-CASE-INVENTORY.md
+ M packages/database/package.json
+ M packages/database/prisma.config.ts
+ M packages/database/prisma/schema.prisma
+ M pnpm-lock.yaml
+ M scripts/validate-docs.mjs
+?? docs/architecture/DATA-DICTIONARY.md
+?? docs/architecture/DATABASE-REQUIREMENTS-TRACEABILITY.md
+?? docs/development/DATABASE-MIGRATIONS.md
+?? docs/development/DATABASE-SEEDING.md
+?? docs/evidence/stage-2a-acceptance/
+?? docs/evidence/stage-2a/
+?? docs/reports/STAGE-2A-ACCEPTANCE-REVIEW.md
+?? docs/reports/STAGE-2A-COMPLETION-REPORT.md
+?? docs/reports/STAGE-2A-INDEPENDENT-REVIEW.md
+?? docs/security/DATABASE-SECURITY.md
+?? infrastructure/docker/Dockerfile.migrate
+?? infrastructure/docker/migrate-entrypoint.sh
+?? infrastructure/docker/migrate-package.json
+?? infrastructure/docker/postgres-init/
+?? packages/database/prisma/migrations/
+?? scripts/seed-dev.sh
+?? scripts/test-database.sh

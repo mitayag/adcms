@@ -1,0 +1,15 @@
+=== SYNTHETIC FIXTURE/PRIORITY CHECKS ===
+seed_synthetic_password_rows:
+5
+seed_non_synthetic_email_rows:
+0
+seed_non_synthetic_patient_rows:
+0
+seed_guard_prod_test:
+PASS_REFUSED_PRODUCTION
+Refusing to seed synthetic fixtures with NODE_ENV/APP_ENV=production.
+seed_in_compose:
+tracked_secrets:
+0
+ignored_local_env:
+.gitignore:15:secrets/	secrets/local-runtime.env

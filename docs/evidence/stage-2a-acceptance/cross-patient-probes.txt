@@ -1,0 +1,16 @@
+=== CROSS-PATIENT FINANCIAL PROBES (rolled back) ===
+BEGIN
+INSERT 0 1
+INSERT 0 1
+                  result
+-------------------------------------------
+ cross_patient_payment_allocation=accepted
+(1 row)
+
+INSERT 0 1
+              result
+----------------------------------
+ cross_patient_hmo_claim=accepted
+(1 row)
+
+ROLLBACK

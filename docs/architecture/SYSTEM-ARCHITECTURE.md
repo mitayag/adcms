@@ -85,7 +85,7 @@ and business modules are not implemented.
 | `packages/validation` | Zod config schemas | Foundation only |
 | `packages/config` | Public/server config separation | Server entry `@adcms/config/server` |
 | `packages/ui` | Brand tokens + badge | Minimal |
-| `packages/database` | Prisma 7 tooling, model-free schema | No models/migrations |
+| `packages/database` | Prisma 7 schema/client, migrations, seed and tests | 40 tables, 11 enums, 5 migrations (Stage 2A) |
 
 Stage 1A readiness returned `503`/`ready:false` before dependencies existed. **Stage 1B**
 adds containerized PostgreSQL/Redis and real `SELECT 1`/`PING` readiness probes; the

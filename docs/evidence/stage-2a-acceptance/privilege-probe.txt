@@ -1,0 +1,14 @@
+          table_name          | sel | ins | upd | del
+------------------------------+-----+-----+-----+-----
+ payments                     | t   | t   | f   | f
+ audit_logs                   | t   | t   | f   | f
+ hmo_settlements              | t   | t   | f   | f
+ payment_allocations          | t   | t   | t   | f
+ invoice_items                | t   | t   | t   | f
+ invoice_adjustments          | t   | t   | t   | f
+ reservation_fee_applications | t   | t   | t   | f
+ hmo_settlement_allocations   | t   | t   | t   | f
+ refunds                      | t   | t   | t   | f
+ invoices                     | t   | t   | t   | f
+ appointments                 | t   | t   | t   | f
+(11 rows)

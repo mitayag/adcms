@@ -1,8 +1,8 @@
 # Docker Architecture
 
 **Project:** ADCMS
-**Stage:** 1B — implemented locally
-**Status:** Development/test/production-like stacks validated; **no VM deployment**
+**Stage:** 1B/2A — implemented locally
+**Status:** Development/test/production-like stacks validated; database foundation and migration job implemented; **no VM deployment**
 **Related:** `LOCAL-DOCKER-GUIDE.md`, `CI-CD-DESIGN.md`, ADR-004, ADR-010, ADR-011
 
 ---
@@ -20,6 +20,7 @@ flowchart TB
     WK[adcms-worker] --> RD
     WK -->|health 4100 internal| WK
     WEB -->|edge network| API
+    MJ[adcms-migrate<br/>one-shot tools profile] -->|migrations| DB
 ```
 
 Only the proxy publishes a port (production-like). PostgreSQL and Redis are on an
@@ -35,6 +36,7 @@ production-like mode; development/test publish only its health port on loopback.
 | `adcms-web:0.1.0-stage1b` | `infrastructure/docker/Dockerfile.web` | Node 24.22.3 bookworm-slim | Node 24.22.3 alpine3.24 | 1001:1001 | ~305 MB |
 | `adcms-api:0.1.0-stage1b` | `Dockerfile.api` | Node 24.22.3 bookworm-slim | Node 24.22.3 alpine3.24 | 1001:1001 | ~354 MB |
 | `adcms-worker:0.1.0-stage1b` | `Dockerfile.worker` | Node 24.22.3 bookworm-slim | Node 24.22.3 alpine3.24 | 1001:1001 | ~261 MB |
+| `adcms-migrate:0.1.0-stage2a` | `Dockerfile.migrate` | Node 24.22.3 • deps stage | Node 24.22.3 alpine3.24 | 1001:1001 | ~132 MB |
 | `adcms-dev-*:dev` | `Dockerfile.dev` | Node 24.22.3 bookworm-slim | same | 1000:1000 | dev-only |
 
 - Build stages install pnpm 11.24.0 and use `pnpm install --frozen-lockfile`.
@@ -46,6 +48,10 @@ production-like mode; development/test publish only its health port on loopback.
   public assets (including the preserved logo).
 - API/worker use `pnpm deploy --legacy --prod` staging and exclude source, tests,
   tsconfig and dev dependencies.
+- The migration image contains only the Prisma CLI, schema, migrations and hardening
+  SQL; it runs once under the `tools` profile, not as a long-running service, as UID
+  1001, and scans clean. It uses a committed npm lockfile with allow-listed Prisma
+  install scripts and applies runtime privilege hardening after deploy.
 - No secrets, `.env` files or Git tokens are copied into images.
 
 ---
@@ -58,6 +64,7 @@ production-like mode; development/test publish only its health port on loopback.
 | `compose.development.yaml` | Dev image, source mounts, loopback 3300/4300/4310 |
 | `compose.test.yaml` | Isolated test stack, loopback 3100/4100/4110 |
 | `compose.production.yaml` | Prebuilt images + Nginx proxy on 8080; no source mounts |
+| `compose*.yaml` `migrate` | One-shot migration service, profile `tools`, migration role |
 
 - Development and test publish loopback-only ports.
 - Production-like publishes only the proxy.
@@ -97,7 +104,7 @@ Persistence was verified across container restarts with synthetic markers. This 
 
 - Database/Redis outage: API liveness 200, readiness 503; recovery restores readiness.
 - Compose healthchecks target liveness, so dependency outages do not cause restart loops.
-- Readiness does not establish business schema readiness.
+- Readiness does not establish business schema or module readiness.
 
 ---
 
@@ -105,8 +112,10 @@ Persistence was verified across container restarts with synthetic markers. This 
 
 - Image `postgres:17.12-bookworm` pinned by digest.
 - UTF8 / `C.UTF-8`, UTC server timezone, `btree_gist` extension.
-- Empty application database prepared for Stage 2A.
-- **No business tables, no migrations, no patient data.**
+- Stage 2A schema applied: 40 tables/11 enums/5 migrations; runtime role `adcms_app`;
+  migration role `adcms_migrator`; synthetic local fixtures only. The PostgreSQL init
+  script receives the role variables and provisions roles on a fresh volume.
+- One-shot `migrate` service under the `tools` profile; no published DB port.
 - Internal network only; no host port; persistent volume.
 - ADR-011 documents the version rationale.
 
@@ -136,6 +145,7 @@ Persistence was verified across container restarts with synthetic markers. This 
   emulation. No ARM64-only claim is made.
 - No production Linux VM, DNS, TLS, external proxy, monitoring or backup was provisioned.
 - Host port 3000 was occupied by an unrelated service; ADCMS uses configurable ports.
-- Prisma on Alpine/musl must be validated at Stage 2A; Prisma is not in the Stage 1B
-  runtime image.
+- Prisma 7.10.1 was validated with the pinned Node/TypeScript toolchain; the one-shot
+  migration image runs the Prisma CLI on Alpine and scans clean. Prisma client is not
+  loaded by the Stage 2A API/worker runtime because no business endpoints exist yet.
 - Docker Desktop is used locally; production Linux Docker behavior is not fully verified.

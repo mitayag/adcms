@@ -1,0 +1,7 @@
+=== FULL AUDIT (audit-level high) ===
+2 vulnerabilities found
+Severity: 2 moderate
+exit=0
+=== PRODUCTION AUDIT (audit-level low) ===
+No known vulnerabilities found
+exit=0

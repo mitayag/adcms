@@ -1,0 +1,8 @@
+ Container adcms-local-postgres-1 Running
+ Container adcms-local-postgres-1 Waiting
+ Container adcms-local-postgres-1 Healthy
+ Container adcms-local-migrate-run-ef670b43e73c Creating
+ Container adcms-local-migrate-run-ef670b43e73c Created
+Loaded Prisma config from prisma.config.ts.
+
+No difference detected.

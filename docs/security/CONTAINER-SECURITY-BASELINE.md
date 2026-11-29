@@ -1,7 +1,7 @@
 # Container Security Baseline
 
 **Project:** ADCMS
-**Stage:** 1B
+**Stage:** 1B/2A
 **Related:** `SECURITY-REQUIREMENTS.md`, `THREAT-MODEL.md`, ADR-010, ADR-011, `../deployment/DOCKER-ARCHITECTURE.md`
 
 ---
@@ -82,8 +82,9 @@ runtime, removing npm and applying `apk upgrade`. No vulnerabilities were suppre
 
 ## 6. Residual risks
 
-- Alpine/musl compatibility for Prisma at Stage 2A must be verified; Prisma is not in
-  the Stage 1B runtime image.
+- Prisma 7.10.1 is validated with the pinned toolchain. The one-shot migration image
+  runs the Prisma CLI on Alpine as UID 1001 and scans clean; it is not an application
+  runtime.
 - `apk upgrade` uses package state at build time; rebuilds must remain pinned by base
   digest and scanned in CI.
 - Redis password is visible in the container process list; network exposure is internal

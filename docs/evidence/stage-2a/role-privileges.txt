@@ -1,0 +1,20 @@
+=== ROLE ATTRIBUTES ===
+    rolname     | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls
+----------------+----------+-------------+---------------+----------------+--------------
+ adcms_app      | f        | f           | f             | f              | f
+ adcms_local    | t        | t           | t             | t              | t
+ adcms_migrator | f        | f           | f             | f              | f
+(3 rows)
+
+=== PRIVILEGE CHECKS (app) ===
+ app_create_schema | app_update_payments | app_delete_payments | app_update_audit | app_read_patients | app_update_invoices
+-------------------+---------------------+---------------------+------------------+-------------------+---------------------
+ f                 | f                   | f                   | f                | t                 | t
+(1 row)
+
+=== APP MEMBERSHIPS ===
+=== AUTO-HARDENING (post-deploy) ===
+ app_create | pay_update | pay_delete | audit_update | patient_read | inv_update
+------------+------------+------------+--------------+--------------+------------
+ f          | f          | f          | f            | t            | t
+(1 row)

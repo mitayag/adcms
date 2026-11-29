@@ -1,0 +1,11 @@
+=== MIGRATION IMAGE REPRODUCIBILITY ===
+base=node:24.22.3-alpine3.24 pinned digest
+package_lock_sha256=820341ee51a6ba10211bc41eb9a14cb4fca1e375fb49630596414c6aa0590eac
+prisma=7.10.1
+effect=3.22.5
+install=npm ci --omit=dev --strict-allow-scripts
+allow_scripts=prisma,@prisma/engines
+image_user=1001:1001
+image_size_bytes=132299150
+engine_bundled=schema-engine-linux-musl-arm64-openssl-3.0.x
+scan_critical_high=0

@@ -1,7 +1,7 @@
 # Dependency Inventory
 
 **Project:** ADCMS
-**Stage:** 1B (container and CI foundation)
+**Stage:** 1B/2A (container, CI and database foundation)
 **Lockfile:** `pnpm-lock.yaml` (all versions exact; `pnpm install --frozen-lockfile`)
 **Related:** `../decisions/ADR-009-DEVELOPMENT-TOOLCHAIN.md`, `LOCAL-DEVELOPMENT-GUIDE.md`
 
@@ -97,10 +97,11 @@ them by package name.
 | `@adcms/validation` | `@adcms/shared`, `zod` 4.6.7 | `vitest` 5.1.2 |
 | `@adcms/config` | `@adcms/shared`, `@adcms/validation` | `vitest` 5.1.2 |
 | `@adcms/ui` | peer `react ^19` | `react` 19.3.1, `@types/react` 19.3.3, `vitest` 5.1.2 |
-| `@adcms/database` | none yet | `prisma` 7.10.1 |
+| `@adcms/database` | `@prisma/client` 7.10.1 | `prisma` 7.10.1 |
 
-`@adcms/database` intentionally has **no** `@prisma/client` and no models in Stage 1A.
-The Prisma CLI is used only to validate/format the model-free schema.
+`@adcms/database` now includes `@prisma/client` 7.10.1 and a 40-table/11-enum schema
+with five versioned migrations. The Prisma CLI is used for validate, generate,
+migrate status/deploy and drift checks.
 
 ---
 
@@ -120,9 +121,12 @@ from `package.json`).
 
 ---
 
-## 4. Dependency audit (actual, Stage 1B)
+## 4. Dependency audit (actual, Stage 1B/2A)
 
-Commands: `pnpm audit --json` and `pnpm audit --prod --json` under Node 24.22.3.
+Commands: `pnpm audit --json`, `pnpm audit --prod --json` and
+`pnpm audit --audit-level high` under Node 24.22.3. Stage 2A final: exit 0 at high
+threshold, 0 high/critical, 2 moderate dev-only (`glob`, `minimatch`); production
+`--prod` remains 0.
 
 | Graph | Critical | High | Moderate | Low | Info |
 | --- | --- | --- | --- | --- | --- |

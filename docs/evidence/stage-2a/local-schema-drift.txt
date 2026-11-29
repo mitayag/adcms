@@ -1,0 +1,11 @@
+=== LOCAL DRIFT ===
+ Container adcms-local-postgres-1 Running
+ Container adcms-local-postgres-1 Waiting
+ Container adcms-local-postgres-1 Healthy
+ Container adcms-local-migrate-run-c3d526bd48a3 Creating
+ Container adcms-local-migrate-run-c3d526bd48a3 Created
+Loaded Prisma config from prisma.config.ts.
+
+No difference detected.
+
+drift_exit=0

@@ -150,6 +150,19 @@ Playwright (E2E), shell/container checks (Ops/CI).
 - Proposed-feature tests (TC-FUT-*) remain deferred until scope approval; they must
   not be implemented as part of Release 1.0 without authorization.
 
+## Stage 2A execution status (2026-11-29)
+
+| Test ID | Stage 2A result | Evidence |
+| --- | --- | --- |
+| TC-OPS-002 | PASS — persistence remains verified from Stage 1B | `docs/evidence/stage-1b/docker-test-suite.txt` |
+| TC-OPS-004 | PASS WITH ADVISORY — forward deploy, repeat deploy, drift and backup/restore rollback pass; Prisma is forward-only and no destructive down migration exists | `docs/evidence/stage-2a/database-tests.txt`, `migration-history.txt` |
+| TC-OPS-008 | PASS — app and migration images scan clean after remediation | `docs/evidence/stage-2a/container-scan.txt` |
+
+The Stage 2A database suite is 84/84 passing (`scripts/test-database.sh`), covering
+fresh migration, repeat deploy, drift, constraints, cross-branch rejection, decimal and
+timezone behavior, transaction rollback, backup/restore, seed repeatability and runtime
+privileges.
+
 ## Stage 1B execution status (2026-11-28)
 
 These are actual Stage 1B results for foundation/operational cases. Business cases

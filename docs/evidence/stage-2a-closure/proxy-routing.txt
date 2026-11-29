@@ -1,0 +1,13 @@
+=== PROXY ROUTING ===
+before=301 Location: http://localhost/api/v1/ (port dropped)
+after:
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Sun, 29 Nov 2026 21:54:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 127
+Connection: keep-alive
+x-request-id: f480a90f9fd0c459684904438340290d
+Vary: Origin
+health_status=200
+docs_status=200

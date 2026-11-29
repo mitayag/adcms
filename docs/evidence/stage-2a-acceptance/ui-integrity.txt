@@ -1,0 +1,18 @@
+=== UI BASELINE INTEGRITY ===
+5d6c967f1024004dfeb8f40a983e0e773a1efb1d3faf491a02551ab3508876c6  docs/design/approved/ADCMS-DASHBOARD-APPROVED.png
+expected=5d6c967f1024004dfeb8f40a983e0e773a1efb1d3faf491a02551ab3508876c6
+ui_diff_since_c08aa2b:
+ui_diff_count=0
+screens_routes:
+Route (app)
+synthetic_labels:
+apps/web/app/dashboard/error.tsx:18:        No patient or financial data is shown in this design-baseline preview. Try loading the
+apps/web/app/dashboard/page.tsx:10:  description: 'Approved ADCMS dashboard design baseline preview.',
+apps/web/app/dashboard/page.tsx:28:          title="The data shown is synthetic illustrative data, not operational clinic records."
+apps/web/app/dashboard/page.tsx:30:          UI Design Baseline v1.0 · Synthetic preview
+apps/web/app/dashboard/page.tsx:51:          UI Design Baseline v1.0 · Illustrative synthetic data · Backend modules not implemented
+apps/web/components/dashboard/weekly-appointments-chart.tsx:5:import { previewWeeklyAppointments } from '../../lib/dashboard-preview';
+apps/web/components/dashboard/weekly-appointments-chart.tsx:16:const slot = plotWidth / previewWeeklyAppointments.length;
+apps/web/components/dashboard/weekly-appointments-chart.tsx:20:  const total = previewWeeklyAppointments.reduce((sum, item) => sum + item.value, 0);
+e2e_result:
+  10 passed (3.4s)

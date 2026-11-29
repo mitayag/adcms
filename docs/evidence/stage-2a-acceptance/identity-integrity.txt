@@ -1,0 +1,13 @@
+=== CASE/BLANK UNIQUENESS PROBES (rolled back) ===
+-- INSERT INTO branches (id, code, name) VALUES ('99999999-9999-4999-8999-999999999993','MAIN','duplicate upper code');
+BEGIN
+INSERT 0 1
+ROLLBACK
+-- INSERT INTO branches (id, code, name) VALUES ('99999999-9999-4999-8999-999999999994','   ','blank code');
+BEGIN
+INSERT 0 1
+ROLLBACK
+-- INSERT INTO users (id, email, password_hash, display_name) SELECT '99999999-9999-4999-8999-999999999995', upper(email), password_hash, 'duplicate upper email' FROM users LIMIT 1;
+BEGIN
+INSERT 0 1
+ROLLBACK

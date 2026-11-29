@@ -79,14 +79,19 @@ Services/pricing precede scheduling so eligibility and prices exist before booki
 - **Not performed:** VM/staging/production deployment, TLS, backups, migrations,
   rollback, production secrets.
 
-## Stage 2A — Database foundation
+## Stage 2A — Database foundation 🟡 (implemented; review pending)
 
-- [ ] Prisma schema/migrations apply cleanly; rollback documented and tested.
-- [ ] `adcm-migrate` one-shot job works.
-- [ ] Seeds are synthetic and dev-only.
-- [ ] DB persistence verified.
-- **Evidence:** migration output; report.
-- **Tests:** TC-OPS-002/004.
+- [x] Prisma schema/migrations apply cleanly; backup/restore rollback documented and
+  tested. Prisma is forward-only; no destructive down migration exists (advisory).
+- [x] One-shot `adcms-migrate` service works under the `tools` profile.
+- [x] Seeds are synthetic, repeatable and dev-only.
+- [x] DB persistence verified (Stage 1B; schema/data survive recreation).
+- [x] Runtime/migration roles enforce least privilege; app runs as `adcms_app`.
+- [x] 84/84 database tests pass; containers scan clean.
+- [x] Independent acceptance review completed — **ACCEPTED WITH ADVISORIES**.
+- [ ] Project-owner formal approval.
+- **Evidence:** `docs/evidence/stage-2a/`; `docs/reports/STAGE-2A-COMPLETION-REPORT.md`.
+- **Tests:** TC-OPS-002/004/008.
 
 ## Stage 2B — Auth, RBAC, audit
 

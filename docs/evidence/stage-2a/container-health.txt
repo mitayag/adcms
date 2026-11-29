@@ -1,0 +1,19 @@
+=== CONTAINER HEALTH ===
+adcms-local-api-1	api	running	healthy
+adcms-local-postgres-1	postgres	running	healthy
+adcms-local-proxy-1	proxy	running	healthy
+adcms-local-redis-1	redis	running	healthy
+adcms-local-web-1	web	running	healthy
+adcms-local-worker-1	worker	running	healthy
+=== API READINESS ===
+{"status":"ok","ready":true,"app":"adcms-api","version":"0.1.0-stage1b","timestamp":"2026-11-29T05:45:40.541Z","dependencies":{"database":{"configured":true,"status":"up"},"redis":{"configured":true,"status":"up"}}}=== DASHBOARD ===
+dashboard_http=200
+=== RUNTIME ROLE CONNECTIONS ===
+   usename   | count
+-------------+-------
+ adcms_app   |     1
+ adcms_local |     1
+(2 rows)
+
+=== APP ROLE PROBE ===
+adcms_app|UTC|3

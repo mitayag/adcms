@@ -1,7 +1,7 @@
 # Environment Configuration
 
 **Project:** ADCMS
-**Status:** Design baseline (Stage 0). **No live configuration or secrets exist.**
+**Status:** Stage 2A database configuration implemented locally; no production secrets or deployment.
 **Related:** `DOCKER-ARCHITECTURE.md`, `DEPLOYMENT-GUIDE.md`, `../security/SECURITY-REQUIREMENTS.md`
 
 ---
@@ -33,7 +33,7 @@ the implemented foundation:
 | `API_PORT` | `4000` | No | API |
 | `WEB_PORT` | `3000` | No | Web |
 | `CORS_ORIGINS` | `http://localhost:3000` | No | API CORS (comma-separated) |
-| `DATABASE_URL` | unset | Yes | Reserved for Stage 2A (optional now) |
+| `DATABASE_URL` | unset | Yes | API/worker/migrator (runtime role in containers) |
 | `REDIS_URL` | unset | Yes | Reserved for jobs (optional now) |
 
 - Validation is performed by `@adcms/validation` (`serverEnvSchema`) and fails fast
@@ -62,6 +62,10 @@ Required Docker variables (Compose fails if absent; no insecure fallback):
 | `POSTGRES_PASSWORD` | **Yes** | Database password |
 | `POSTGRES_DB` | No | Database name |
 | `REDIS_PASSWORD` | **Yes** | Redis authentication |
+| `APP_DB_USER` | No | Runtime role (`adcms_app`) |
+| `APP_DB_PASSWORD` | **Yes** | Runtime role password |
+| `MIGRATION_DB_USER` | No | Migration owner (`adcms_migrator`) |
+| `MIGRATION_DB_PASSWORD` | **Yes** | Migration role password |
 | `ADCMS_IMAGE_PREFIX` | No | `adcms` locally or `ghcr.io/OWNER/adcms` when authorized |
 | `ADCMS_IMAGE_TAG` | No | e.g. `0.1.0-stage1b` |
 | `APP_VERSION` | No | `0.1.0-stage1b` |
@@ -70,9 +74,14 @@ Required Docker variables (Compose fails if absent; no insecure fallback):
 | `PUBLIC_ORIGIN` | No | Production-like CORS origin (e.g. `http://localhost:8080`) |
 | `PROXY_PORT` | No | Production-like proxy host port (default 8080) |
 
+The PostgreSQL container also receives `APP_DB_*`/`MIGRATION_DB_*` so
+`postgres-init/02-roles.sh` can provision least-privilege roles on a fresh volume. These
+values are required by Compose and must never be committed.
+
 `DATABASE_URL` and `REDIS_URL` are constructed inside Compose from the required values;
-they are not committed. Passwords containing URL-reserved characters must be
-URL-encoded or replaced with URL-safe generated values.
+they are not committed. The API/worker receive the `adcms_app` URL; the one-shot
+`migrate` service receives the `adcms_migrator` URL. Passwords containing URL-reserved
+characters must be URL-encoded or replaced with URL-safe generated values.
 
 Docker secrets rules:
 

@@ -1,0 +1,9 @@
+=== api DB identity ===
+{"user":"adcms_app","host":"postgres","port":"5432","database":"adcms_local","passwordPresent":true}
+=== worker DB identity ===
+DATABASE_URL=unset
+=== DB SESSIONS ===
+   usename   | application_name | client_addr | state  |         backend_start
+-------------+------------------+-------------+--------+-------------------------------
+ adcms_local | psql             |             | active | 2026-11-29 06:06:45.186973+00
+(1 row)

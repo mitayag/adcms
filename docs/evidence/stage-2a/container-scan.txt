@@ -1,0 +1,19 @@
+=== STAGE 2A CONTAINER SCAN ===
+Tool: Trivy 0.76.2 (pinned digest)
+Scope: critical/high vulnerabilities
+
+App images (ADCMS_IMAGE_TAG=0.1.0-stage1b):
+  api-critical-high.json:    {}
+  web-critical-high.json:    {}
+  worker-critical-high.json: {}
+  Result: 0 critical, 0 high
+
+Migration image (`adcms-migrate:0.1.0-stage2a`), remediation sequence:
+  1. Initial Debian/npm-based image: 1 critical + 45 high (base OS/npm transitive).
+  2. Switched to Alpine Node runtime: 1 high (`effect` 3.20.0 ReDoS CVE-2026-121707).
+  3. Added npm override `effect` 3.22.5, UID 1001 runtime and post-deploy privilege
+     hardening; rebuilt: {}
+  Result: 0 critical, 0 high
+
+The migration image is a one-shot `tools` profile container, not a long-running
+application service. It still requires production hardening before deployment use.

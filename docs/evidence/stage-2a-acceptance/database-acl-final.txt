@@ -1,0 +1,13 @@
+=== DATABASE ACL FINAL ===
+   datname   |                             datacl
+-------------+----------------------------------------------------------------
+ adcms_local | {adcms_migrator=CTc/adcms_migrator,adcms_app=c/adcms_migrator}
+(1 row)
+
+    grantee     | privilege_type
+----------------+----------------
+ adcms_migrator | CREATE
+ adcms_migrator | TEMPORARY
+ adcms_migrator | CONNECT
+ adcms_app      | CONNECT
+(4 rows)

@@ -1,0 +1,7 @@
+2 vulnerabilities found
+Severity: 2 moderate
+
+exit_code=0 (pnpm audit --audit-level high)
+Interpretation: 0 high/critical; 2 moderate dev-only glob/minimatch.
+
+Production graph: exit=0; 0 findings at low threshold.

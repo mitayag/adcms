@@ -1,0 +1,8 @@
+=== NEW OBJECT DEFAULT PRIVILEGES ===
+CREATE TABLE
+ sel | ins | upd | del
+-----+-----+-----+-----
+ t   | t   | f   | f
+(1 row)
+
+DROP TABLE

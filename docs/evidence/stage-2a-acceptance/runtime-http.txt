@@ -1,0 +1,16 @@
+=== RUNTIME HTTP FINAL ===
+/ status=200
+/dashboard status=200
+/api/health status=200
+/api/v1 status=301
+/api/v1/health status=200
+{"status":"ok","app":"adcms-api","version":"0.1.0-stage1b","environment":"production","timestamp":"2026-11-29T06:26:22.483Z","uptimeSeconds":3422}
+/api/v1/health/ready status=200
+{"status":"ok","ready":true,"app":"adcms-api","version":"0.1.0-stage1b","timestamp":"2026-11-29T06:26:22.566Z","dependencies":{"database":{"configured":true,"status":"up"},"redis":{"configured":true,"status":"up"}}}
+/api/v1/docs status=200
+=== API SESSIONS ===
+   usename   | application_name |  client_addr  | state
+-------------+------------------+---------------+--------
+ adcms_app   |                  | 192.168.192.5 | idle
+ adcms_local | psql             |               | active
+(2 rows)

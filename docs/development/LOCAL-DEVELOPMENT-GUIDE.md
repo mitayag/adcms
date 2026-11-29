@@ -100,7 +100,7 @@ packages/
   validation/ Zod env/config schemas + tests
   config/     public (.) and server-only (./server) entries
   ui/         brand tokens, minimal Badge
-  database/   Prisma 7 tooling, model-free schema
+  database/   Prisma 7 schema, migrations, seed and database tests
 tests/
   integration/ workspace package resolution
   e2e/         Playwright browser smoke tests
@@ -176,6 +176,7 @@ behavior; business tests are planned in `../testing/TEST-CASE-INVENTORY.md`.
 | Docker web EACCES `.next` | Dev overlay must reset base tmpfs and run as UID 1000 |
 | Docker worker health unreachable | Dev/test overlays attach worker to edge for the loopback health port |
 | `prisma validate` complains about datasource `url` | Prisma 7 uses `packages/database/prisma.config.ts`; set `DATABASE_URL` in the environment |
+| Database migrations/seed | `docker compose ... --profile tools run --rm migrate`; `scripts/seed-dev.sh`; `scripts/test-database.sh` |
 | Prisma Node support | Resolved: Node 24.22.3 is within Prisma 7.10.1's supported range |
 | Playwright: executable not found | `pnpm exec playwright install chromium` |
 | `pnpm format:check` fails after editing docs | Docs are intentionally ignored by Prettier; format code only |

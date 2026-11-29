@@ -1,0 +1,22 @@
+=== CROSS-BRANCH FINANCIAL PROBES (rolled back) ===
+BEGIN
+INSERT 0 1
+INSERT 0 1
+                  result
+------------------------------------------
+ payment_allocation_cross_branch=accepted
+(1 row)
+
+INSERT 0 1
+                      result
+---------------------------------------------------
+ reservation_fee_application_cross_branch=accepted
+(1 row)
+
+INSERT 0 1
+            result
+------------------------------
+ refund_cross_branch=accepted
+(1 row)
+
+ROLLBACK

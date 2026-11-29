@@ -18,16 +18,16 @@ README.md AGENTS.md CHANGELOG.md .gitignore
 docs/requirements/PROJECT-OVERVIEW.md docs/requirements/SRS.md docs/requirements/RTM.md
 docs/requirements/BUSINESS-RULES.md docs/requirements/OPEN-QUESTIONS.md
 docs/requirements/SCOPE-AND-PRIORITIES.md docs/requirements/REQUIREMENTS-CHANGE-LOG.md
-docs/architecture/SDD.md docs/architecture/DATABASE-DESIGN.md docs/architecture/API-DESIGN.md
+docs/architecture/SDD.md docs/architecture/DATABASE-DESIGN.md docs/architecture/DATA-DICTIONARY.md docs/architecture/DATABASE-REQUIREMENTS-TRACEABILITY.md docs/architecture/API-DESIGN.md
 docs/architecture/SYSTEM-ARCHITECTURE.md docs/architecture/INTEGRATION-DESIGN.md
 docs/design/UI-UX-SPECIFICATION.md docs/design/BRANDING-GUIDELINES.md
 docs/design/NAVIGATION-STRUCTURE.md docs/design/SCREEN-INVENTORY.md
 docs/design/WORKFLOW-WIREFRAMES.md
 assets/branding/clinic-logo.png
 docs/security/SECURITY-REQUIREMENTS.md docs/security/THREAT-MODEL.md
-docs/security/RBAC-MATRIX.md docs/security/DATA-PRIVACY.md
+docs/security/RBAC-MATRIX.md docs/security/DATABASE-SECURITY.md docs/security/DATA-PRIVACY.md
 docs/security/DATA-CLASSIFICATION.md docs/security/INCIDENT-RESPONSE-PLAN.md
-docs/development/IMPLEMENTATION-PLAN.md docs/development/DEVELOPMENT-STANDARDS.md
+docs/development/IMPLEMENTATION-PLAN.md docs/development/DATABASE-MIGRATIONS.md docs/development/DATABASE-SEEDING.md docs/development/DEVELOPMENT-STANDARDS.md
 docs/development/GIT-WORKFLOW.md docs/development/DEFINITION-OF-DONE.md
 docs/development/STAGE-ACCEPTANCE-CRITERIA.md
 docs/testing/TESTING-STRATEGY.md docs/testing/TEST-CASE-INVENTORY.md
@@ -44,7 +44,7 @@ docs/decisions/ADR-009-DEVELOPMENT-TOOLCHAIN.md
 docs/decisions/ADR-010-NODE-LTS-AND-CONTAINER-RUNTIME.md
 docs/decisions/ADR-011-DATABASE-AND-REDIS-CONTAINER-VERSIONS.md
 docs/PROJECT-STATUS.md docs/PROJECT-ROADMAP.md docs/RISK-REGISTER.md
-docs/reports/STAGE-0-COMPLETION-REPORT.md docs/reports/STAGE-1A-COMPLETION-REPORT.md docs/reports/STAGE-1B-COMPLETION-REPORT.md docs/reports/UI-DESIGN-BASELINE-V1-REPORT.md docs/reports/UI-BASELINE-V1-FORMAL-CLOSURE-REPORT.md
+docs/reports/STAGE-0-COMPLETION-REPORT.md docs/reports/STAGE-1A-COMPLETION-REPORT.md docs/reports/STAGE-1B-COMPLETION-REPORT.md docs/reports/STAGE-2A-COMPLETION-REPORT.md docs/reports/STAGE-2A-ACCEPTANCE-REVIEW.md docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md docs/reports/UI-DESIGN-BASELINE-V1-REPORT.md docs/reports/UI-BASELINE-V1-FORMAL-CLOSURE-REPORT.md
 docs/development/LOCAL-DEVELOPMENT-GUIDE.md docs/development/DEPENDENCY-INVENTORY.md
 docs/deployment/LOCAL-DOCKER-GUIDE.md docs/deployment/GITHUB-REPOSITORY-SETUP.md
 docs/deployment/CONTAINER-REGISTRY-GUIDE.md docs/security/CONTAINER-SECURITY-BASELINE.md
@@ -52,7 +52,7 @@ docs/design/UI-DESIGN-SOURCE-OF-TRUTH.md docs/design/UI-DESIGN-SYSTEM.md
 docs/design/UI-COMPONENT-STANDARDS.md docs/design/UI-ACCEPTANCE-CRITERIA.md
 docs/design/UI-REQUIREMENTS-TRACEABILITY.md docs/design/approved/ADCMS-DASHBOARD-APPROVED.png
 compose.yaml compose.development.yaml compose.test.yaml compose.production.yaml
-infrastructure/docker/Dockerfile.web infrastructure/docker/Dockerfile.api
+infrastructure/docker/Dockerfile.web infrastructure/docker/Dockerfile.api infrastructure/docker/Dockerfile.migrate
 infrastructure/docker/Dockerfile.worker infrastructure/docker/Dockerfile.dev
 .github/workflows/ci.yml .github/workflows/security.yml .github/workflows/release.yml
 assets/branding/clinic-logo.png

@@ -1,0 +1,6 @@
+=== SEED REPEATABILITY ===
+=== Synthetic fixture repeatability ===
+PASS  seed first run
+PASS  seed repeated run
+PASS  fixture repeatability (counts stable 3:3:1)
+=== Test summary: 84 passed, 0 failed ===

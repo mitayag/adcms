@@ -1,0 +1,33 @@
+=== STAGE 2A FINAL REGRESSION ===
+Date: 2026-11-29
+Node: 24.22.3
+pnpm: 11.24.0
+
+pnpm verify: PASS
+  docs validation: 93/93 artifacts, 114 requirements, 0 broken links
+  secret scan: 0 findings
+  format/lint/typecheck: PASS
+  unit/API: 44 passed
+  integration: 2 passed
+  build (web/api/worker/packages): PASS
+
+pnpm test:e2e: PASS
+  Chromium: 10 passed (dashboard, landing, health, visual regression)
+
+scripts/test-database.sh: PASS
+  48 passed, 0 failed (automatic post-deploy privilege hardening exercised)
+
+pnpm audit --audit-level high: PASS (exit 0)
+  0 high/critical; 2 moderate dev-only
+pnpm audit --prod --audit-level low: PASS (no known vulnerabilities)
+
+Container health: all 6 services healthy
+API readiness: 200 (database up, Redis up)
+Dashboard: 200
+Runtime DB role probe: adcms_app | UTC | 3 patients
+Migration image: UID 1001:1001, Alpine, critical/high scan clean
+UI approved checksum: 5d6c967f1024004dfeb8f40a983e0e773a1efb1d3faf491a02551ab3508876c6
+UI code diff from baseline commit: none
+Diff whitespace check: PASS
+
+Full logs: verify.log, e2e.log, database-tests.txt, dependency-audit.txt

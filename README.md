@@ -12,27 +12,30 @@ A centralized, secure, responsive, web-based dental clinic management system sup
 
 | Field | Value |
 | --- | --- |
-| Current stage | **Stage 1B — Docker Environment, GitHub and CI/CD Foundation (locally complete; GitHub remote blocked)** |
+| Current stage | **Stage 2A — Database Foundation (independent review: ACCEPTED WITH ADVISORIES; owner approval pending)** |
 | Release target | `1.0.0` |
 | Requirements baseline | `0.3` |
-| Implementation status | **Infrastructure + UI baseline** — dashboard visual preview; no business modules/auth/data |
+| Implementation status | **Infrastructure + database foundation + UI baseline** — schema/migrations/roles/seeds; no business modules/auth |
 | Architecture | Modular monolith (Next.js + NestJS + PostgreSQL) |
 | Deployment | Docker Compose dev/test/production-like validated locally; no VM deployment |
 | UI baseline | **ADCMS UI Design Baseline v1.0** — approved dashboard preview |
+| Database | PostgreSQL 17.12, 40 tables, 11 enums, 5 migrations; runtime/migration roles |
 | Repository | Local Git only; GitHub remote **blocked** (existing `mitayag/adcms` is public) |
 | Runtime | Node.js `24.22.3` (`.nvmrc`), pnpm `11.24.0` |
 | Currency / time zone | PHP / Asia/Manila |
 
 > Stage 0 established requirements, architecture, database, security and deployment
 > documentation. Stage 1A added the pnpm monorepo and application foundations. Stage 1B
-> adds multi-stage Docker images, Compose development/test/production-like environments,
-> PostgreSQL/Redis with real readiness probes, container security scans/SBOMs, and
-> CI/security/GHCR workflows. **No business modules, authentication, database models,
-> migrations, remote push, image publication, or VM deployment exist.**
+> added multi-stage Docker images, Compose environments, PostgreSQL/Redis readiness,
+> container scans/SBOMs and CI workflows. Stage 2A adds the complete 40-table Prisma
+> schema, versioned migrations, least-privilege database roles and synthetic seeds.
+> **No business modules, authentication, remote push, image publication, or VM
+> deployment exist.**
 >
 > Reports: [Stage 0](docs/reports/STAGE-0-COMPLETION-REPORT.md) ·
 > [Stage 1A](docs/reports/STAGE-1A-COMPLETION-REPORT.md) ·
-> [Stage 1B](docs/reports/STAGE-1B-COMPLETION-REPORT.md)
+> [Stage 1B](docs/reports/STAGE-1B-COMPLETION-REPORT.md) ·
+> [Stage 2A](docs/reports/STAGE-2A-COMPLETION-REPORT.md)
 
 ---
 
@@ -63,10 +66,10 @@ and must not be regenerated or replaced.
 | Area | Start here |
 | --- | --- |
 | Requirements | [SRS](docs/requirements/SRS.md) · [RTM](docs/requirements/RTM.md) · [Business Rules](docs/requirements/BUSINESS-RULES.md) · [Open Questions](docs/requirements/OPEN-QUESTIONS.md) |
-| Architecture | [System Architecture](docs/architecture/SYSTEM-ARCHITECTURE.md) · [SDD](docs/architecture/SDD.md) · [Database Design](docs/architecture/DATABASE-DESIGN.md) · [API Design](docs/architecture/API-DESIGN.md) |
+| Architecture | [System Architecture](docs/architecture/SYSTEM-ARCHITECTURE.md) · [SDD](docs/architecture/SDD.md) · [Database Design](docs/architecture/DATABASE-DESIGN.md) · [Data Dictionary](docs/architecture/DATA-DICTIONARY.md) · [DB Traceability](docs/architecture/DATABASE-REQUIREMENTS-TRACEABILITY.md) · [API Design](docs/architecture/API-DESIGN.md) |
 | UI/UX | [Design Source of Truth](docs/design/UI-DESIGN-SOURCE-OF-TRUTH.md) · [Design System](docs/design/UI-DESIGN-SYSTEM.md) · [Component Standards](docs/design/UI-COMPONENT-STANDARDS.md) · [UI Acceptance](docs/design/UI-ACCEPTANCE-CRITERIA.md) · [Approved Mock-up](docs/design/approved/ADCMS-DASHBOARD-APPROVED.png) |
-| Security | [Security Requirements](docs/security/SECURITY-REQUIREMENTS.md) · [Threat Model](docs/security/THREAT-MODEL.md) · [RBAC Matrix](docs/security/RBAC-MATRIX.md) · [Container Security](docs/security/CONTAINER-SECURITY-BASELINE.md) |
-| Development | [Local Development Guide](docs/development/LOCAL-DEVELOPMENT-GUIDE.md) · [Implementation Plan](docs/development/IMPLEMENTATION-PLAN.md) · [Standards](docs/development/DEVELOPMENT-STANDARDS.md) · [Dependency Inventory](docs/development/DEPENDENCY-INVENTORY.md) |
+| Security | [Security Requirements](docs/security/SECURITY-REQUIREMENTS.md) · [Threat Model](docs/security/THREAT-MODEL.md) · [RBAC Matrix](docs/security/RBAC-MATRIX.md) · [DB Security](docs/security/DATABASE-SECURITY.md) · [Container Security](docs/security/CONTAINER-SECURITY-BASELINE.md) |
+| Development | [Local Development Guide](docs/development/LOCAL-DEVELOPMENT-GUIDE.md) · [DB Migrations](docs/development/DATABASE-MIGRATIONS.md) · [DB Seeding](docs/development/DATABASE-SEEDING.md) · [Implementation Plan](docs/development/IMPLEMENTATION-PLAN.md) · [Standards](docs/development/DEVELOPMENT-STANDARDS.md) · [Dependency Inventory](docs/development/DEPENDENCY-INVENTORY.md) |
 | Testing | [Testing Strategy](docs/testing/TESTING-STRATEGY.md) · [Test Case Inventory](docs/testing/TEST-CASE-INVENTORY.md) |
 | Deployment | [Docker Architecture](docs/deployment/DOCKER-ARCHITECTURE.md) · [Local Docker Guide](docs/deployment/LOCAL-DOCKER-GUIDE.md) · [CI/CD Design](docs/deployment/CI-CD-DESIGN.md) · [GitHub Setup](docs/deployment/GITHUB-REPOSITORY-SETUP.md) · [Registry Guide](docs/deployment/CONTAINER-REGISTRY-GUIDE.md) · [Backup/Restore](docs/deployment/BACKUP-RESTORE-PLAN.md) |
 | Decisions | [ADR index](docs/decisions/) |
@@ -130,7 +133,7 @@ foundations; Docker and CI are Stage 1B.
 | `@adcms/validation` | Zod environment/config validation | Working |
 | `@adcms/config` | Browser-safe and server-only configuration separation | Working |
 | `@adcms/ui` | Brand tokens and a minimal accessible badge | Working |
-| `@adcms/database` | Prisma 7 tooling + model-free schema; no migrations | Foundation only |
+| `@adcms/database` | Prisma 7.10.1 schema (40 tables/11 enums), 5 migrations, seed, test suite | Implemented (Stage 2A) |
 | Dashboard preview | Approved UI baseline at `/dashboard`, 6 KPI cards, table, quick actions, reservations, chart | Implemented (synthetic preview) |
 | Docker images | `Dockerfile.web/api/worker/dev`, non-root Alpine runtime, labeled, healthchecked | Built and tested |
 | Compose | Base + development/test/production-like overlays, PostgreSQL 17.12, Redis 7.4.12 | Validated locally |
@@ -153,12 +156,18 @@ pnpm security:audit              # dependency audit
 scripts/docker-build.sh          # build web/api/worker images
 scripts/test-docker.sh           # isolated Docker smoke/outage/persistence/E2E
 scripts/container-scan.sh        # Trivy critical/high + SPDX SBOMs
-scripts/dev-up.sh / dev-down.sh  # Docker development stack
+scripts/seed-dev.sh             # synthetic local fixtures (local DB only)
+scripts/test-database.sh        # isolated fresh-migrate/constraint/privilege tests
+scripts/dev-up.sh / dev-down.sh # Docker development stack
 ```
 
 Host development: web `http://localhost:3000`, web health
 `http://localhost:3000/api/health`, API health `http://localhost:4000/api/v1/health`,
 OpenAPI `http://localhost:4000/api/v1/docs` (overridable via `WEB_PORT`/`API_PORT`).
+
+Database: apply migrations with the one-shot Compose `migrate` service (profile `tools`);
+see [Database Migrations](docs/development/DATABASE-MIGRATIONS.md). The local runtime uses
+`adcms_app`; migrations use `adcms_migrator`.
 
 Docker: development `3300/4300/4310`, isolated test `3100/4100/4110`, production-like
 proxy `8080`. Approved dashboard preview: `http://localhost:8080/dashboard`. See

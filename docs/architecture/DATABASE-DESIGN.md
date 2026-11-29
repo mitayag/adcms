@@ -1,10 +1,26 @@
 # Database Design
 
 **Project:** ADCMS
-**Database:** PostgreSQL 16+
-**ORM:** Prisma (schema source of truth; migrations generated in later stages)
-**Status:** Design baseline (Stage 0). **No executable migrations are created in Stage 0.**
+**Database:** PostgreSQL 17.12
+**ORM:** Prisma 7.10.1 (schema source of truth; migrations versioned)
+**Status:** Stage 2A schema foundation implemented: 40 tables, 11 enums, 5 migrations and runtime/migration roles. Business services and request-level RBAC are not implemented.
 **Related:** `SYSTEM-ARCHITECTURE.md`, ADR-002, ADR-006, ADR-007, `../security/DATA-CLASSIFICATION.md`
+
+---
+
+## Stage 2A implementation summary
+
+- Schema: `packages/database/prisma/schema.prisma` (40 models, 11 enums).
+- Migrations: `20261129000100_init`, `20261129000200_updated_at_defaults`,
+  `20261129000300_updated_at_defaults_remaining`.
+- Integrity controls: appointment GiST exclusion, composite branch FKs, financial
+  checks, primary-branch partial uniques, NULL-safe setting uniqueness, case-insensitive
+  identity keys, cross-branch financial guards, posted-refund and invoice-line guards.
+- Roles: `adcms_app` (runtime DML; append-only restrictions) and `adcms_migrator`
+  (DDL); local superuser only for bootstrap.
+- Evidence: `../evidence/stage-2a/`; tests: `scripts/test-database.sh` (48 passing).
+- Operational details: `../development/DATABASE-MIGRATIONS.md`,
+  `../development/DATABASE-SEEDING.md`, `../security/DATABASE-SECURITY.md`.
 
 ---
 

@@ -1,0 +1,183 @@
+=== ACTUAL SCHEMA INVENTORY (POST-REMEDIATION) ===
+prisma_models=40
+prisma_enums=11
+migration_dirs=4
+        metric         | value
+-----------------------+-------
+ application_tables    | 40
+ enums                 | 11
+ foreign_keys          | 87
+ check_constraints     | 43
+ primary_keys          | 41
+ indexes               | 149
+ exclusion_constraints | 1
+(7 rows)
+
+=== MIGRATIONS ===
+                migration_name                | applied
+----------------------------------------------+---------
+ 20261129000100_init                          | t
+ 20261129000200_updated_at_defaults           | t
+ 20261129000300_updated_at_defaults_remaining | t
+ 20261129000400_stage2a_integrity_guards      | t
+(4 rows)
+
+=== TABLES ===
+          table_name
+------------------------------
+ _prisma_migrations
+ appointment_schedule_history
+ appointment_status_history
+ appointments
+ audit_logs
+ branch_holidays
+ branch_operating_hours
+ branch_service_prices
+ branches
+ dentist_branches
+ dentist_schedules
+ dentist_service_eligibility
+ dentist_unavailability
+ dentists
+ hmo_authorizations
+ hmo_claims
+ hmo_providers
+ hmo_settlement_allocations
+ hmo_settlements
+ invoice_adjustments
+ invoice_items
+ invoices
+ patient_documents
+ patient_hmo_memberships
+ patient_medical_histories
+ patients
+ payment_allocations
+ payments
+ permissions
+ refunds
+ reservation_fee_applications
+ reservation_fees
+ role_permissions
+ roles
+ service_categories
+ services
+ sessions
+ system_settings
+ user_branches
+ user_roles
+ users
+(41 rows)
+
+=== COLUMN TYPE CHECKS ===
+          table_name          |       column_name        |        data_type         | numeric_precision | numeric_scale | datetime_precision
+------------------------------+--------------------------+--------------------------+-------------------+---------------+--------------------
+ _prisma_migrations           | finished_at              | timestamp with time zone |                   |               |                  6
+ _prisma_migrations           | rolled_back_at           | timestamp with time zone |                   |               |                  6
+ _prisma_migrations           | started_at               | timestamp with time zone |                   |               |                  6
+ appointment_schedule_history | previous_start_at        | timestamp with time zone |                   |               |                  6
+ appointment_schedule_history | previous_end_at          | timestamp with time zone |                   |               |                  6
+ appointment_schedule_history | new_start_at             | timestamp with time zone |                   |               |                  6
+ appointment_schedule_history | new_end_at               | timestamp with time zone |                   |               |                  6
+ appointment_schedule_history | changed_at               | timestamp with time zone |                   |               |                  6
+ appointment_status_history   | changed_at               | timestamp with time zone |                   |               |                  6
+ appointments                 | start_at                 | timestamp with time zone |                   |               |                  6
+ appointments                 | end_at                   | timestamp with time zone |                   |               |                  6
+ appointments                 | created_at               | timestamp with time zone |                   |               |                  6
+ appointments                 | updated_at               | timestamp with time zone |                   |               |                  6
+ audit_logs                   | occurred_at              | timestamp with time zone |                   |               |                  6
+ branch_holidays              | created_at               | timestamp with time zone |                   |               |                  6
+ branch_operating_hours       | created_at               | timestamp with time zone |                   |               |                  6
+ branch_operating_hours       | updated_at               | timestamp with time zone |                   |               |                  6
+ branch_service_prices        | price                    | numeric                  |                14 |             2 |
+ branch_service_prices        | reservation_fee_override | numeric                  |                14 |             2 |
+ branch_service_prices        | created_at               | timestamp with time zone |                   |               |                  6
+ branches                     | archived_at              | timestamp with time zone |                   |               |                  6
+ branches                     | created_at               | timestamp with time zone |                   |               |                  6
+ branches                     | updated_at               | timestamp with time zone |                   |               |                  6
+ dentist_branches             | created_at               | timestamp with time zone |                   |               |                  6
+ dentist_schedules            | created_at               | timestamp with time zone |                   |               |                  6
+ dentist_schedules            | updated_at               | timestamp with time zone |                   |               |                  6
+ dentist_service_eligibility  | created_at               | timestamp with time zone |                   |               |                  6
+ dentist_unavailability       | start_at                 | timestamp with time zone |                   |               |                  6
+ dentist_unavailability       | end_at                   | timestamp with time zone |                   |               |                  6
+ dentist_unavailability       | created_at               | timestamp with time zone |                   |               |                  6
+ dentists                     | created_at               | timestamp with time zone |                   |               |                  6
+ dentists                     | updated_at               | timestamp with time zone |                   |               |                  6
+ hmo_authorizations           | approved_amount          | numeric                  |                14 |             2 |
+ hmo_authorizations           | created_at               | timestamp with time zone |                   |               |                  6
+ hmo_authorizations           | updated_at               | timestamp with time zone |                   |               |                  6
+ hmo_claims                   | claimed_amount           | numeric                  |                14 |             2 |
+ hmo_claims                   | covered_amount           | numeric                  |                14 |             2 |
+ hmo_claims                   | patient_copay            | numeric                  |                14 |             2 |
+ hmo_claims                   | submitted_at             | timestamp with time zone |                   |               |                  6
+ hmo_claims                   | created_at               | timestamp with time zone |                   |               |                  6
+ hmo_claims                   | updated_at               | timestamp with time zone |                   |               |                  6
+ hmo_providers                | created_at               | timestamp with time zone |                   |               |                  6
+ hmo_providers                | updated_at               | timestamp with time zone |                   |               |                  6
+ hmo_settlement_allocations   | amount                   | numeric                  |                14 |             2 |
+ hmo_settlement_allocations   | created_at               | timestamp with time zone |                   |               |                  6
+ hmo_settlements              | amount                   | numeric                  |                14 |             2 |
+ hmo_settlements              | received_at              | timestamp with time zone |                   |               |                  6
+ hmo_settlements              | created_at               | timestamp with time zone |                   |               |                  6
+ invoice_adjustments          | amount                   | numeric                  |                14 |             2 |
+ invoice_adjustments          | created_at               | timestamp with time zone |                   |               |                  6
+ invoice_items                | unit_price               | numeric                  |                14 |             2 |
+ invoice_items                | line_total               | numeric                  |                14 |             2 |
+ invoice_items                | created_at               | timestamp with time zone |                   |               |                  6
+ invoices                     | subtotal                 | numeric                  |                14 |             2 |
+ invoices                     | discount_total           | numeric                  |                14 |             2 |
+ invoices                     | adjustment_total         | numeric                  |                14 |             2 |
+ invoices                     | total                    | numeric                  |                14 |             2 |
+ invoices                     | amount_paid              | numeric                  |                14 |             2 |
+ invoices                     | balance_due              | numeric                  |                14 |             2 |
+ invoices                     | issued_at                | timestamp with time zone |                   |               |                  6
+ invoices                     | created_at               | timestamp with time zone |                   |               |                  6
+ invoices                     | updated_at               | timestamp with time zone |                   |               |                  6
+ patient_documents            | created_at               | timestamp with time zone |                   |               |                  6
+ patient_documents            | archived_at              | timestamp with time zone |                   |               |                  6
+ patient_hmo_memberships      | verified_at              | timestamp with time zone |                   |               |                  6
+ patient_hmo_memberships      | created_at               | timestamp with time zone |                   |               |                  6
+ patient_hmo_memberships      | updated_at               | timestamp with time zone |                   |               |                  6
+ patient_medical_histories    | created_at               | timestamp with time zone |                   |               |                  6
+ patient_medical_histories    | updated_at               | timestamp with time zone |                   |               |                  6
+ patients                     | archived_at              | timestamp with time zone |                   |               |                  6
+ patients                     | created_at               | timestamp with time zone |                   |               |                  6
+ patients                     | updated_at               | timestamp with time zone |                   |               |                  6
+ payment_allocations          | amount                   | numeric                  |                14 |             2 |
+ payment_allocations          | created_at               | timestamp with time zone |                   |               |                  6
+ payments                     | amount                   | numeric                  |                14 |             2 |
+ payments                     | received_at              | timestamp with time zone |                   |               |                  6
+ payments                     | created_at               | timestamp with time zone |                   |               |                  6
+ permissions                  | created_at               | timestamp with time zone |                   |               |                  6
+ refunds                      | amount                   | numeric                  |                14 |             2 |
+ refunds                      | approved_at              | timestamp with time zone |                   |               |                  6
+ refunds                      | posted_at                | timestamp with time zone |                   |               |                  6
+ refunds                      | created_at               | timestamp with time zone |                   |               |                  6
+ refunds                      | updated_at               | timestamp with time zone |                   |               |                  6
+ reservation_fee_applications | amount                   | numeric                  |                14 |             2 |
+ reservation_fee_applications | created_at               | timestamp with time zone |                   |               |                  6
+ reservation_fees             | amount                   | numeric                  |                14 |             2 |
+ reservation_fees             | paid_at                  | timestamp with time zone |                   |               |                  6
+ reservation_fees             | created_at               | timestamp with time zone |                   |               |                  6
+ reservation_fees             | updated_at               | timestamp with time zone |                   |               |                  6
+ role_permissions             | created_at               | timestamp with time zone |                   |               |                  6
+ roles                        | created_at               | timestamp with time zone |                   |               |                  6
+ roles                        | updated_at               | timestamp with time zone |                   |               |                  6
+ service_categories           | created_at               | timestamp with time zone |                   |               |                  6
+ services                     | default_reservation_fee  | numeric                  |                14 |             2 |
+ services                     | created_at               | timestamp with time zone |                   |               |                  6
+ services                     | updated_at               | timestamp with time zone |                   |               |                  6
+ sessions                     | created_at               | timestamp with time zone |                   |               |                  6
+ sessions                     | last_seen_at             | timestamp with time zone |                   |               |                  6
+ sessions                     | idle_expires_at          | timestamp with time zone |                   |               |                  6
+ sessions                     | absolute_expires_at      | timestamp with time zone |                   |               |                  6
+ sessions                     | revoked_at               | timestamp with time zone |                   |               |                  6
+ system_settings              | created_at               | timestamp with time zone |                   |               |                  6
+ system_settings              | updated_at               | timestamp with time zone |                   |               |                  6
+ user_branches                | created_at               | timestamp with time zone |                   |               |                  6
+ user_roles                   | created_at               | timestamp with time zone |                   |               |                  6
+ users                        | locked_until             | timestamp with time zone |                   |               |                  6
+ users                        | last_login_at            | timestamp with time zone |                   |               |                  6
+ users                        | created_at               | timestamp with time zone |                   |               |                  6
+ users                        | updated_at               | timestamp with time zone |                   |               |                  6
+(109 rows)

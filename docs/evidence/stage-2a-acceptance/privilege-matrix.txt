@@ -1,0 +1,67 @@
+=== ROLE ATTRIBUTES/MEMBERSHIPS ===
+    rolname     | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls | member_of
+----------------+----------+-------------+---------------+----------------+--------------+-----------
+ adcms_app      | f        | f           | f             | f              | f            |
+ adcms_local    | t        | t           | t             | t              | t            |
+ adcms_migrator | f        | f           | f             | f              | f            |
+(3 rows)
+
+=== DATABASE ACL ===
+   datname   |                                      datacl
+-------------+-----------------------------------------------------------------------------------
+ adcms_local | {=Tc/adcms_migrator,adcms_migrator=CTc/adcms_migrator,adcms_app=c/adcms_migrator}
+(1 row)
+
+=== PUBLIC DATABASE GRANTS ===
+    grantee     | privilege_type
+----------------+----------------
+ PUBLIC         | TEMPORARY
+ PUBLIC         | CONNECT
+ adcms_migrator | CREATE
+ adcms_migrator | TEMPORARY
+ adcms_migrator | CONNECT
+ adcms_app      | CONNECT
+(6 rows)
+
+=== SCHEMA ACL/PUBLIC ===
+ nspname |                            nspacl
+---------+---------------------------------------------------------------
+ public  | {adcms_migrator=UC/adcms_migrator,adcms_app=U/adcms_migrator}
+(1 row)
+
+    grantee     | privilege_type
+----------------+----------------
+ adcms_migrator | USAGE
+ adcms_migrator | CREATE
+ adcms_app      | USAGE
+(3 rows)
+
+=== TABLE OWNERSHIP ===
+   tableowner   | count
+----------------+-------
+ adcms_migrator |    41
+(1 row)
+
+=== DEFAULT ACLS ===
+     owner      | defaclobjtype |            defaclacl
+----------------+---------------+---------------------------------
+ adcms_migrator | S             | {adcms_app=rU/adcms_migrator}
+ adcms_migrator | r             | {adcms_app=arwd/adcms_migrator}
+(2 rows)
+
+=== PUBLIC TABLE GRANTS ===
+    grantee     | privilege_type | count
+----------------+----------------+-------
+ adcms_app      | DELETE         |    18
+ adcms_app      | INSERT         |    40
+ adcms_app      | SELECT         |    40
+ adcms_app      | UPDATE         |    37
+ adcms_migrator | DELETE         |    41
+ adcms_migrator | INSERT         |    41
+ adcms_migrator | MAINTAIN       |    41
+ adcms_migrator | REFERENCES     |    41
+ adcms_migrator | SELECT         |    41
+ adcms_migrator | TRIGGER        |    41
+ adcms_migrator | TRUNCATE       |    41
+ adcms_migrator | UPDATE         |    41
+(12 rows)

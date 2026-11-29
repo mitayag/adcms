@@ -1,0 +1,27 @@
+=== ONE-SHOT MIGRATION SERVICE ===
+status_exit=0
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "adcms_local", schema "public" at "postgres:5432"
+
+4 migrations found in prisma/migrations
+
+Database schema is up to date!
+migrate_containers_running=0
+adcms-local-api-1	api	running	healthy
+adcms-local-postgres-1	postgres	running	healthy
+adcms-local-proxy-1	proxy	running	healthy
+adcms-local-redis-1	redis	running	healthy
+adcms-local-web-1	web	running	healthy
+adcms-local-worker-1	worker	running	healthy
+=== ONE-SHOT STATUS (5) ===
+status_exit=0
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "adcms_local", schema "public" at "postgres:5432"
+
+5 migrations found in prisma/migrations
+
+Database schema is up to date!

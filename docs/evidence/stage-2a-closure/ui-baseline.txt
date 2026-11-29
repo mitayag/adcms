@@ -1,0 +1,5 @@
+ui_sha256=5d6c967f1024004dfeb8f40a983e0e773a1efb1d3faf491a02551ab3508876c6
+ui_diff_count=0
+tokens_sha256=ebf37eb5c8d268b918351255e30c031f457613eb448f959014293882f28ae5b7
+visual_regression=PASS (10 Playwright)
+synthetic_label_present=true

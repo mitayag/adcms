@@ -1,0 +1,101 @@
+=== ACTUAL SCHEMA INVENTORY (FINAL, 5 MIGRATIONS) ===
+prisma_models=40
+prisma_enums=11
+migration_dirs=5
+        metric         | value
+-----------------------+-------
+ application_tables    | 40
+ enums                 | 11
+ foreign_keys          | 87
+ check_constraints     | 43
+ primary_keys          | 41
+ indexes               | 149
+ exclusion_constraints | 1
+ triggers              | 19
+(8 rows)
+
+=== MIGRATIONS ===
+                migration_name                | applied
+----------------------------------------------+---------
+ 20261129000100_init                          | t
+ 20261129000200_updated_at_defaults           | t
+ 20261129000300_updated_at_defaults_remaining | t
+ 20261129000400_stage2a_integrity_guards      | t
+ 20261129000500_stage2a_cross_entity_guards   | t
+(5 rows)
+
+=== TABLES ===
+          table_name
+------------------------------
+ _prisma_migrations
+ appointment_schedule_history
+ appointment_status_history
+ appointments
+ audit_logs
+ branch_holidays
+ branch_operating_hours
+ branch_service_prices
+ branches
+ dentist_branches
+ dentist_schedules
+ dentist_service_eligibility
+ dentist_unavailability
+ dentists
+ hmo_authorizations
+ hmo_claims
+ hmo_providers
+ hmo_settlement_allocations
+ hmo_settlements
+ invoice_adjustments
+ invoice_items
+ invoices
+ patient_documents
+ patient_hmo_memberships
+ patient_medical_histories
+ patients
+ payment_allocations
+ payments
+ permissions
+ refunds
+ reservation_fee_applications
+ reservation_fees
+ role_permissions
+ roles
+ service_categories
+ services
+ sessions
+ system_settings
+ user_branches
+ user_roles
+ users
+(41 rows)
+
+=== TRIGGERS ===
+                trigger_name                |      event_object_table      | action_timing | event_manipulation
+--------------------------------------------+------------------------------+---------------+--------------------
+ hmo_claims_consistency_guard               | hmo_claims                   | BEFORE        | INSERT
+ hmo_claims_consistency_guard               | hmo_claims                   | BEFORE        | UPDATE
+ hmo_settlement_allocations_branch_guard    | hmo_settlement_allocations   | BEFORE        | INSERT
+ hmo_settlement_allocations_branch_guard    | hmo_settlement_allocations   | BEFORE        | UPDATE
+ hmo_settlement_allocations_provider_guard  | hmo_settlement_allocations   | BEFORE        | UPDATE
+ hmo_settlement_allocations_provider_guard  | hmo_settlement_allocations   | BEFORE        | INSERT
+ invoice_items_draft_only                   | invoice_items                | BEFORE        | DELETE
+ invoice_items_draft_only                   | invoice_items                | BEFORE        | UPDATE
+ payment_allocations_branch_guard           | payment_allocations          | BEFORE        | INSERT
+ payment_allocations_branch_guard           | payment_allocations          | BEFORE        | UPDATE
+ payment_allocations_patient_guard          | payment_allocations          | BEFORE        | INSERT
+ payment_allocations_patient_guard          | payment_allocations          | BEFORE        | UPDATE
+ refunds_branch_guard                       | refunds                      | BEFORE        | INSERT
+ refunds_branch_guard                       | refunds                      | BEFORE        | UPDATE
+ refunds_posted_immutable                   | refunds                      | BEFORE        | UPDATE
+ reservation_fee_applications_branch_guard  | reservation_fee_applications | BEFORE        | UPDATE
+ reservation_fee_applications_branch_guard  | reservation_fee_applications | BEFORE        | INSERT
+ reservation_fee_applications_patient_guard | reservation_fee_applications | BEFORE        | UPDATE
+ reservation_fee_applications_patient_guard | reservation_fee_applications | BEFORE        | INSERT
+(19 rows)
+
+=== TYPE CHECKS ===
+ money_14_2 | timestamptz_6 | timestamptz_other
+------------+---------------+-------------------
+         24 |            86 |                 0
+(1 row)

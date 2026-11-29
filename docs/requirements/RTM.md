@@ -2,21 +2,21 @@
 
 **Project:** Alejandrino Dental Clinic Management System (ADCMS)  
 **Requirements baseline:** 0.3  
-**Stage:** 0 — documentation baseline (implementation not started)  
+**Stage:** 2A — database foundation implemented; business modules not started
 **Generated from:** `docs/requirements/SRS.md` (sole source of requirement IDs)
 
 This matrix maps all **114** requirement identifiers (81 functional + 33 non-functional)
 to module, source, priority, approval, target release, implementation stage, planned
 component and planned test cases. Implementation, verification and acceptance are tracked
-as separate fields. **No implementation or verification has occurred in Stage 0.**
+as separate fields. Stage 0 established the baseline; Stage 2A implements only the
+database foundation. Business modules, authentication and request-level RBAC remain
+not started.
 
 Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`,
 `VERIFIED`, `ACCEPTED`, `DEFERRED`, `BLOCKED`.
 
-- `Implementation status` = `NOT_STARTED` for all rows (Stage 0).
-- `Verification status` = `NOT_VERIFIED` for all rows (Stage 0).
-- `Acceptance status` = `NOT_ACCEPTED` for all rows (Stage 0).
-- `Evidence reference` = `—` for all rows (no evidence exists yet).
+- Rows not touched by Stage 2A remain `NOT_STARTED` / `NOT_VERIFIED` / `NOT_ACCEPTED`.
+- Stage 2A updates only database-foundation evidence; no business requirement is accepted.
 
 ## Coverage summary
 
@@ -31,7 +31,7 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 | ID | Requirement | Module | Source | Priority | Approval | Target release | Stage | Planned component | Planned test cases | Impl. status | Verification | Acceptance | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | FR-001 | Provide a responsive web-based application. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 2C | AppShell (apps/web) | TC-UI-002 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
-| FR-002 | Maintain a centralized database shared by authorized branches. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 2A | Database (packages/database) | TC-BRANCH-007 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
+| FR-002 | Maintain a centralized database shared by authorized branches. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 2A | Database (packages/database) | TC-BRANCH-007 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 2A: 40-table schema and migrations; request authorization pending |
 | FR-003 | Create, update, activate and deactivate clinic branches. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 3A | BranchesModule | TC-BRANCH-001 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | FR-004 | Configure branch operating hours and holidays. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 3A | BranchesModule | TC-BRANCH-002 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | FR-005 | Assign employees and dentists to one or multiple branches. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 3A/3C | BranchesModule + IdentityModule | TC-BRANCH-005 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
@@ -128,7 +128,7 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 | NFR-010 | Provide tested database recovery procedures. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | infrastructure/backup + docs/deployment | TC-OPS-003 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | NFR-011 | Protect against common OWASP web application vulnerabilities. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B/9 | Cross-cutting (security) | TC-AUTH-002, TC-PAT-006, TC-AUD-004, TC-OPS-006, TC-SEC-003, TC-SEC-004, TC-SEC-005, TC-SEC-006, TC-SEC-007 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 1B: container hardening/CORS/errors; full OWASP suite pending Stage 9 |
 | NFR-012 | Provide a responsive web interface. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2C | AppShell + packages/ui | TC-UI-001, TC-UI-002, TC-UI-003, TC-UI-004 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
-| NFR-013 | Enforce database-level prevention of double booking. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 4A | Database (exclusion constraint) | TC-APPT-003, TC-APPT-004 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
+| NFR-013 | Enforce database-level prevention of double booking. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 4A | Database (exclusion constraint) | TC-APPT-003, TC-APPT-004 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 2A: GiST exclusion constraint tested; scheduling API pending |
 | NFR-014 | Protect financial transaction integrity and prevent duplicate payments. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 5C | PaymentsModule (ledger) + idempotency | TC-RES-006, TC-RES-008, TC-PAY-003, TC-PAY-004, TC-PAY-008 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | NFR-015 | Support appropriate privacy and data retention controls. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | PrivacyModule + retention jobs | TC-PAT-007 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | NFR-016 | Containerize application components using Docker. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Infrastructure (Docker) | TC-OPS-001 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: Dockerfiles web/api/worker; local image builds/tests |
@@ -141,7 +141,7 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 | NFR-023 | Provide automated installation and deployment scripts. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | scripts/ (install/deploy) | TC-OPS-016 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | Install/deploy scripts remain Stage 11 |
 | NFR-024 | Maintain application data independently of container lifecycles. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Docker volumes + storage abstraction | TC-OPS-002 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: PostgreSQL/Redis persistence across restarts |
 | NFR-025 | Support versioned releases and controlled rollback. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | CI/CD release + deploy scripts | TC-OPS-005 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Versioned local image tags; rollback workflow/tests pending |
-| NFR-026 | Support automated database migrations. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2A | packages/database (Prisma migrate) | TC-OPS-004 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
+| NFR-026 | Support automated database migrations. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2A | packages/database (Prisma migrate) | TC-OPS-004 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 2A: 5 migrations, 84/84 tests, drift/backup restore; owner approval pending |
 | NFR-027 | Implement application and container health checks. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | HealthModule + Compose healthchecks | TC-OPS-001 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: liveness/readiness, Compose healthchecks, outage/recovery |
 | NFR-028 | Provide automated backup and restoration scripts. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | scripts/backup.sh + restore.sh | TC-OPS-003 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | Backup/restore scripts remain Stage 11 |
 | NFR-029 | Require authorized approval for production deployment. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | CI/CD production gate | TC-OPS-010 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | No production deployment workflow/authorization implemented |

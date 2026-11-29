@@ -1,0 +1,5 @@
+=== CROSS-PATIENT/PROVIDER NEGATIVE TESTS (post-remediation) ===
+BEGIN
+INSERT 0 1
+ERROR:  payment allocation crosses patients
+CONTEXT:  PL/pgSQL function adcms_guard_payment_allocation_patient() line 9 at RAISE

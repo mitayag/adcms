@@ -1,0 +1,8 @@
+=== Backup/restore rollback path ===
+PASS  pre-migration/backup dump created
+NOTICE:  database "adcms_stage2a_test_restore" does not exist, skipping
+PASS  backup restore completes
+PASS  restored schema has 40 tables
+PASS  restored synthetic patient count
+
+=== Test summary: 84 passed, 0 failed ===

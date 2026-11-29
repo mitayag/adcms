@@ -1,0 +1,5 @@
+=== FRESH STACK ROLE PROVISIONING ===
+roles=adcms_test, adcms_app_test, adcms_migrator_test
+api_ready=200
+api_db_user=adcms_app_test
+stack=adcms-closure-test2 (removed after verification)

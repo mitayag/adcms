@@ -1,0 +1,11 @@
+    entity    | count
+--------------+-------
+ branches     |     2
+ users        |     5
+ patients     |     3
+ appointments |     3
+ invoices     |     1
+ payments     |     1
+ refunds      |     0
+ hmo_claims   |     1
+(8 rows)

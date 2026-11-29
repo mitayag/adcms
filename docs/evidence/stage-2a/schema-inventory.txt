@@ -1,0 +1,48 @@
+tables=40
+enums=11
+migrations=3
+indexes=146
+appointments_end_after_start
+audit_logs_severity
+branch_operating_hours_day_of_week
+branch_operating_hours_time_order
+branch_service_prices_date_order
+branch_service_prices_fee_nonnegative
+branch_service_prices_price_nonnegative
+dentist_schedules_date_order
+dentist_schedules_day_of_week
+dentist_schedules_time_order
+dentist_unavailability_time_order
+hmo_authorizations_amount_nonnegative
+hmo_claims_amounts_nonnegative
+hmo_claims_covered_copay_bounded
+hmo_settlement_allocations_amount_positive
+hmo_settlements_amount_positive
+invoice_adjustments_amount_positive
+invoice_items_line_total_equation
+invoice_items_money_nonnegative
+invoice_items_quantity_positive
+invoices_balance_equation
+invoices_money_nonnegative
+payment_allocations_amount_positive
+payments_amount_positive
+refunds_amount_positive
+refunds_one_source
+reservation_fee_applications_amount_positive
+reservation_fees_amount_positive
+services_duration_positive
+services_reservation_fee_nonnegative
+sessions_expiry_order
+system_settings_scope_branch
+users_failed_login_nonnegative
+=== CONSTRAINT COUNTS ===
+ type | count
+------+-------
+ c    |    33
+ f    |    87
+ p    |    41
+ x    |     1
+(4 rows)
+
+=== FOREIGN KEYS ===
+87

@@ -1,0 +1,18 @@
+ user_triggers
+---------------
+            10
+(1 row)
+
+                   tgname                   |           relname
+--------------------------------------------+------------------------------
+ hmo_claims_consistency_guard               | hmo_claims
+ hmo_settlement_allocations_branch_guard    | hmo_settlement_allocations
+ hmo_settlement_allocations_provider_guard  | hmo_settlement_allocations
+ invoice_items_draft_only                   | invoice_items
+ payment_allocations_branch_guard           | payment_allocations
+ payment_allocations_patient_guard          | payment_allocations
+ refunds_branch_guard                       | refunds
+ refunds_posted_immutable                   | refunds
+ reservation_fee_applications_branch_guard  | reservation_fee_applications
+ reservation_fee_applications_patient_guard | reservation_fee_applications
+(10 rows)

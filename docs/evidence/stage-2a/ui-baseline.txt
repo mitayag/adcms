@@ -1,0 +1,128 @@
+=== UI EVIDENCE ===
+5d6c967f1024004dfeb8f40a983e0e773a1efb1d3faf491a02551ab3508876c6  docs/design/approved/ADCMS-DASHBOARD-APPROVED.png
+expected: 5d6c967f1024004dfeb8f40a983e0e773a1efb1d3faf491a02551ab3508876c6
+UI code diff from c08aa2b:
+Playwright visual regression: PASS (10 e2e tests)
+{
+  "heading": "Dashboard",
+  "sidebarRatio": 0.1794,
+  "headerRatio": 0.0712,
+  "kpiCount": 6,
+  "mobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "menuButtonVisible": true,
+    "overflowing": [
+      {
+        "tag": "table",
+        "className": "w-full min-w-[820px] border-collapse text-left text-[13px]",
+        "width": 879,
+        "right": 912
+      },
+      {
+        "tag": "thead",
+        "className": "",
+        "width": 879,
+        "right": 912
+      },
+      {
+        "tag": "tr",
+        "className": "bg-[#F1F5F9] text-[12px] font-semibold text-adcms-ink",
+        "width": 879,
+        "right": 912
+      },
+      {
+        "tag": "th",
+        "className": "whitespace-nowrap px-3 py-1.5",
+        "width": 123,
+        "right": 450
+      },
+      {
+        "tag": "th",
+        "className": "whitespace-nowrap px-3 py-1.5",
+        "width": 126,
+        "right": 577
+      },
+      {
+        "tag": "th",
+        "className": "whitespace-nowrap px-3 py-1.5",
+        "width": 188,
+        "right": 765
+      },
+      {
+        "tag": "th",
+        "className": "whitespace-nowrap px-3 py-1.5",
+        "width": 107,
+        "right": 872
+      },
+      {
+        "tag": "th",
+        "className": "rounded-r-lg px-2 py-1.5",
+        "width": 40,
+        "right": 912
+      },
+      {
+        "tag": "span",
+        "className": "sr-only",
+        "width": 1,
+        "right": 880
+      },
+      {
+        "tag": "tbody",
+        "className": "",
+        "width": 879,
+        "right": 912
+      },
+      {
+        "tag": "tr",
+        "className": "border-b border-adcms-line/70 last:border-0",
+        "width": 879,
+        "right": 912
+      },
+      {
+        "tag": "td",
+        "className": "whitespace-nowrap px-3 py-1.5 text-adcms-muted",
+        "width": 123,
+        "right": 450
+      },
+      {
+        "tag": "td",
+        "className": "whitespace-nowrap px-3 py-1.5 text-adcms-muted",
+        "width": 126,
+        "right": 577
+      },
+      {
+        "tag": "td",
+        "className": "whitespace-nowrap px-3 py-1.5 text-adcms-muted",
+        "width": 188,
+        "right": 765
+      },
+      {
+        "tag": "td",
+        "className": "px-3 py-1.5",
+        "width": 107,
+        "right": 872
+      }
+    ],
+    "drawerVisible": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "serverErrors": []
+}
+{
+  "heading": "Dashboard",
+  "sidebarRatio": 0.1794,
+  "headerRatio": 0.0712,
+  "kpiCount": 6,
+  "appointmentRows": 5,
+  "pendingReservations": 3,
+  "chartBars": 20,
+  "previewLabelVisible": true,
+  "noHorizontalOverflow": true,
+  "mobileScrollWidth": 390,
+  "mobileInnerWidth": 390,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "serverErrors": 0
+}

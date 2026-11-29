@@ -1,0 +1,27 @@
+=== APPEND-ONLY HISTORY PRIVILEGES ===
+          table_name          | upd | del
+------------------------------+-----+-----
+ appointment_status_history   | t   | t
+ appointment_schedule_history | t   | t
+ patient_hmo_memberships      | t   | t
+ hmo_authorizations           | t   | t
+ hmo_providers                | t   | t
+ service_categories           | t   | t
+ users                        | t   | t
+ roles                        | t   | t
+ permissions                  | t   | t
+(9 rows)
+
+=== UPDATE/DELETE ATTEMPTS (rolled back) ===
+-- UPDATE appointment_status_history SET reason=reason WHERE id=(SELECT id FROM appointment_status_history LIMIT 1)
+BEGIN
+UPDATE 1
+ROLLBACK
+-- DELETE FROM appointment_status_history WHERE id=(SELECT id FROM appointment_status_history LIMIT 1)
+BEGIN
+DELETE 1
+ROLLBACK
+-- UPDATE appointment_schedule_history SET reason=reason WHERE id=(SELECT id FROM appointment_schedule_history LIMIT 1)
+BEGIN
+UPDATE 1
+ROLLBACK

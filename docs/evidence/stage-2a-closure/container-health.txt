@@ -1,0 +1,6 @@
+adcms-local-api-1	running	healthy
+adcms-local-postgres-1	running	healthy
+adcms-local-proxy-1	running	healthy
+adcms-local-redis-1	running	healthy
+adcms-local-web-1	running	healthy
+adcms-local-worker-1	running	healthy

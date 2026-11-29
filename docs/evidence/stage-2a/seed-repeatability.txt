@@ -1,0 +1,34 @@
+=== SEED REPEAT LOCAL ===
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+COMMIT
+    entity    | count
+--------------+-------
+ branches     |     2
+ users        |     5
+ patients     |     3
+ appointments |     3
+ invoices     |     1
+ payments     |     1
+ hmo_claims   |     1
+(7 rows)
+
+=== SEED COUNTS (repeatable) ===
+    entity    | count
+--------------+-------
+ branches     |     2
+ roles        |     5
+ permissions  |    11
+ users        |     5
+ dentists     |     2
+ patients     |     3
+ services     |     6
+ appointments |     3
+ invoices     |     1
+ payments     |     1
+ hmo_claims   |     1
+(11 rows)

@@ -1,0 +1,24 @@
+=== FINAL CLOSURE VALIDATION ===
+date_utc=2026-11-29T21:54:32Z
+node=24.22.3
+pnpm=11.24.0
+frozen_install=PASS
+docs_validation=PASS 95/95
+format_lint_typecheck=PASS
+prisma_validate_generate=PASS
+database_tests=84/84 PASS
+unit_api=44 PASS
+integration=2 PASS
+playwright=10 PASS
+production_build=PASS
+secret_scan=0
+gitleaks=0
+dependency_audit_high=0 high/critical (2 moderate dev-only)
+production_audit=0
+container_scans=web/api/worker/migrate 0 critical/high
+container_health=6/6 healthy
+proxy_api_base=404 no redirect
+ui_reference_sha256=5d6c967f1024004dfeb8f40a983e0e773a1efb1d3faf491a02551ab3508876c6
+ui_code_diff=0
+fresh_stack_roles=adcms_app_test/adcms_migrator_test provisioned
+migration_image=132MB UID1001 lockfile

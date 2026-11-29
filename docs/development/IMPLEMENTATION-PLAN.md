@@ -78,7 +78,7 @@ Stage identifiers and requirement IDs are unchanged. The roadmap reflects this o
 - **Exit criteria:** local implementation/report complete; remote integration reported
   blocked. Do not proceed to Stage 2A without authorization.
 
-## Stage 2A — Database foundation and migration framework
+## Stage 2A — Database foundation and migration framework 🟡 implemented (review pending)
 
 - **Objectives:** Establish Prisma schema, migration workflow and baseline identity/
   branch tables needed by later stages.
@@ -93,7 +93,9 @@ Stage identifiers and requirement IDs are unchanged. The roadmap reflects this o
 - **Tests:** TC-OPS-004 (migration forward/rollback), TC-OPS-002 (persistence).
 - **Acceptance:** migrate up/down in CI against real PostgreSQL; seeds synthetic.
 - **Risks:** destructive migrations; use additive-first.
-- **Exit criteria:** migrations reproducible; report.
+- **Exit criteria:** migrations reproducible; report. **Status:** implemented with 84/84
+  database tests; independent review recommends acceptance with advisories. Owner
+  approval remains pending. Do not start 2B.
 
 ---
 

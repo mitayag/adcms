@@ -1,0 +1,4 @@
+=== FAILURE HANDLING (from 84-test suite) ===
+PASS  invalid runtime role fails migration workflow
+PASS  missing database fails migration
+=== Test summary: 84 passed, 0 failed ===

@@ -1,0 +1,89 @@
+=== Fresh migration initialization ===
+PASS  fresh migrate deploy
+PASS  repeated migrate deploy (no pending)
+PASS  40 application tables present
+PASS  11 enums present
+PASS  5 migrations applied
+=== Migration status and schema drift ===
+PASS  migrate status
+PASS  schema drift detection
+=== Synthetic fixture repeatability ===
+PASS  seed first run
+PASS  seed repeated run
+PASS  fixture repeatability (counts stable 3:3:1)
+=== Integrity constraints ===
+PASS  primary key duplicate rejected
+PASS  unique patient number rejected
+PASS  required patient first_name rejected
+PASS  foreign key invalid patient rejected
+PASS  cross-branch dentist assignment rejected
+PASS  invoice branch/appointment mismatch rejected
+PASS  reservation fee branch mismatch rejected
+PASS  HMO claim branch mismatch rejected
+PASS  overlapping dentist appointment rejected
+PASS  negative payment rejected
+PASS  invoice balance equation rejected
+PASS  invoice line total equation rejected
+PASS  refund with two sources rejected
+=== Decimal precision, timezone and transaction isolation ===
+PASS  insert 0.01 payment
+PASS  financial decimal 0.01 preserved
+PASS  database timezone is UTC
+PASS  transaction insert then rollback
+PASS  transaction rollback leaves no row
+=== Deletion, archival and runtime privileges ===
+PASS  runtime cannot delete payments
+PASS  runtime cannot update audit logs
+PASS  runtime cannot update payments
+PASS  runtime cannot create tables
+PASS  runtime cannot drop tables
+PASS  runtime can read patients
+PASS  runtime can insert audit log
+PASS  runtime can archive patient
+PASS  restore archived patient
+PASS  migration role can create/drop table
+PASS  runtime cannot create role
+PASS  runtime cannot set role
+PASS  runtime role lacks payment UPDATE privilege
+=== Runtime connectivity / migration role ===
+PASS  runtime SELECT 1
+PASS  migration role has no dangerous attributes
+PASS  runtime role has no dangerous attributes
+=== Acceptance remediation integrity guards ===
+PASS  branch code case duplicate rejected
+PASS  blank branch code rejected
+PASS  email case duplicate rejected
+PASS  invalid patient sex rejected
+PASS  future birth date rejected
+PASS  zero document size rejected
+PASS  HMO membership date order rejected
+PASS  HMO authorization date order rejected
+PASS  schedule history previous order rejected
+PASS  posted refund without approver rejected
+PASS  runtime cannot update appointment status history
+PASS  runtime cannot delete appointment status history
+PASS  runtime cannot update schedule history
+PASS  runtime cannot update payment allocations
+PASS  runtime cannot delete users
+PASS  runtime cannot delete roles
+PASS  runtime cannot delete permissions
+PASS  runtime cannot update invoice adjustments
+PASS  runtime cannot update issued invoice items
+PASS  payment allocation cannot cross patients
+PASS  reservation fee application cannot cross patients
+PASS  HMO claim cannot cross patients
+PASS  HMO claim authorization must match membership
+PASS  HMO settlement allocation cannot cross providers
+PASS  HMO settlement allocation cannot cross branches
+PASS  payment allocation cannot cross branches
+PASS  reservation fee application cannot cross branches
+PASS  refund cannot cross branches
+PASS  posted refund fixture inserted
+PASS  posted refund is immutable
+PASS  posted refund fixture cleaned
+PASS  new-object privilege probe created
+PASS  new objects default to SELECT/INSERT only
+PASS  new-object privilege probe dropped
+PASS  invalid runtime role fails migration workflow
+PASS  missing database fails migration
+=== Backup/restore rollback path ===

@@ -1,0 +1,10 @@
+=== REVIEW BASELINE ===
+date_utc=2026-11-29T06:03:46Z
+head=c08aa2b44e3c3125fd7f65141b11f9a69c416b91
+branch=main
+node_shell=v26.8.1
+pnpm=11.24.0
+node_pinned_expected=24.22.3
+db=adcms_local
+app_role=adcms_app
+migration_role=adcms_migrator
