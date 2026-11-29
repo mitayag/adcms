@@ -116,3 +116,30 @@ Requirement identifiers (FR-xxx / NFR-xxx) refer to
   authorization to change visibility. No remote was created or pushed.
 - No business modules, authentication, database models, migrations, VM deployment,
   backups, TLS or production readiness.
+
+## [0.1.0] — 2026-11-29 (ADCMS UI Design Baseline v1.0)
+
+### Added
+
+- Preserved the project-owner-approved dashboard mock-up at
+  `docs/design/approved/ADCMS-DASHBOARD-APPROVED.png` (1672×941; checksum recorded).
+- Registered **ADCMS UI Design Baseline v1.0** as the visual source of truth.
+- Added UI source-of-truth, design-system, component-standard, acceptance-criteria and
+  requirements-to-UI traceability documents.
+- Extracted dashboard design tokens (navy sidebar, teal accent, light workspace,
+  typography, spacing, radii, shadows, status/KPI colors).
+- Implemented `/dashboard` with approved sidebar, header, branch selector,
+  notifications, profile menu with Logout, six KPI cards, appointment table, quick
+  actions, pending reservations and weekly chart.
+- Added reusable UI primitives (Card, Button, StatusBadge, KpiCard, SectionHeader),
+  dashboard shell, responsive mobile drawer, loading/error states, and synthetic preview
+  disclosure.
+- Added UI verification screenshots/metrics and Playwright dashboard tests.
+
+### Notes
+
+- Dashboard data is explicitly synthetic/illustrative. Authentication, RBAC, branch
+  enforcement and business modules remain unimplemented.
+- Preliminary Stage 0 wireframes are retained for functional intent but are **not** the
+  visual authority.
+- No production deployment or GitHub push was performed.

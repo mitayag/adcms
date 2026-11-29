@@ -42,6 +42,14 @@ dentist eligibility exist before appointments are created.
 
 ---
 
+## 1.1 UI design baseline (cross-cutting)
+
+**ADCMS UI Design Baseline v1.0** is implemented as a visual preview at `/dashboard`
+(approved image preserved and documented). It establishes the app shell, sidebar/header,
+tokens and dashboard composition for all later modules. Business data, authentication,
+RBAC and module functionality remain stage-gated; the preview uses clearly labelled
+synthetic data and does not advance functional requirement status.
+
 ## 2. Requirement coverage
 
 All 114 requirement IDs are mapped to a stage in `../requirements/RTM.md`.

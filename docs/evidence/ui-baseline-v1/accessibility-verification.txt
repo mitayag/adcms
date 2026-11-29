@@ -1,0 +1,29 @@
+ADCMS UI Baseline v1.0 — accessibility verification
+URL: http://127.0.0.1:8080/dashboard
+Timestamp: 2026-11-29Z
+
+PASS
+  Landmarks: header, nav, main, aside present; one H1 ("Dashboard").
+  Table has a caption and scoped headers.
+  Weekly chart has role="img" and a descriptive aria-label.
+  All buttons have accessible names (text or aria-label).
+  Keyboard: skip link is the first Tab stop; profile menu opens with Enter and closes
+  with Escape.
+  Mobile drawer and responsive layout keyboard accessible.
+  200% zoom approximation (836x471 CSS viewport): no horizontal overflow.
+  prefers-reduced-motion: reduce matched; 0 running animations.
+  No console errors observed.
+  Status chips pass AA normal-text contrast (6.37–7.57:1).
+  Sidebar text 13.89:1, sidebar muted 7.20:1, primary text 16.69:1, muted text 4.76:1.
+
+OWNER REVIEW REQUIRED (AA normal-text contrast)
+  Teal link text #078F8F on white: 3.94:1 (AA normal requires 4.5:1; large-text 3:1 passes).
+  White text #FFFFFF on teal #078F8F: 3.94:1 (used by active nav item).
+  This is inherited from the approved mock-up palette. No visual change was made without
+  owner approval. Proposed options: use teal-dark #066F73 for small teal text, and a
+  darker active-nav gradient for white text, or accept as a documented deviation.
+
+NOT CLAIMED
+  Full screen-reader testing with NVDA/JAWS/VoiceOver.
+  Colorblind simulation.
+  200% browser-zoom test in every browser (approximated by CSS viewport).

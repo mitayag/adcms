@@ -114,6 +114,26 @@ Before writing or changing any code, an agent **must**:
 
 ---
 
+## 3.1 UI design baseline (mandatory)
+
+The approved dashboard mock-up is the visual source of truth:
+
+- Read `docs/design/UI-DESIGN-SOURCE-OF-TRUTH.md` before any frontend change.
+- Preserve `docs/design/approved/ADCMS-DASHBOARD-APPROVED.png`; never regenerate or
+  replace it.
+- Use the tokens/components in `packages/ui` and `apps/web/components`; do not introduce
+  a new palette, font, radius, icon style or generic dashboard template.
+- Business requirements remain authoritative over illustrative content. Surface conflicts
+  for owner approval instead of silently changing requirements.
+- The current `/dashboard` is a **synthetic preview**. Do not present illustrative values
+  as operational data. When backend modules exist, use real data with loading/empty/
+  error/unavailable states.
+- Unimplemented navigation/actions must remain honest (disabled or explanatory), never
+  fake pages or fake results.
+- Every UI change updates visual evidence in `docs/evidence/ui-baseline-v1/`, UI tests
+  and UI acceptance documentation.
+- Significant visual deviations require project-owner approval.
+
 ## 4. Coding conventions
 
 - TypeScript **strict** mode; no `any` without a written justification comment.

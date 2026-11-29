@@ -3,29 +3,29 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a2216d-6bbb-7e44-ac6a-348bded09883",
-  "CreatedAt": "2026-11-28T09:12:28.859936719Z",
-  "ArtifactID": "sha256:093d76cfadcf4a9697640828c969fe8ec0533c0fd793fd1276f353213f80305a",
+  "ReportID": "01a2254e-aaa9-70a9-a5dd-c9ffde5ad522",
+  "CreatedAt": "2026-11-29T03:17:22.21704434Z",
+  "ArtifactID": "sha256:c59a5308d6bbb8cf0a1097e9b1b1b8f613f2a44ad898ceeda35010ab5b2ef77c",
   "ArtifactName": "/image.tar",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 215582208,
+    "Size": 216299008,
     "OS": {
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:edb6e29d6105713a2b5926130d8277f9946b78fe80cc284281beb3af71bc983c",
+    "ImageID": "sha256:af13aa798eaa77ffe4020d26edce642f4d8d99ebe0551f90f5fc30db01dfff62",
     "DiffIDs": [
       "sha256:3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54",
       "sha256:fa6ae9453caa1002c3a69acdad51409fa9cc2cfb8627096395a2ce5fa757e2d8",
       "sha256:9f1fa01d8af70ff240b122fb643366ddf69e1be0f43e33a8607d31ddc8a6e6f2",
       "sha256:38ddfdcc415d2f77bf65147b6ae1f9a1714c8070086c26b2760c908329b2884e",
-      "sha256:652557e714e4aa6f782fbbbe29d0b046fa548060b868f39b1267b624692a2912",
-      "sha256:ddcd91483c2d7fe9e3186a7c059f1ee6022516a31e910482d7a161acdc02a8f2",
-      "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f",
-      "sha256:1125e9a481acc6592631901db7dc1924d1af03c9ef21552c33eac8d1afc76f9e",
-      "sha256:433ae3f7b0b70bd21bb9618cab1002f8dc03c35efe31601e2a93f90844bf64c8",
-      "sha256:e7b889527313ee1f31c9b8af4377458d22a701482d97e72bf0bb45ccbac9abee"
+      "sha256:eecf713d740ea222bc8eaff4cd30c5ca5726612b0ff7ad5e74f5a3f7ee22b51b",
+      "sha256:74f489209f6d864d1bf9227db74dc031bbcd56f044d38290dc237685a78f6012",
+      "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5",
+      "sha256:ef0ef65e32372b92c8f96d9f2eed166dbaa324504f7f1818ebea03e7f592e692",
+      "sha256:6fa6e232ebed104b2d27f59c129a82dd02fcb0feb9624281c70a2edd550e4fae",
+      "sha256:c636675abb1661c1a8c6df077ad60f8897a98d6801d1e97ae26f4c118029de66"
     ],
     "RepoTags": [
       "adcms-web:0.1.0-stage1b"
@@ -33,7 +33,7 @@
     "Reference": "adcms-web:0.1.0-stage1b",
     "ImageConfig": {
       "architecture": "arm64",
-      "created": "2026-11-28T09:05:31.071609762Z",
+      "created": "2026-11-29T03:10:20.324488797Z",
       "history": [
         {
           "created": "2026-11-05T18:00:31.536531372Z",
@@ -86,85 +86,85 @@
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:30.099476387Z",
+          "created": "2026-11-28T09:31:23.6198513Z",
           "created_by": "ARG APP_VERSION=0.1.0-stage1b",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:30.099476387Z",
+          "created": "2026-11-28T09:31:23.6198513Z",
           "created_by": "ARG GIT_COMMIT=unknown",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:30.099476387Z",
-          "created_by": "LABEL org.opencontainers.image.title=ADCMS Web org.opencontainers.image.description=Alejandrino Dental Clinic Management System web frontend org.opencontainers.image.version=0.1.0-stage1b org.opencontainers.image.revision=db8b8f3 org.opencontainers.image.licenses=Proprietary org.opencontainers.image.vendor=Alejandrino Dental Clinic",
+          "created": "2026-11-28T09:31:23.6198513Z",
+          "created_by": "LABEL org.opencontainers.image.title=ADCMS Web org.opencontainers.image.description=Alejandrino Dental Clinic Management System web frontend org.opencontainers.image.version=0.1.0-stage1b org.opencontainers.image.revision=50bfd23 org.opencontainers.image.licenses=Proprietary org.opencontainers.image.vendor=Alejandrino Dental Clinic",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:30.099476387Z",
+          "created": "2026-11-28T09:31:23.6198513Z",
           "created_by": "ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:30.099476387Z",
-          "created_by": "RUN |2 APP_VERSION=0.1.0-stage1b GIT_COMMIT=db8b8f3 /bin/sh -c apk upgrade --no-cache  \u0026\u0026 apk add --no-cache ca-certificates  \u0026\u0026 rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack  \u0026\u0026 addgroup -S -g 1001 adcms  \u0026\u0026 adduser -S -D -H -u 1001 -G adcms adcms # buildkit",
+          "created": "2026-11-28T09:31:23.6198513Z",
+          "created_by": "RUN |2 APP_VERSION=0.1.0-stage1b GIT_COMMIT=50bfd23 /bin/sh -c apk upgrade --no-cache  \u0026\u0026 apk add --no-cache ca-certificates  \u0026\u0026 rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack  \u0026\u0026 addgroup -S -g 1001 adcms  \u0026\u0026 adduser -S -D -H -u 1001 -G adcms adcms # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-28T09:05:30.160137428Z",
+          "created": "2026-11-28T09:31:23.710213633Z",
           "created_by": "WORKDIR /app",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-28T09:05:30.830138762Z",
+          "created": "2026-11-29T03:10:19.987860672Z",
           "created_by": "COPY --chown=adcms:adcms /app/apps/web/.next/standalone ./ # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-28T09:05:30.93437722Z",
+          "created": "2026-11-29T03:10:20.179957506Z",
           "created_by": "COPY --chown=adcms:adcms /app/apps/web/.next/static ./apps/web/.next/static # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-28T09:05:31.012447387Z",
+          "created": "2026-11-29T03:10:20.261693964Z",
           "created_by": "COPY --chown=adcms:adcms /app/apps/web/public ./apps/web/public # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-28T09:05:31.071609762Z",
+          "created": "2026-11-29T03:10:20.324488797Z",
           "created_by": "COPY --chmod=0755 /app/infrastructure/docker/entrypoint.sh /usr/local/bin/adcms-entrypoint # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-28T09:05:31.071609762Z",
+          "created": "2026-11-29T03:10:20.324488797Z",
           "created_by": "USER 1001:1001",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:31.071609762Z",
+          "created": "2026-11-29T03:10:20.324488797Z",
           "created_by": "EXPOSE map[3000/tcp:{}]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:31.071609762Z",
+          "created": "2026-11-29T03:10:20.324488797Z",
           "created_by": "HEALTHCHECK \u0026{[\"CMD-SHELL\" \"node -e \\\"fetch('http://127.0.0.1:3000/api/health').then(r=\u003eprocess.exit(r.ok?0:1)).catch(()=\u003eprocess.exit(1))\\\"\"] \"15s\" \"5s\" \"20s\" \"0s\" '\\x05'}",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:31.071609762Z",
+          "created": "2026-11-29T03:10:20.324488797Z",
           "created_by": "ENTRYPOINT [\"/usr/local/bin/adcms-entrypoint\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-28T09:05:31.071609762Z",
+          "created": "2026-11-29T03:10:20.324488797Z",
           "created_by": "CMD [\"node\" \"apps/web/server.js\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -178,12 +178,12 @@
           "sha256:fa6ae9453caa1002c3a69acdad51409fa9cc2cfb8627096395a2ce5fa757e2d8",
           "sha256:9f1fa01d8af70ff240b122fb643366ddf69e1be0f43e33a8607d31ddc8a6e6f2",
           "sha256:38ddfdcc415d2f77bf65147b6ae1f9a1714c8070086c26b2760c908329b2884e",
-          "sha256:652557e714e4aa6f782fbbbe29d0b046fa548060b868f39b1267b624692a2912",
-          "sha256:ddcd91483c2d7fe9e3186a7c059f1ee6022516a31e910482d7a161acdc02a8f2",
-          "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f",
-          "sha256:1125e9a481acc6592631901db7dc1924d1af03c9ef21552c33eac8d1afc76f9e",
-          "sha256:433ae3f7b0b70bd21bb9618cab1002f8dc03c35efe31601e2a93f90844bf64c8",
-          "sha256:e7b889527313ee1f31c9b8af4377458d22a701482d97e72bf0bb45ccbac9abee"
+          "sha256:eecf713d740ea222bc8eaff4cd30c5ca5726612b0ff7ad5e74f5a3f7ee22b51b",
+          "sha256:74f489209f6d864d1bf9227db74dc031bbcd56f044d38290dc237685a78f6012",
+          "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5",
+          "sha256:ef0ef65e32372b92c8f96d9f2eed166dbaa324504f7f1818ebea03e7f592e692",
+          "sha256:6fa6e232ebed104b2d27f59c129a82dd02fcb0feb9624281c70a2edd550e4fae",
+          "sha256:c636675abb1661c1a8c6df077ad60f8897a98d6801d1e97ae26f4c118029de66"
         ]
       },
       "config": {
@@ -216,7 +216,7 @@
         "Labels": {
           "org.opencontainers.image.description": "Alejandrino Dental Clinic Management System web frontend",
           "org.opencontainers.image.licenses": "Proprietary",
-          "org.opencontainers.image.revision": "db8b8f3",
+          "org.opencontainers.image.revision": "50bfd23",
           "org.opencontainers.image.title": "ADCMS Web",
           "org.opencontainers.image.vendor": "Alejandrino Dental Clinic",
           "org.opencontainers.image.version": "0.1.0-stage1b"
@@ -253,33 +253,33 @@
       },
       {
         "Size": 6750720,
-        "Digest": "sha256:843b188a0a29cc7e577aca328487614c00b471ae5c92cc345441f36751545e9f",
-        "DiffID": "sha256:652557e714e4aa6f782fbbbe29d0b046fa548060b868f39b1267b624692a2912"
+        "Digest": "sha256:43c7fc79270afd78d240523b0350e9530266c73cb3123cdc1343cdad61fa7624",
+        "DiffID": "sha256:eecf713d740ea222bc8eaff4cd30c5ca5726612b0ff7ad5e74f5a3f7ee22b51b"
       },
       {
         "Size": 1536,
-        "Digest": "sha256:0f2ecd49b89f35b74d890f0646cf08300f50af575113ceac474bbd1b606160a4",
-        "DiffID": "sha256:ddcd91483c2d7fe9e3186a7c059f1ee6022516a31e910482d7a161acdc02a8f2"
+        "Digest": "sha256:a5c1d63d97d5dba672d532abd62d8ea6ee7f058a6b182f6997333abd7e0c8b74",
+        "DiffID": "sha256:74f489209f6d864d1bf9227db74dc031bbcd56f044d38290dc237685a78f6012"
       },
       {
-        "Size": 38035456,
-        "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-        "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+        "Size": 38423552,
+        "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+        "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
       },
       {
-        "Size": 605184,
-        "Digest": "sha256:8b4a46b6c63392b44e8104440772eab096c7ffe1831cdbf4378d30344a81f8c9",
-        "DiffID": "sha256:1125e9a481acc6592631901db7dc1924d1af03c9ef21552c33eac8d1afc76f9e"
+        "Size": 933888,
+        "Digest": "sha256:478199ea17dfc78bd9b14ce19f08b02a02647c153b868a68555d05d35a1d1fd2",
+        "DiffID": "sha256:ef0ef65e32372b92c8f96d9f2eed166dbaa324504f7f1818ebea03e7f592e692"
       },
       {
         "Size": 690176,
-        "Digest": "sha256:16b133bf765b2bd6d4154d204564618e96b7b067a410d2f3134d0e6ed96fe7f2",
-        "DiffID": "sha256:433ae3f7b0b70bd21bb9618cab1002f8dc03c35efe31601e2a93f90844bf64c8"
+        "Digest": "sha256:a509aced703f435586f78c5eebbe62d836facdd3e80578ff863721337b4d5ad5",
+        "DiffID": "sha256:6fa6e232ebed104b2d27f59c129a82dd02fcb0feb9624281c70a2edd550e4fae"
       },
       {
         "Size": 3584,
-        "Digest": "sha256:65ea1709016c373bc405089915a093f609c423067946abc973bc4118d4836de9",
-        "DiffID": "sha256:e7b889527313ee1f31c9b8af4377458d22a701482d97e72bf0bb45ccbac9abee"
+        "Digest": "sha256:1d95ca0d208c6ef1a34a5897717ce40882270b2788f3cf1e97871aca09908ed7",
+        "DiffID": "sha256:c636675abb1661c1a8c6df077ad60f8897a98d6801d1e97ae26f4c118029de66"
       }
     ]
   },
@@ -581,8 +581,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:843b188a0a29cc7e577aca328487614c00b471ae5c92cc345441f36751545e9f",
-            "DiffID": "sha256:652557e714e4aa6f782fbbbe29d0b046fa548060b868f39b1267b624692a2912"
+            "Digest": "sha256:43c7fc79270afd78d240523b0350e9530266c73cb3123cdc1343cdad61fa7624",
+            "DiffID": "sha256:eecf713d740ea222bc8eaff4cd30c5ca5726612b0ff7ad5e74f5a3f7ee22b51b"
           },
           "Digest": "sha1:a6ef95d903a909d82579946e87aa64be29f3b363",
           "InstalledFiles": [
@@ -821,8 +821,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:843b188a0a29cc7e577aca328487614c00b471ae5c92cc345441f36751545e9f",
-            "DiffID": "sha256:652557e714e4aa6f782fbbbe29d0b046fa548060b868f39b1267b624692a2912"
+            "Digest": "sha256:43c7fc79270afd78d240523b0350e9530266c73cb3123cdc1343cdad61fa7624",
+            "DiffID": "sha256:eecf713d740ea222bc8eaff4cd30c5ca5726612b0ff7ad5e74f5a3f7ee22b51b"
           },
           "Digest": "sha1:8f9157f333d80d492cbc7a4b224e9beb29aa2993",
           "InstalledFiles": [
@@ -888,8 +888,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:843b188a0a29cc7e577aca328487614c00b471ae5c92cc345441f36751545e9f",
-            "DiffID": "sha256:652557e714e4aa6f782fbbbe29d0b046fa548060b868f39b1267b624692a2912"
+            "Digest": "sha256:43c7fc79270afd78d240523b0350e9530266c73cb3123cdc1343cdad61fa7624",
+            "DiffID": "sha256:eecf713d740ea222bc8eaff4cd30c5ca5726612b0ff7ad5e74f5a3f7ee22b51b"
           },
           "Digest": "sha1:28d9205fc10dcdb1088683000e38fa61a2261cc2",
           "InstalledFiles": [
@@ -1066,8 +1066,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:843b188a0a29cc7e577aca328487614c00b471ae5c92cc345441f36751545e9f",
-            "DiffID": "sha256:652557e714e4aa6f782fbbbe29d0b046fa548060b868f39b1267b624692a2912"
+            "Digest": "sha256:43c7fc79270afd78d240523b0350e9530266c73cb3123cdc1343cdad61fa7624",
+            "DiffID": "sha256:eecf713d740ea222bc8eaff4cd30c5ca5726612b0ff7ad5e74f5a3f7ee22b51b"
           },
           "Digest": "sha1:7009c8146f90855e208cdf0b60f35df08bfec1c3",
           "InstalledFiles": [
@@ -1092,8 +1092,8 @@
           },
           "Version": "0.1.0",
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/apps/web/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1110,8 +1110,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.13_supports-color@8.1.1__@playwright+test@1.65.1_@types+no_fa0e78c261464762c4414ab190c6ae74/node_modules/next/dist/compiled/@edge-runtime/cookies/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1128,8 +1128,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.13_supports-color@8.1.1__@playwright+test@1.65.1_@types+no_fa0e78c261464762c4414ab190c6ae74/node_modules/next/dist/compiled/@edge-runtime/ponyfill/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1146,8 +1146,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.13_supports-color@8.1.1__@playwright+test@1.65.1_@types+no_fa0e78c261464762c4414ab190c6ae74/node_modules/next/dist/compiled/@edge-runtime/primitives/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1164,8 +1164,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/@img+colour@1.1.0/node_modules/@img/colour/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1182,8 +1182,8 @@
             "LGPL-3.0-or-later"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/@img+sharp-libvips-linux-arm64@1.3.4/node_modules/@img/sharp-libvips-linux-arm64/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1200,8 +1200,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/@img+sharp-linux-arm64@0.35.5/node_modules/@img/sharp-linux-arm64/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1218,8 +1218,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/@next+env@16.4.6/node_modules/@next/env/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1236,8 +1236,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/@swc+helpers@0.5.23/node_modules/@swc/helpers/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1254,8 +1254,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/client-only@0.0.1/node_modules/client-only/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1290,8 +1290,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/detect-libc@2.1.2/node_modules/detect-libc/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1308,8 +1308,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.13_supports-color@8.1.1__@playwright+test@1.65.1_@types+no_fa0e78c261464762c4414ab190c6ae74/node_modules/next/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1326,8 +1326,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/react@19.3.1/node_modules/react/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1344,8 +1344,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/react-dom@19.3.1_react@19.3.1/node_modules/react-dom/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1362,8 +1362,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.13_supports-color@8.1.1__@playwright+test@1.65.1_@types+no_fa0e78c261464762c4414ab190c6ae74/node_modules/next/dist/compiled/react-is/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1380,8 +1380,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.13_supports-color@8.1.1__@playwright+test@1.65.1_@types+no_fa0e78c261464762c4414ab190c6ae74/node_modules/next/dist/compiled/regenerator-runtime/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1398,8 +1398,8 @@
             "ISC"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/semver@6.3.2/node_modules/semver/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1416,8 +1416,8 @@
             "ISC"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/semver@7.8.6/node_modules/semver/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1434,8 +1434,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/sharp@0.35.5_@types+node@26.6.11/node_modules/sharp/package.json",
           "AnalyzedBy": "node-pkg"
@@ -1452,8 +1452,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:723e9ec64756e459c87e3631d5efef2900d8762e79c9c3483ffe0cecd46e509c",
-            "DiffID": "sha256:1f4bc2554017dc4fdd2f0146b18b1a0208ebdba74c4fe19ec40e4e13193ea29f"
+            "Digest": "sha256:d2438d38c68a2aa6875efe0e1743ab76193520aa574f39f5f51402b3d7ac8ce7",
+            "DiffID": "sha256:66a1227f91dee520709cba414bd6c1d4da7861d5b0f0084666f5a29048b8fac5"
           },
           "FilePath": "app/node_modules/.pnpm/styled-jsx@5.1.6_@babel+core@7.29.13_supports-color@8.1.1__react@19.3.1/node_modules/styled-jsx/package.json",
           "AnalyzedBy": "node-pkg"

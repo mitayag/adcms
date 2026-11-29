@@ -24,7 +24,16 @@ body {
   margin: 0;
   background: var(--color-adcms-light);
   color: var(--color-adcms-navy);
-  font-family: var(--font-sans);
+  font-family:
+    var(--font-poppins),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

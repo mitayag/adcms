@@ -120,6 +120,14 @@ Stage identifiers and requirement IDs are unchanged. The roadmap reflects this o
 
 ---
 
+### Cross-cutting — ADCMS UI Design Baseline v1.0
+
+The approved dashboard baseline is implemented as a visual preview at `/dashboard`
+(shell, header, sidebar, KPI cards, table, quick actions, reservations, chart). It does
+not implement authentication, RBAC, branch enforcement, database schema or business
+modules. Stage 2C will connect the shell/nav to real permissions and role/branch data;
+business modules remain in their authorized stages.
+
 ## Stage 2C — Clinic branding, application shell and navigation
 
 - **Objectives:** Deliver the branded, responsive shell and navigation.

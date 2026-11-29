@@ -2,7 +2,7 @@
 export const APP_NAME = 'Alejandrino Dental Clinic Management System' as const;
 export const APP_SHORT_NAME = 'ADCMS' as const;
 export const APP_VERSION = '0.1.0' as const;
-export const APP_STAGE = 'Stage 1A — Development Foundation' as const;
+export const APP_STAGE = 'Stage 1B — Development Foundation' as const;
 
 export const CLINIC_NAME = 'Alejandrino Dental Clinic' as const;
 export const CLINIC_TAGLINE = 'Healthy Smile & Cosmetic Excellence' as const;

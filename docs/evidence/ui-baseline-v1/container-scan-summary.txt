@@ -1,0 +1,9 @@
+ADCMS UI Design Baseline v1.0 — container scan
+Timestamp: 2026-11-29Z
+Tool: Trivy 0.76.2
+
+adcms-web:0.1.0-stage1b    critical/high: 0
+adcms-api:0.1.0-stage1b    critical/high: 0
+adcms-worker:0.1.0-stage1b critical/high: 0
+
+Full all-severity scans/SBOMs: docs/evidence/stage-1b/scans, docs/evidence/stage-1b/sbom.

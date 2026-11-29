@@ -3,7 +3,7 @@
 **Project:** ADCMS
 **Brand:** Alejandrino Dental Clinic — *Healthy Smile & Cosmetic Excellence*
 **Status:** Baseline (Stage 0)
-**Related:** `UI-UX-SPECIFICATION.md`, `../requirements/PROJECT-OVERVIEW.md`
+**Related:** `UI-DESIGN-SOURCE-OF-TRUTH.md`, `UI-DESIGN-SYSTEM.md`, `../requirements/PROJECT-OVERVIEW.md`
 
 ---
 
@@ -70,6 +70,26 @@ and UI components):
 > color-blind users and grayscale print remain usable.
 
 ---
+
+## 2.1 Approved UI baseline palette (v1.0)
+
+The approved dashboard mock-up establishes the application UI palette, which supersedes
+the earlier *proposed* palette for application screens while preserving the official logo
+asset:
+
+| Role | Baseline token | Value |
+| --- | --- | --- |
+| Sidebar | `sidebar.background` | `#0E2336` |
+| Primary accent | `accent.teal` | `#078F8F` |
+| Chart accent | `accent.chart` | `#329E98` |
+| Workspace | `page.background` | `#FAFBFD` |
+| Header | `page.headerBackground` | `#F0F5F9` |
+| Primary text | `page.text` | `#0B1F33` |
+| Muted text | `page.textMuted` | `#64748B` |
+
+See `UI-DESIGN-SYSTEM.md` for the complete token set. The Stage 0 palette values remain
+historic branding inputs, but application UI colors must come from the approved baseline.
+The official logo asset is unchanged.
 
 ## 3. Typography
 

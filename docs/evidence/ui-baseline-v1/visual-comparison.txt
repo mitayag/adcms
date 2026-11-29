@@ -1,0 +1,27 @@
+ADCMS UI Baseline v1.0 — visual comparison
+Reference: docs/design/approved/ADCMS-DASHBOARD-APPROVED.png (1672x941)
+Implementation: docs/evidence/ui-baseline-v1/dashboard-1672x941.png (1672x941)
+Side-by-side: docs/evidence/ui-baseline-v1/reference-vs-implementation.png
+
+Structural measurements
+  sidebar width: 300px (0.1794)
+  reference sidebar ratio: 0.1794
+  header height: 67px (0.0712)
+  reference header ratio: 0.0701
+  KPI cards: 6
+  appointment rows: 5
+  pending reservation rows: 3
+  chart bars: 20 (locator includes icon rects; chart itself has 7 bars)
+  font: Poppins, "Poppins Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif
+  desktop horizontal overflow: False
+  mobile scrollWidth/innerWidth: 390/390
+  console errors: 0
+  page errors: 0
+  server 5xx: 0
+
+Notes
+  - Dashboard content is synthetic/illustrative and labelled.
+  - Header height renders 67px including the bottom border vs ~66px reference.
+  - KPI icons/labels and synthetic values intentionally differ in detail from the mock-up.
+  - Login/dashboard business modules/role-branch enforcement are not implemented.
+  - Visual regression baseline: tests/e2e/dashboard.spec.ts-snapshots/dashboard-1672x941-chromium-darwin.png

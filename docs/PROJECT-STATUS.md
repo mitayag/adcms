@@ -24,6 +24,7 @@
 | API dependency readiness/outage recovery | ✅ Verified |
 | Worker lifecycle/health (no jobs) | ✅ Verified |
 | Container tests/E2E/graceful shutdown | ✅ Pass |
+| UI Design Baseline v1.0 | ✅ Dashboard visual baseline implemented at `/dashboard` (synthetic preview) |
 | Container vulnerability scan | ✅ 0 at all severities |
 | SBOMs | ✅ SPDX generated |
 | CI/security/release workflows | ✅ Local actionlint pass |
@@ -54,6 +55,20 @@
   evidence.
 
 ---
+
+## 2.1 UI Design Baseline v1.0
+
+- Approved image preserved at `docs/design/approved/ADCMS-DASHBOARD-APPROVED.png`
+  (1672×941; SHA-256 `5d6c967f…8876c6`).
+- Source of truth: `docs/design/UI-DESIGN-SOURCE-OF-TRUTH.md`.
+- Design system/component standards/acceptance/traceability documents created.
+- `/dashboard` implements the approved shell, header, sidebar, KPI row, appointment
+  table, quick actions, pending reservations and weekly chart.
+- Dashboard data is **synthetic/illustrative** and labelled; authentication, RBAC,
+  branch enforcement and all business modules remain unimplemented.
+- Desktop metrics: sidebar 300px (0.1794 of 1672), header 67px, 6 KPI cards; mobile
+  page has no horizontal overflow.
+- Visual evidence: `docs/evidence/ui-baseline-v1/`.
 
 ## 3. Verification highlights
 

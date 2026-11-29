@@ -1,5 +1,8 @@
 # Navigation Structure
 
+> **Visual status:** Navigation composition is now governed by the approved baseline (`UI-DESIGN-SOURCE-OF-TRUTH.md`). This document remains the functional navigation reference; role enforcement is still future Stage 2B.
+
+
 **Project:** ADCMS
 **Status:** Design baseline (Stage 0)
 **Related:** `UI-UX-SPECIFICATION.md`, `SCREEN-INVENTORY.md`, `../security/RBAC-MATRIX.md`
@@ -75,7 +78,8 @@ UX summary.
 | Route | Screen | Primary roles |
 | --- | --- | --- |
 | `/login` | Login | all (unauthenticated) |
-| `/` | Dashboard | all authenticated |
+| `/dashboard` | Dashboard | all authenticated |
+| `/` | Foundation landing (development status) | public (current Stage 1B) |
 | `/branches` | Branch management | Super Admin, Owner |
 | `/branches/[id]` | Branch detail/hours/holidays | Super Admin, Owner, Branch Admin |
 | `/patients` | Patient list | staff with patient.read |

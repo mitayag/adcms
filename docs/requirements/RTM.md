@@ -152,6 +152,9 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 
 ## Traceability notes
 
+- **UI Design Baseline v1.0 (2026-11-29):** `/dashboard` is a synthetic visual preview.
+  It does not implement authentication, RBAC, branch enforcement, database models or
+  business modules, and it does **not** change any requirement status.
 - **Stage 1B (container/GitHub foundation):** NFR-016/017/022/024/027/030/031 are
   implemented and verified locally with container tests/scans. NFR-018/019/020/021/025/
   033 are partial/in-progress. GitHub remote push, GitHub Actions execution and GHCR

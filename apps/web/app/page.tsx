@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { publicConfig } from '@adcms/config';
 import { Badge } from '@adcms/ui';
 
@@ -49,7 +50,7 @@ export default function HomePage() {
             {appName}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-adcms-ink-muted">
-            {clinicName} — {clinicPractitioner}. This is the Stage 1A development foundation. It
+            {clinicName} — {clinicPractitioner}. This is the Stage 1B development foundation. It
             contains no patient records, appointments, reports, financial data or business
             functionality.
           </p>
@@ -61,9 +62,16 @@ export default function HomePage() {
             <Info label="Time zone" value={timezone} />
             <Info label="Currency" value={currency} />
             <Info label="Web health" value="/api/health" />
-            <Info label="API health" value="http://localhost:4000/api/v1/health" />
+            <Info label="API health" value="/api/v1/health" />
             <Info label="Data mode" value="No patient data" />
           </div>
+
+          <Link
+            href="/dashboard"
+            className="mt-7 inline-flex items-center gap-2 rounded-[10px] bg-adcms-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#080C6B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-adcms-navy"
+          >
+            Open Dashboard Design Baseline <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="mt-8 rounded-lg border border-slate-200 bg-adcms-light p-4">
             <h2 className="text-base font-semibold text-adcms-navy">What is available now</h2>
@@ -80,7 +88,7 @@ export default function HomePage() {
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto w-full max-w-5xl px-4 py-4 text-xs text-adcms-ink-muted sm:px-6">
           Internal development build. Authentication, business modules and deployment are
-          intentionally not implemented in Stage 1A.
+          intentionally not implemented in Stage 1B.
         </div>
       </footer>
     </div>

@@ -15,7 +15,7 @@ describe('landing page', () => {
 
   it('shows the foundation stage and application version', () => {
     render(<HomePage />);
-    expect(screen.getAllByText(/Stage 1A/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Stage 1B/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/v0\.1\.0/).length).toBeGreaterThan(0);
   });
 });

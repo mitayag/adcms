@@ -1,5 +1,8 @@
 # Screen Inventory
 
+> **Visual status:** Screen existence/roles remain functional planning. Visual style is governed by **ADCMS UI Design Baseline v1.0**; `/dashboard` is implemented as a preview. Preliminary layouts are not visual authority.
+
+
 **Project:** ADCMS
 **Status:** Design baseline (Stage 0)
 **Related:** `NAVIGATION-STRUCTURE.md`, `WORKFLOW-WIREFRAMES.md`, `UI-UX-SPECIFICATION.md`
@@ -15,7 +18,7 @@ RBAC matrix is authoritative.
 | # | Screen | Route | Purpose | Primary roles | Requirements | Stage |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Login | `/login` | Authenticate staff; MFA challenge | All | NFR-004/005/006 | 2B |
-| 2 | Dashboard | `/` | Operational snapshot: today's appointments, confirmations, collections, balances | All (scoped) | FR-062/063, NFR-012 | 2C/7 |
+| 2 | Dashboard | `/dashboard` | Operational snapshot: today's appointments, confirmations, collections, balances | All (scoped) | FR-062/063, NFR-012 | 2C/7 |
 | 3 | Branch management | `/branches` | List/create/activate branches; hours and holidays | Super Admin, Owner | FR-003/004 | 3A |
 | 4 | Branch detail | `/branches/[id]` | Hours, holidays, staff, settings | Super Admin, Owner, Branch Admin | FR-003/004/005 | 3A |
 | 5 | Patient list | `/patients` | Search, filter, paginate patients across authorized branches | Secretary, Admin, Owner | FR-009/010/011 | 3B |

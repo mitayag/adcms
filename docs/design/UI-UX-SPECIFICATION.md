@@ -1,5 +1,8 @@
 # UI/UX Specification
 
+> **Visual status:** Superseded for visual style by **ADCMS UI Design Baseline v1.0** (`UI-DESIGN-SOURCE-OF-TRUTH.md`). Functional UX rules below remain valid; `UI-DESIGN-SYSTEM.md`, `UI-COMPONENT-STANDARDS.md` and `UI-ACCEPTANCE-CRITERIA.md` now govern visual implementation.
+
+
 **Project:** ADCMS
 **Status:** Design baseline (Stage 0)
 **Related:** `BRANDING-GUIDELINES.md`, `NAVIGATION-STRUCTURE.md`, `SCREEN-INVENTORY.md`, `WORKFLOW-WIREFRAMES.md`

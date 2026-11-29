@@ -1,0 +1,299 @@
+{
+  "timestamp": "2026-11-29T03:22:11.067Z",
+  "url": "http://127.0.0.1:8080/dashboard",
+  "semantics": {
+    "landmarks": {
+      "header": 1,
+      "nav": 1,
+      "main": 1,
+      "aside": 1
+    },
+    "h1Count": 1,
+    "h1": "Dashboard",
+    "tableCaption": "Synthetic preview of today's appointments. Not operational data.",
+    "tableHeaderScopes": [
+      "col",
+      "col",
+      "col",
+      "col",
+      "col",
+      "col",
+      "col",
+      "col"
+    ],
+    "chart": {
+      "role": "img",
+      "label": "Weekly appointments bar chart. Monday 18, Tuesday 24, Wednesday 22, Thursday 35, Friday 28, Saturday 14, Sunday 6. Total 147. Synthetic preview."
+    },
+    "unlabeledButtons": [],
+    "buttons": [
+      {
+        "name": "Reservations",
+        "disabled": false
+      },
+      {
+        "name": "Appointments",
+        "disabled": false
+      },
+      {
+        "name": "Patients",
+        "disabled": false
+      },
+      {
+        "name": "Dentists",
+        "disabled": false
+      },
+      {
+        "name": "Dentist Scheduling",
+        "disabled": false
+      },
+      {
+        "name": "Dental Services",
+        "disabled": false
+      },
+      {
+        "name": "Billing & Payments",
+        "disabled": false
+      },
+      {
+        "name": "HMO Management",
+        "disabled": false
+      },
+      {
+        "name": "Branches",
+        "disabled": false
+      },
+      {
+        "name": "Reports",
+        "disabled": false
+      },
+      {
+        "name": "Users & Roles",
+        "disabled": false
+      },
+      {
+        "name": "Audit Logs",
+        "disabled": false
+      },
+      {
+        "name": "Settings",
+        "disabled": false
+      },
+      {
+        "name": "Open navigation",
+        "disabled": false
+      },
+      {
+        "name": "Branch:Angeles (Main)",
+        "disabled": false
+      },
+      {
+        "name": "Notifications (3 preview notifications)",
+        "disabled": false
+      },
+      {
+        "name": "Open user profile menu",
+        "disabled": false
+      },
+      {
+        "name": "View Full Schedule →",
+        "disabled": true
+      },
+      {
+        "name": "Actions for Juan D. Santos",
+        "disabled": true
+      },
+      {
+        "name": "Actions for Maria R. Reyes",
+        "disabled": true
+      },
+      {
+        "name": "Actions for Carlos L. Lim",
+        "disabled": true
+      },
+      {
+        "name": "Actions for Aira P. Dela Cruz",
+        "disabled": true
+      },
+      {
+        "name": "Actions for John B. Bautista",
+        "disabled": true
+      },
+      {
+        "name": "Register Patient",
+        "disabled": false
+      },
+      {
+        "name": "New Reservation",
+        "disabled": false
+      },
+      {
+        "name": "Book Appointment",
+        "disabled": false
+      },
+      {
+        "name": "Record Payment",
+        "disabled": false
+      },
+      {
+        "name": "View All →",
+        "disabled": true
+      },
+      {
+        "name": "Actions for Maria L. Garcia",
+        "disabled": true
+      },
+      {
+        "name": "Actions for Rafael S. Torres",
+        "disabled": true
+      },
+      {
+        "name": "Actions for Eliza M. Cruz",
+        "disabled": true
+      }
+    ],
+    "links": [
+      "Skip to main content",
+      "ADCMS dashboard home",
+      "Dashboard"
+    ]
+  },
+  "keyboard": [
+    {
+      "tag": "body",
+      "role": null,
+      "label": "Skip to main contentAlejandrinoDental ClinicManagement System (ADCMS)DashboardCl"
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "label": "Skip to main content"
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "label": "ADCMS dashboard home"
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "label": "Dashboard"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "label": "Reservations"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "label": "Appointments"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "label": "Patients"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "label": "Dentists"
+    }
+  ],
+  "profileMenu": {
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  "zoom200": {
+    "scrollWidth": 836,
+    "innerWidth": 836,
+    "noOverflow": true
+  },
+  "reducedMotion": {
+    "matches": true,
+    "runningAnimations": 0
+  },
+  "contrast": [
+    {
+      "name": "sidebar text",
+      "fg": "#E8F0F6",
+      "bg": "#0E2336",
+      "ratio": 13.89,
+      "aaNormal": true,
+      "aaLarge": true
+    },
+    {
+      "name": "sidebar muted",
+      "fg": "#9FB0C0",
+      "bg": "#0E2336",
+      "ratio": 7.2,
+      "aaNormal": true,
+      "aaLarge": true
+    },
+    {
+      "name": "primary text",
+      "fg": "#0B1F33",
+      "bg": "#FFFFFF",
+      "ratio": 16.69,
+      "aaNormal": true,
+      "aaLarge": true
+    },
+    {
+      "name": "muted text",
+      "fg": "#64748B",
+      "bg": "#FFFFFF",
+      "ratio": 4.76,
+      "aaNormal": true,
+      "aaLarge": true
+    },
+    {
+      "name": "teal link text",
+      "fg": "#078F8F",
+      "bg": "#FFFFFF",
+      "ratio": 3.94,
+      "aaNormal": false,
+      "aaLarge": true
+    },
+    {
+      "name": "white on teal",
+      "fg": "#FFFFFF",
+      "bg": "#078F8F",
+      "ratio": 3.94,
+      "aaNormal": false,
+      "aaLarge": true
+    },
+    {
+      "name": "success chip",
+      "fg": "#166534",
+      "bg": "#DCFCE7",
+      "ratio": 6.49,
+      "aaNormal": true,
+      "aaLarge": true
+    },
+    {
+      "name": "warning chip",
+      "fg": "#92400E",
+      "bg": "#FEF3C7",
+      "ratio": 6.37,
+      "aaNormal": true,
+      "aaLarge": true
+    },
+    {
+      "name": "info chip",
+      "fg": "#1E40AF",
+      "bg": "#DBEAFE",
+      "ratio": 7.15,
+      "aaNormal": true,
+      "aaLarge": true
+    },
+    {
+      "name": "purple chip",
+      "fg": "#5B21B6",
+      "bg": "#EDE9FE",
+      "ratio": 7.57,
+      "aaNormal": true,
+      "aaLarge": true
+    }
+  ],
+  "consoleErrors": []
+}

@@ -23,6 +23,7 @@ docs/architecture/SYSTEM-ARCHITECTURE.md docs/architecture/INTEGRATION-DESIGN.md
 docs/design/UI-UX-SPECIFICATION.md docs/design/BRANDING-GUIDELINES.md
 docs/design/NAVIGATION-STRUCTURE.md docs/design/SCREEN-INVENTORY.md
 docs/design/WORKFLOW-WIREFRAMES.md
+assets/branding/clinic-logo.png
 docs/security/SECURITY-REQUIREMENTS.md docs/security/THREAT-MODEL.md
 docs/security/RBAC-MATRIX.md docs/security/DATA-PRIVACY.md
 docs/security/DATA-CLASSIFICATION.md docs/security/INCIDENT-RESPONSE-PLAN.md
@@ -43,10 +44,13 @@ docs/decisions/ADR-009-DEVELOPMENT-TOOLCHAIN.md
 docs/decisions/ADR-010-NODE-LTS-AND-CONTAINER-RUNTIME.md
 docs/decisions/ADR-011-DATABASE-AND-REDIS-CONTAINER-VERSIONS.md
 docs/PROJECT-STATUS.md docs/PROJECT-ROADMAP.md docs/RISK-REGISTER.md
-docs/reports/STAGE-0-COMPLETION-REPORT.md docs/reports/STAGE-1A-COMPLETION-REPORT.md docs/reports/STAGE-1B-COMPLETION-REPORT.md
+docs/reports/STAGE-0-COMPLETION-REPORT.md docs/reports/STAGE-1A-COMPLETION-REPORT.md docs/reports/STAGE-1B-COMPLETION-REPORT.md docs/reports/UI-DESIGN-BASELINE-V1-REPORT.md
 docs/development/LOCAL-DEVELOPMENT-GUIDE.md docs/development/DEPENDENCY-INVENTORY.md
 docs/deployment/LOCAL-DOCKER-GUIDE.md docs/deployment/GITHUB-REPOSITORY-SETUP.md
 docs/deployment/CONTAINER-REGISTRY-GUIDE.md docs/security/CONTAINER-SECURITY-BASELINE.md
+docs/design/UI-DESIGN-SOURCE-OF-TRUTH.md docs/design/UI-DESIGN-SYSTEM.md
+docs/design/UI-COMPONENT-STANDARDS.md docs/design/UI-ACCEPTANCE-CRITERIA.md
+docs/design/UI-REQUIREMENTS-TRACEABILITY.md docs/design/approved/ADCMS-DASHBOARD-APPROVED.png
 compose.yaml compose.development.yaml compose.test.yaml compose.production.yaml
 infrastructure/docker/Dockerfile.web infrastructure/docker/Dockerfile.api
 infrastructure/docker/Dockerfile.worker infrastructure/docker/Dockerfile.dev

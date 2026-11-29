@@ -1,5 +1,8 @@
 # Workflow Wireframes
 
+> **Visual status:** These are **preliminary Stage 0 wireframes**, retained for functional intent only. They are superseded for visual style by **ADCMS UI Design Baseline v1.0** (`UI-DESIGN-SOURCE-OF-TRUTH.md`). Do not copy their visual style into implementation.
+
+
 **Project:** ADCMS
 **Status:** Textual wireframes (Stage 0) — implementation is not started
 **Related:** `SCREEN-INVENTORY.md`, `UI-UX-SPECIFICATION.md`, `NAVIGATION-STRUCTURE.md`

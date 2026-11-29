@@ -15,9 +15,10 @@ A centralized, secure, responsive, web-based dental clinic management system sup
 | Current stage | **Stage 1B — Docker Environment, GitHub and CI/CD Foundation (locally complete; GitHub remote blocked)** |
 | Release target | `1.0.0` |
 | Requirements baseline | `0.3` |
-| Implementation status | **Infrastructure foundation** — no business modules, auth, database models or deployment |
+| Implementation status | **Infrastructure + UI baseline** — dashboard visual preview; no business modules/auth/data |
 | Architecture | Modular monolith (Next.js + NestJS + PostgreSQL) |
 | Deployment | Docker Compose dev/test/production-like validated locally; no VM deployment |
+| UI baseline | **ADCMS UI Design Baseline v1.0** — approved dashboard preview |
 | Repository | Local Git only; GitHub remote **blocked** (existing `mitayag/adcms` is public) |
 | Runtime | Node.js `24.22.3` (`.nvmrc`), pnpm `11.24.0` |
 | Currency / time zone | PHP / Asia/Manila |
@@ -63,7 +64,7 @@ and must not be regenerated or replaced.
 | --- | --- |
 | Requirements | [SRS](docs/requirements/SRS.md) · [RTM](docs/requirements/RTM.md) · [Business Rules](docs/requirements/BUSINESS-RULES.md) · [Open Questions](docs/requirements/OPEN-QUESTIONS.md) |
 | Architecture | [System Architecture](docs/architecture/SYSTEM-ARCHITECTURE.md) · [SDD](docs/architecture/SDD.md) · [Database Design](docs/architecture/DATABASE-DESIGN.md) · [API Design](docs/architecture/API-DESIGN.md) |
-| UI/UX | [UI/UX Specification](docs/design/UI-UX-SPECIFICATION.md) · [Wireframes](docs/design/WORKFLOW-WIREFRAMES.md) · [Branding](docs/design/BRANDING-GUIDELINES.md) |
+| UI/UX | [Design Source of Truth](docs/design/UI-DESIGN-SOURCE-OF-TRUTH.md) · [Design System](docs/design/UI-DESIGN-SYSTEM.md) · [Component Standards](docs/design/UI-COMPONENT-STANDARDS.md) · [UI Acceptance](docs/design/UI-ACCEPTANCE-CRITERIA.md) · [Approved Mock-up](docs/design/approved/ADCMS-DASHBOARD-APPROVED.png) |
 | Security | [Security Requirements](docs/security/SECURITY-REQUIREMENTS.md) · [Threat Model](docs/security/THREAT-MODEL.md) · [RBAC Matrix](docs/security/RBAC-MATRIX.md) · [Container Security](docs/security/CONTAINER-SECURITY-BASELINE.md) |
 | Development | [Local Development Guide](docs/development/LOCAL-DEVELOPMENT-GUIDE.md) · [Implementation Plan](docs/development/IMPLEMENTATION-PLAN.md) · [Standards](docs/development/DEVELOPMENT-STANDARDS.md) · [Dependency Inventory](docs/development/DEPENDENCY-INVENTORY.md) |
 | Testing | [Testing Strategy](docs/testing/TESTING-STRATEGY.md) · [Test Case Inventory](docs/testing/TEST-CASE-INVENTORY.md) |
@@ -130,6 +131,7 @@ foundations; Docker and CI are Stage 1B.
 | `@adcms/config` | Browser-safe and server-only configuration separation | Working |
 | `@adcms/ui` | Brand tokens and a minimal accessible badge | Working |
 | `@adcms/database` | Prisma 7 tooling + model-free schema; no migrations | Foundation only |
+| Dashboard preview | Approved UI baseline at `/dashboard`, 6 KPI cards, table, quick actions, reservations, chart | Implemented (synthetic preview) |
 | Docker images | `Dockerfile.web/api/worker/dev`, non-root Alpine runtime, labeled, healthchecked | Built and tested |
 | Compose | Base + development/test/production-like overlays, PostgreSQL 17.12, Redis 7.4.12 | Validated locally |
 | CI workflows | `ci.yml`, `security.yml`, `release.yml` | Local actionlint pass; remote run blocked |
@@ -159,7 +161,9 @@ Host development: web `http://localhost:3000`, web health
 OpenAPI `http://localhost:4000/api/v1/docs` (overridable via `WEB_PORT`/`API_PORT`).
 
 Docker: development `3300/4300/4310`, isolated test `3100/4100/4110`, production-like
-proxy `8080`. See [Local Docker Guide](docs/deployment/LOCAL-DOCKER-GUIDE.md). The
+proxy `8080`. Approved dashboard preview: `http://localhost:8080/dashboard`. See
+[Local Docker Guide](docs/deployment/LOCAL-DOCKER-GUIDE.md) and the
+[UI Design Source of Truth](docs/design/UI-DESIGN-SOURCE-OF-TRUTH.md). The
 existing public GitHub repository remains a **blocker** for remote CI/GHCR; see
 [GitHub Setup](docs/deployment/GITHUB-REPOSITORY-SETUP.md).
 
