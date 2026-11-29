@@ -1,11 +1,6 @@
-// ADCMS Prisma schema foundation.
-//
-// Stage 1A intentionally defines NO business models and NO migrations.
-// Identity, branch, patient, scheduling, billing and HMO models are introduced
-// in the authorized stages defined in docs/development/IMPLEMENTATION-PLAN.md
-// (starting with Stage 2A). Do not add speculative models here.
-//
-// Prisma 7: the datasource URL lives in prisma.config.ts, not in this file.
+// ADCMS database foundation — Stage 2A.
+// Source of truth: docs/architecture/DATABASE-DESIGN.md.
+// Business modules/APIs/auth remain later stages; this file defines schema only.
 
 generator client {
   provider = "prisma-client-js"
@@ -13,4 +8,912 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum AppointmentStatus {
+  PENDING_PAYMENT
+  PENDING_CONFIRMATION
+  CONFIRMED
+  CHECKED_IN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  REJECTED
+  NO_SHOW
+  EXPIRED
+}
+
+enum PaymentMethod {
+  CASH
+  CREDIT_CARD
+  DEBIT_CARD
+  HMO
+  E_WALLET
+  BANK_TRANSFER
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  VOID
+}
+
+enum PaymentStatus {
+  POSTED
+  REVERSED
+}
+
+enum RefundStatus {
+  REQUESTED
+  APPROVED
+  REJECTED
+  POSTED
+}
+
+enum ReservationFeeStatus {
+  PENDING
+  PAID
+  APPLIED
+  PARTIALLY_REFUNDED
+  REFUNDED
+  FORFEITED
+  EXPIRED
+}
+
+enum HmoClaimStatus {
+  DRAFT
+  SUBMITTED
+  PARTIALLY_SETTLED
+  SETTLED
+  REJECTED
+  DISPUTED
+}
+
+enum UnavailabilityType {
+  BREAK
+  LEAVE
+  BLOCK
+}
+
+enum AdjustmentType {
+  DISCOUNT
+  ADJUSTMENT
+}
+
+enum DocumentCategory {
+  ID
+  CONSENT
+  HMO
+  CLINICAL
+  OTHER
+}
+
+enum SettingScope {
+  GLOBAL
+  BRANCH
+}
+
+model Branch {
+  id           String    @id @default(uuid()) @db.Uuid
+  code         String    @unique @map("code")
+  name         String    @map("name")
+  address      String?   @map("address")
+  contactPhone String?   @map("contact_phone")
+  contactEmail String?   @map("contact_email")
+  timezone     String    @default("Asia/Manila") @map("timezone")
+  isActive     Boolean   @default(true) @map("is_active")
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  operatingHours          BranchOperatingHour[]
+  holidays                BranchHoliday[]
+  userBranches            UserBranch[]
+  dentistBranches         DentistBranch[]
+  dentistSchedules        DentistSchedule[]
+  unavailability          DentistUnavailability[]
+  servicePrices           BranchServicePrice[]
+  patientDocuments        PatientDocument[]            @relation("DocumentBranch")
+  createdPatients         Patient[]                    @relation("PatientCreatedBranch")
+  appointments            Appointment[]
+  scheduleHistoryPrevious AppointmentScheduleHistory[] @relation("SchedulePreviousBranch")
+  scheduleHistoryNew      AppointmentScheduleHistory[] @relation("ScheduleNewBranch")
+  reservationFees         ReservationFee[]
+  invoices                Invoice[]
+  payments                Payment[]
+  refunds                 Refund[]
+  hmoClaims               HmoClaim[]
+  hmoSettlements          HmoSettlement[]
+  auditLogs               AuditLog[]
+  settings                SystemSetting[]
+
+  @@index([isActive])
+  @@map("branches")
+}
+
+model BranchOperatingHour {
+  id        String   @id @default(uuid()) @db.Uuid
+  branchId  String   @map("branch_id") @db.Uuid
+  dayOfWeek Int      @map("day_of_week") @db.SmallInt
+  opensAt   DateTime @map("opens_at") @db.Time(6)
+  closesAt  DateTime @map("closes_at") @db.Time(6)
+  isClosed  Boolean  @default(false) @map("is_closed")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  @@unique([branchId, dayOfWeek])
+  @@index([branchId, dayOfWeek])
+  @@map("branch_operating_hours")
+}
+
+model BranchHoliday {
+  id          String   @id @default(uuid()) @db.Uuid
+  branchId    String   @map("branch_id") @db.Uuid
+  holidayDate DateTime @map("holiday_date") @db.Date
+  name        String   @map("name")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  branch      Branch   @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  @@unique([branchId, holidayDate])
+  @@index([branchId, holidayDate])
+  @@map("branch_holidays")
+}
+
+model User {
+  id               String    @id @default(uuid()) @db.Uuid
+  email            String    @unique @map("email")
+  passwordHash     String    @map("password_hash")
+  displayName      String    @map("display_name")
+  isActive         Boolean   @default(true) @map("is_active")
+  mfaEnabled       Boolean   @default(false) @map("mfa_enabled")
+  mfaSecretEnc     Bytes?    @map("mfa_secret_enc") @db.ByteA
+  failedLoginCount Int       @default(0) @map("failed_login_count")
+  lockedUntil      DateTime? @map("locked_until") @db.Timestamptz(6)
+  lastLoginAt      DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  userRoles                  UserRole[]
+  userBranches               UserBranch[]
+  sessions                   Session[]
+  dentist                    Dentist?
+  patientDocumentsUploaded   PatientDocument[]            @relation("DocumentUploadedBy")
+  medicalHistoriesRecorded   PatientMedicalHistory[]      @relation("MedicalHistoryRecordedBy")
+  appointmentsCreated        Appointment[]                @relation("AppointmentCreatedBy")
+  appointmentStatusChanges   AppointmentStatusHistory[]   @relation("StatusChangedBy")
+  appointmentScheduleChanges AppointmentScheduleHistory[] @relation("ScheduleChangedBy")
+  unavailabilityApproved     DentistUnavailability[]      @relation("UnavailabilityApprovedBy")
+  reservationFeesRecorded    ReservationFee[]             @relation("ReservationFeeRecordedBy")
+  invoicesCreated            Invoice[]                    @relation("InvoiceCreatedBy")
+  adjustmentsApproved        InvoiceAdjustment[]          @relation("AdjustmentApprovedBy")
+  paymentsReceived           Payment[]                    @relation("PaymentReceivedBy")
+  refundsRequested           Refund[]                     @relation("RefundRequestedBy")
+  refundsApproved            Refund[]                     @relation("RefundApprovedBy")
+  membershipsVerified        PatientHmoMembership[]       @relation("MembershipVerifiedBy")
+  auditLogs                  AuditLog[]
+  settingsUpdated            SystemSetting[]
+
+  @@index([isActive])
+  @@map("users")
+}
+
+model Role {
+  id              String           @id @default(uuid()) @db.Uuid
+  key             String           @unique @map("key")
+  name            String           @map("name")
+  description     String?          @map("description")
+  isSystem        Boolean          @default(false) @map("is_system")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id              String           @id @default(uuid()) @db.Uuid
+  key             String           @unique @map("key")
+  description     String?          @map("description")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  userId    String   @map("user_id") @db.Uuid
+  roleId    String   @map("role_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  roleId       String     @map("role_id") @db.Uuid
+  permissionId String     @map("permission_id") @db.Uuid
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model UserBranch {
+  userId    String   @map("user_id") @db.Uuid
+  branchId  String   @map("branch_id") @db.Uuid
+  isPrimary Boolean  @default(false) @map("is_primary")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  @@id([userId, branchId])
+  @@index([branchId])
+  @@map("user_branches")
+}
+
+model Session {
+  id                String    @id @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastSeenAt        DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(6)
+  idleExpiresAt     DateTime  @map("idle_expires_at") @db.Timestamptz(6)
+  absoluteExpiresAt DateTime  @map("absolute_expires_at") @db.Timestamptz(6)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  ip                String?   @map("ip") @db.Inet
+  userAgent         String?   @map("user_agent")
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([absoluteExpiresAt])
+  @@map("sessions")
+}
+
+model Patient {
+  id              String    @id @default(uuid()) @db.Uuid
+  patientNo       String    @unique @map("patient_no")
+  firstName       String    @map("first_name")
+  middleName      String?   @map("middle_name")
+  lastName        String    @map("last_name")
+  suffix          String?   @map("suffix")
+  birthDate       DateTime? @map("birth_date") @db.Date
+  sex             String?   @map("sex")
+  contactPhone    String?   @map("contact_phone")
+  email           String?   @map("email")
+  address         String?   @map("address")
+  civilStatus     String?   @map("civil_status")
+  createdBranchId String    @map("created_branch_id") @db.Uuid
+  isArchived      Boolean   @default(false) @map("is_archived")
+  archivedAt      DateTime? @map("archived_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBranch  Branch                 @relation("PatientCreatedBranch", fields: [createdBranchId], references: [id], onDelete: Restrict)
+  documents      PatientDocument[]
+  medicalHistory PatientMedicalHistory?
+  appointments   Appointment[]
+  invoices       Invoice[]
+  hmoMemberships PatientHmoMembership[]
+  payments       Payment[]
+
+  @@index([lastName, firstName, birthDate])
+  @@index([createdBranchId])
+  @@map("patients")
+}
+
+model PatientDocument {
+  id         String           @id @default(uuid()) @db.Uuid
+  patientId  String           @map("patient_id") @db.Uuid
+  branchId   String           @map("branch_id") @db.Uuid
+  uploadedBy String           @map("uploaded_by") @db.Uuid
+  category   DocumentCategory @default(OTHER) @map("category")
+  fileName   String           @map("file_name")
+  storageKey String           @unique @map("storage_key")
+  mimeType   String           @map("mime_type")
+  sizeBytes  BigInt           @map("size_bytes")
+  sha256     String           @map("sha256")
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  archivedAt DateTime?        @map("archived_at") @db.Timestamptz(6)
+
+  patient  Patient @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  branch   Branch  @relation("DocumentBranch", fields: [branchId], references: [id], onDelete: Restrict)
+  uploader User    @relation("DocumentUploadedBy", fields: [uploadedBy], references: [id], onDelete: Restrict)
+
+  @@index([patientId])
+  @@index([branchId])
+  @@index([sha256])
+  @@map("patient_documents")
+}
+
+model PatientMedicalHistory {
+  id             String   @id @default(uuid()) @db.Uuid
+  patientId      String   @unique @map("patient_id") @db.Uuid
+  allergies      String?  @map("allergies")
+  conditions     String?  @map("conditions")
+  medications    String?  @map("medications")
+  notesEncrypted Bytes?   @map("notes_encrypted") @db.ByteA
+  recordedBy     String   @map("recorded_by") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  patient        Patient  @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  recorder       User     @relation("MedicalHistoryRecordedBy", fields: [recordedBy], references: [id], onDelete: Restrict)
+
+  @@map("patient_medical_histories")
+}
+
+model Dentist {
+  id        String   @id @default(uuid()) @db.Uuid
+  dentistNo String   @unique @map("dentist_no")
+  userId    String?  @unique @map("user_id") @db.Uuid
+  firstName String   @map("first_name")
+  lastName  String   @map("last_name")
+  licenseNo String?  @map("license_no")
+  bio       String?  @map("bio")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user                    User?                        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  branches                DentistBranch[]
+  schedules               DentistSchedule[]
+  unavailability          DentistUnavailability[]
+  serviceEligibility      DentistServiceEligibility[]
+  appointments            Appointment[]
+  scheduleHistoryPrevious AppointmentScheduleHistory[] @relation("SchedulePreviousDentist")
+  scheduleHistoryNew      AppointmentScheduleHistory[] @relation("ScheduleNewDentist")
+
+  @@index([isActive])
+  @@map("dentists")
+}
+
+model DentistBranch {
+  dentistId String   @map("dentist_id") @db.Uuid
+  branchId  String   @map("branch_id") @db.Uuid
+  isPrimary Boolean  @default(false) @map("is_primary")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  dentist   Dentist  @relation(fields: [dentistId], references: [id], onDelete: Restrict)
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  @@id([dentistId, branchId])
+  @@index([branchId])
+  @@map("dentist_branches")
+}
+
+model DentistSchedule {
+  id            String    @id @default(uuid()) @db.Uuid
+  dentistId     String    @map("dentist_id") @db.Uuid
+  branchId      String    @map("branch_id") @db.Uuid
+  dayOfWeek     Int       @map("day_of_week") @db.SmallInt
+  startTime     DateTime  @map("start_time") @db.Time(6)
+  endTime       DateTime  @map("end_time") @db.Time(6)
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  dentist       Dentist   @relation(fields: [dentistId], references: [id], onDelete: Restrict)
+  branch        Branch    @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  @@unique([dentistId, branchId, dayOfWeek, effectiveFrom])
+  @@index([dentistId, dayOfWeek])
+  @@map("dentist_schedules")
+}
+
+model DentistUnavailability {
+  id         String             @id @default(uuid()) @db.Uuid
+  dentistId  String             @map("dentist_id") @db.Uuid
+  branchId   String?            @map("branch_id") @db.Uuid
+  type       UnavailabilityType @map("type")
+  startAt    DateTime           @map("start_at") @db.Timestamptz(6)
+  endAt      DateTime           @map("end_at") @db.Timestamptz(6)
+  reason     String?            @map("reason")
+  approvedBy String?            @map("approved_by") @db.Uuid
+  createdAt  DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  dentist    Dentist            @relation(fields: [dentistId], references: [id], onDelete: Restrict)
+  branch     Branch?            @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  approver   User?              @relation("UnavailabilityApprovedBy", fields: [approvedBy], references: [id], onDelete: SetNull)
+
+  @@index([dentistId, startAt, endAt])
+  @@map("dentist_unavailability")
+}
+
+model ServiceCategory {
+  id        String    @id @default(uuid()) @db.Uuid
+  key       String    @unique @map("key")
+  name      String    @map("name")
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  services  Service[]
+
+  @@index([sortOrder])
+  @@map("service_categories")
+}
+
+model Service {
+  id                    String   @id @default(uuid()) @db.Uuid
+  code                  String   @unique @map("code")
+  name                  String   @map("name")
+  categoryId            String   @map("category_id") @db.Uuid
+  description           String?  @map("description")
+  defaultDurationMin    Int      @default(60) @map("default_duration_min")
+  defaultReservationFee Decimal  @default(0) @map("default_reservation_fee") @db.Decimal(14, 2)
+  isActive              Boolean  @default(true) @map("is_active")
+  createdAt             DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  category           ServiceCategory             @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  branchPrices       BranchServicePrice[]
+  dentistEligibility DentistServiceEligibility[]
+  appointments       Appointment[]
+  invoiceItems       InvoiceItem[]
+
+  @@index([categoryId])
+  @@index([isActive])
+  @@map("services")
+}
+
+model BranchServicePrice {
+  id                     String    @id @default(uuid()) @db.Uuid
+  branchId               String    @map("branch_id") @db.Uuid
+  serviceId              String    @map("service_id") @db.Uuid
+  price                  Decimal   @map("price") @db.Decimal(14, 2)
+  reservationFeeOverride Decimal?  @map("reservation_fee_override") @db.Decimal(14, 2)
+  isAvailable            Boolean   @default(true) @map("is_available")
+  effectiveFrom          DateTime  @map("effective_from") @db.Date
+  effectiveTo            DateTime? @map("effective_to") @db.Date
+  createdAt              DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  branch                 Branch    @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  service                Service   @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  @@unique([branchId, serviceId, effectiveFrom])
+  @@index([branchId, serviceId])
+  @@map("branch_service_prices")
+}
+
+model DentistServiceEligibility {
+  dentistId String   @map("dentist_id") @db.Uuid
+  serviceId String   @map("service_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  dentist   Dentist  @relation(fields: [dentistId], references: [id], onDelete: Cascade)
+  service   Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([dentistId, serviceId])
+  @@index([serviceId])
+  @@map("dentist_service_eligibility")
+}
+
+model Appointment {
+  id                 String            @id @default(uuid()) @db.Uuid
+  appointmentNo      String            @unique @map("appointment_no")
+  patientId          String            @map("patient_id") @db.Uuid
+  branchId           String            @map("branch_id") @db.Uuid
+  dentistId          String            @map("dentist_id") @db.Uuid
+  serviceId          String            @map("service_id") @db.Uuid
+  startAt            DateTime          @map("start_at") @db.Timestamptz(6)
+  endAt              DateTime          @map("end_at") @db.Timestamptz(6)
+  status             AppointmentStatus @map("status")
+  source             String            @default("STAFF") @map("source")
+  createdBy          String            @map("created_by") @db.Uuid
+  cancellationReason String?           @map("cancellation_reason")
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient         Patient                      @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  branch          Branch                       @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  dentist         Dentist                      @relation(fields: [dentistId], references: [id], onDelete: Restrict)
+  service         Service                      @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  creator         User                         @relation("AppointmentCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict)
+  statusHistory   AppointmentStatusHistory[]
+  scheduleHistory AppointmentScheduleHistory[]
+  reservationFee  ReservationFee?
+  invoices        Invoice[]
+
+  @@index([dentistId, startAt])
+  @@index([branchId, startAt])
+  @@index([patientId, startAt])
+  @@index([status])
+  @@map("appointments")
+}
+
+model AppointmentStatusHistory {
+  id            String             @id @default(uuid()) @db.Uuid
+  appointmentId String             @map("appointment_id") @db.Uuid
+  fromStatus    AppointmentStatus? @map("from_status")
+  toStatus      AppointmentStatus  @map("to_status")
+  changedBy     String             @map("changed_by") @db.Uuid
+  reason        String?            @map("reason")
+  changedAt     DateTime           @default(now()) @map("changed_at") @db.Timestamptz(6)
+  appointment   Appointment        @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  changer       User               @relation("StatusChangedBy", fields: [changedBy], references: [id], onDelete: Restrict)
+
+  @@index([appointmentId, changedAt])
+  @@map("appointment_status_history")
+}
+
+model AppointmentScheduleHistory {
+  id                String   @id @default(uuid()) @db.Uuid
+  appointmentId     String   @map("appointment_id") @db.Uuid
+  previousDentistId String   @map("previous_dentist_id") @db.Uuid
+  previousBranchId  String   @map("previous_branch_id") @db.Uuid
+  previousStartAt   DateTime @map("previous_start_at") @db.Timestamptz(6)
+  previousEndAt     DateTime @map("previous_end_at") @db.Timestamptz(6)
+  newDentistId      String   @map("new_dentist_id") @db.Uuid
+  newBranchId       String   @map("new_branch_id") @db.Uuid
+  newStartAt        DateTime @map("new_start_at") @db.Timestamptz(6)
+  newEndAt          DateTime @map("new_end_at") @db.Timestamptz(6)
+  reason            String?  @map("reason")
+  changedBy         String   @map("changed_by") @db.Uuid
+  changedAt         DateTime @default(now()) @map("changed_at") @db.Timestamptz(6)
+
+  appointment     Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  previousDentist Dentist     @relation("SchedulePreviousDentist", fields: [previousDentistId], references: [id], onDelete: Restrict)
+  newDentist      Dentist     @relation("ScheduleNewDentist", fields: [newDentistId], references: [id], onDelete: Restrict)
+  previousBranch  Branch      @relation("SchedulePreviousBranch", fields: [previousBranchId], references: [id], onDelete: Restrict)
+  newBranch       Branch      @relation("ScheduleNewBranch", fields: [newBranchId], references: [id], onDelete: Restrict)
+  changer         User        @relation("ScheduleChangedBy", fields: [changedBy], references: [id], onDelete: Restrict)
+
+  @@index([appointmentId, changedAt])
+  @@map("appointment_schedule_history")
+}
+
+model ReservationFee {
+  id               String               @id @default(uuid()) @db.Uuid
+  appointmentId    String               @unique @map("appointment_id") @db.Uuid
+  branchId         String               @map("branch_id") @db.Uuid
+  amount           Decimal              @map("amount") @db.Decimal(14, 2)
+  currency         String               @default("PHP") @map("currency") @db.Char(3)
+  status           ReservationFeeStatus @default(PENDING) @map("status")
+  paymentReference String?              @map("payment_reference")
+  paidAt           DateTime?            @map("paid_at") @db.Timestamptz(6)
+  recordedBy       String               @map("recorded_by") @db.Uuid
+  idempotencyKey   String?              @unique @map("idempotency_key")
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  appointment  Appointment                 @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  branch       Branch                      @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  recorder     User                        @relation("ReservationFeeRecordedBy", fields: [recordedBy], references: [id], onDelete: Restrict)
+  applications ReservationFeeApplication[]
+  refunds      Refund[]
+
+  @@index([appointmentId])
+  @@index([status])
+  @@map("reservation_fees")
+}
+
+model ReservationFeeApplication {
+  id               String         @id @default(uuid()) @db.Uuid
+  reservationFeeId String         @unique @map("reservation_fee_id") @db.Uuid
+  invoiceId        String         @map("invoice_id") @db.Uuid
+  amount           Decimal        @map("amount") @db.Decimal(14, 2)
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  reservationFee   ReservationFee @relation(fields: [reservationFeeId], references: [id], onDelete: Restrict)
+  invoice          Invoice        @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+
+  @@index([invoiceId])
+  @@map("reservation_fee_applications")
+}
+
+model Invoice {
+  id                  String        @id @default(uuid()) @db.Uuid
+  invoiceNo           String        @unique @map("invoice_no")
+  patientId           String        @map("patient_id") @db.Uuid
+  branchId            String        @map("branch_id") @db.Uuid
+  sourceAppointmentId String?       @map("source_appointment_id") @db.Uuid
+  status              InvoiceStatus @default(DRAFT) @map("status")
+  currency            String        @default("PHP") @map("currency") @db.Char(3)
+  subtotal            Decimal       @default(0) @map("subtotal") @db.Decimal(14, 2)
+  discountTotal       Decimal       @default(0) @map("discount_total") @db.Decimal(14, 2)
+  adjustmentTotal     Decimal       @default(0) @map("adjustment_total") @db.Decimal(14, 2)
+  total               Decimal       @default(0) @map("total") @db.Decimal(14, 2)
+  amountPaid          Decimal       @default(0) @map("amount_paid") @db.Decimal(14, 2)
+  balanceDue          Decimal       @default(0) @map("balance_due") @db.Decimal(14, 2)
+  issuedAt            DateTime?     @map("issued_at") @db.Timestamptz(6)
+  createdBy           String        @map("created_by") @db.Uuid
+  idempotencyKey      String?       @unique @map("idempotency_key")
+  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient           Patient                     @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  branch            Branch                      @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  sourceAppointment Appointment?                @relation(fields: [sourceAppointmentId], references: [id], onDelete: SetNull)
+  creator           User                        @relation("InvoiceCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict)
+  items             InvoiceItem[]
+  adjustments       InvoiceAdjustment[]
+  allocations       PaymentAllocation[]
+  claims            HmoClaim[]
+  refunds           Refund[]
+  feeApplications   ReservationFeeApplication[]
+
+  @@index([patientId])
+  @@index([branchId, issuedAt])
+  @@index([status])
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id                  String   @id @default(uuid()) @db.Uuid
+  invoiceId           String   @map("invoice_id") @db.Uuid
+  serviceId           String   @map("service_id") @db.Uuid
+  serviceCodeSnapshot String   @map("service_code_snapshot")
+  descriptionSnapshot String   @map("description_snapshot")
+  unitPrice           Decimal  @map("unit_price") @db.Decimal(14, 2)
+  quantity            Int      @default(1) @map("quantity")
+  discountAmount      Decimal  @default(0) @map("discount_amount") @db.Decimal(14, 2)
+  lineTotal           Decimal  @map("line_total") @db.Decimal(14, 2)
+  priceSnapshot       Json?    @map("price_snapshot") @db.JsonB
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  invoice             Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  service             Service  @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  @@index([invoiceId])
+  @@index([serviceId])
+  @@map("invoice_items")
+}
+
+model InvoiceAdjustment {
+  id         String         @id @default(uuid()) @db.Uuid
+  invoiceId  String         @map("invoice_id") @db.Uuid
+  type       AdjustmentType @map("type")
+  amount     Decimal        @map("amount") @db.Decimal(14, 2)
+  reason     String         @map("reason")
+  approvedBy String         @map("approved_by") @db.Uuid
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  invoice    Invoice        @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  approver   User           @relation("AdjustmentApprovedBy", fields: [approvedBy], references: [id], onDelete: Restrict)
+
+  @@index([invoiceId])
+  @@map("invoice_adjustments")
+}
+
+model Payment {
+  id                  String        @id @default(uuid()) @db.Uuid
+  paymentNo           String        @unique @map("payment_no")
+  branchId            String        @map("branch_id") @db.Uuid
+  patientId           String        @map("patient_id") @db.Uuid
+  method              PaymentMethod @map("method")
+  amount              Decimal       @map("amount") @db.Decimal(14, 2)
+  currency            String        @default("PHP") @map("currency") @db.Char(3)
+  status              PaymentStatus @default(POSTED) @map("status")
+  receivedBy          String        @map("received_by") @db.Uuid
+  receivedAt          DateTime      @default(now()) @map("received_at") @db.Timestamptz(6)
+  referenceNo         String?       @map("reference_no")
+  metadata            Json?         @map("metadata") @db.JsonB
+  reversalOfPaymentId String?       @map("reversal_of_payment_id") @db.Uuid
+  idempotencyKey      String        @unique @map("idempotency_key")
+  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  branch      Branch              @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  patient     Patient             @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  receiver    User                @relation("PaymentReceivedBy", fields: [receivedBy], references: [id], onDelete: Restrict)
+  reversalOf  Payment?            @relation("PaymentReversals", fields: [reversalOfPaymentId], references: [id], onDelete: Restrict)
+  reversals   Payment[]           @relation("PaymentReversals")
+  allocations PaymentAllocation[]
+  refunds     Refund[]
+
+  @@index([branchId, receivedAt])
+  @@index([patientId])
+  @@index([status])
+  @@map("payments")
+}
+
+model PaymentAllocation {
+  id        String   @id @default(uuid()) @db.Uuid
+  paymentId String   @map("payment_id") @db.Uuid
+  invoiceId String   @map("invoice_id") @db.Uuid
+  amount    Decimal  @map("amount") @db.Decimal(14, 2)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  payment   Payment  @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  invoice   Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+
+  @@unique([paymentId, invoiceId])
+  @@index([invoiceId])
+  @@index([paymentId])
+  @@map("payment_allocations")
+}
+
+model Refund {
+  id               String          @id @default(uuid()) @db.Uuid
+  refundNo         String          @unique @map("refund_no")
+  branchId         String          @map("branch_id") @db.Uuid
+  paymentId        String?         @map("payment_id") @db.Uuid
+  invoiceId        String?         @map("invoice_id") @db.Uuid
+  reservationFeeId String?         @map("reservation_fee_id") @db.Uuid
+  amount           Decimal         @map("amount") @db.Decimal(14, 2)
+  reason           String          @map("reason")
+  status           RefundStatus    @default(REQUESTED) @map("status")
+  requestedBy      String          @map("requested_by") @db.Uuid
+  approvedBy       String?         @map("approved_by") @db.Uuid
+  approvedAt       DateTime?       @map("approved_at") @db.Timestamptz(6)
+  postedAt         DateTime?       @map("posted_at") @db.Timestamptz(6)
+  idempotencyKey   String          @unique @map("idempotency_key")
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  branch           Branch          @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  payment          Payment?        @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  invoice          Invoice?        @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+  reservationFee   ReservationFee? @relation(fields: [reservationFeeId], references: [id], onDelete: Restrict)
+  requester        User            @relation("RefundRequestedBy", fields: [requestedBy], references: [id], onDelete: Restrict)
+  approver         User?           @relation("RefundApprovedBy", fields: [approvedBy], references: [id], onDelete: SetNull)
+
+  @@index([branchId, postedAt])
+  @@index([paymentId])
+  @@index([reservationFeeId])
+  @@index([status])
+  @@map("refunds")
+}
+
+model HmoProvider {
+  id          String                 @id @default(uuid()) @db.Uuid
+  code        String                 @unique @map("code")
+  name        String                 @map("name")
+  contactInfo String?                @map("contact_info")
+  isActive    Boolean                @default(true) @map("is_active")
+  createdAt   DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime               @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  memberships PatientHmoMembership[]
+  settlements HmoSettlement[]
+
+  @@index([isActive])
+  @@map("hmo_providers")
+}
+
+model PatientHmoMembership {
+  id                 String             @id @default(uuid()) @db.Uuid
+  patientId          String             @map("patient_id") @db.Uuid
+  hmoProviderId      String             @map("hmo_provider_id") @db.Uuid
+  memberNo           String             @map("member_no")
+  plan               String?            @map("plan")
+  validFrom          DateTime?          @map("valid_from") @db.Date
+  validTo            DateTime?          @map("valid_to") @db.Date
+  verificationStatus String             @default("UNVERIFIED") @map("verification_status")
+  verifiedBy         String?            @map("verified_by") @db.Uuid
+  verifiedAt         DateTime?          @map("verified_at") @db.Timestamptz(6)
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  patient            Patient            @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  provider           HmoProvider        @relation(fields: [hmoProviderId], references: [id], onDelete: Restrict)
+  verifier           User?              @relation("MembershipVerifiedBy", fields: [verifiedBy], references: [id], onDelete: SetNull)
+  authorizations     HmoAuthorization[]
+  claims             HmoClaim[]
+
+  @@unique([patientId, hmoProviderId, memberNo])
+  @@index([patientId])
+  @@index([hmoProviderId])
+  @@map("patient_hmo_memberships")
+}
+
+model HmoAuthorization {
+  id             String               @id @default(uuid()) @db.Uuid
+  membershipId   String               @map("membership_id") @db.Uuid
+  loaNo          String               @map("loa_no")
+  approvedAmount Decimal?             @map("approved_amount") @db.Decimal(14, 2)
+  validFrom      DateTime?            @map("valid_from") @db.Date
+  validTo        DateTime?            @map("valid_to") @db.Date
+  status         String               @default("ACTIVE") @map("status")
+  documentRef    String?              @map("document_ref")
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  membership     PatientHmoMembership @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  claims         HmoClaim[]
+
+  @@unique([membershipId, loaNo])
+  @@index([membershipId])
+  @@index([status])
+  @@map("hmo_authorizations")
+}
+
+model HmoClaim {
+  id                    String                    @id @default(uuid()) @db.Uuid
+  claimNo               String                    @unique @map("claim_no")
+  invoiceId             String                    @map("invoice_id") @db.Uuid
+  membershipId          String                    @map("membership_id") @db.Uuid
+  authorizationId       String?                   @map("authorization_id") @db.Uuid
+  branchId              String                    @map("branch_id") @db.Uuid
+  claimedAmount         Decimal                   @map("claimed_amount") @db.Decimal(14, 2)
+  coveredAmount         Decimal                   @default(0) @map("covered_amount") @db.Decimal(14, 2)
+  patientCopay          Decimal                   @default(0) @map("patient_copay") @db.Decimal(14, 2)
+  status                HmoClaimStatus            @default(DRAFT) @map("status")
+  submittedAt           DateTime?                 @map("submitted_at") @db.Timestamptz(6)
+  createdAt             DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime                  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  invoice               Invoice                   @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+  membership            PatientHmoMembership      @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  authorization         HmoAuthorization?         @relation(fields: [authorizationId], references: [id], onDelete: SetNull)
+  branch                Branch                    @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  settlementAllocations HmoSettlementAllocation[]
+
+  @@index([branchId, status])
+  @@index([invoiceId])
+  @@index([membershipId])
+  @@map("hmo_claims")
+}
+
+model HmoSettlement {
+  id             String                    @id @default(uuid()) @db.Uuid
+  settlementNo   String                    @unique @map("settlement_no")
+  hmoProviderId  String                    @map("hmo_provider_id") @db.Uuid
+  branchId       String                    @map("branch_id") @db.Uuid
+  amount         Decimal                   @map("amount") @db.Decimal(14, 2)
+  currency       String                    @default("PHP") @map("currency") @db.Char(3)
+  receivedAt     DateTime                  @map("received_at") @db.Timestamptz(6)
+  referenceNo    String?                   @map("reference_no")
+  status         String                    @default("POSTED") @map("status")
+  idempotencyKey String                    @unique @map("idempotency_key")
+  createdAt      DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+  provider       HmoProvider               @relation(fields: [hmoProviderId], references: [id], onDelete: Restrict)
+  branch         Branch                    @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  allocations    HmoSettlementAllocation[]
+
+  @@index([hmoProviderId, receivedAt])
+  @@index([branchId])
+  @@map("hmo_settlements")
+}
+
+model HmoSettlementAllocation {
+  id           String        @id @default(uuid()) @db.Uuid
+  settlementId String        @map("settlement_id") @db.Uuid
+  claimId      String        @map("claim_id") @db.Uuid
+  amount       Decimal       @map("amount") @db.Decimal(14, 2)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  settlement   HmoSettlement @relation(fields: [settlementId], references: [id], onDelete: Restrict)
+  claim        HmoClaim      @relation(fields: [claimId], references: [id], onDelete: Restrict)
+
+  @@unique([settlementId, claimId])
+  @@index([claimId])
+  @@map("hmo_settlement_allocations")
+}
+
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  occurredAt    DateTime @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  actorUserId   String?  @map("actor_user_id") @db.Uuid
+  actorType     String   @map("actor_type")
+  branchId      String?  @map("branch_id") @db.Uuid
+  action        String   @map("action")
+  entityType    String   @map("entity_type")
+  entityId      String?  @map("entity_id") @db.Uuid
+  beforeSummary Json?    @map("before_summary") @db.JsonB
+  afterSummary  Json?    @map("after_summary") @db.JsonB
+  ip            String?  @map("ip") @db.Inet
+  userAgent     String?  @map("user_agent")
+  requestId     String?  @map("request_id")
+  severity      String   @default("INFO") @map("severity")
+  actorUser     User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  branch        Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
+
+  @@index([occurredAt])
+  @@index([entityType, entityId])
+  @@index([actorUserId])
+  @@index([branchId, occurredAt])
+  @@index([action])
+  @@map("audit_logs")
+}
+
+model SystemSetting {
+  id          String       @id @default(uuid()) @db.Uuid
+  key         String       @map("key")
+  scope       SettingScope @default(GLOBAL) @map("scope")
+  branchId    String?      @map("branch_id") @db.Uuid
+  value       Json         @map("value") @db.JsonB
+  description String?      @map("description")
+  updatedBy   String?      @map("updated_by") @db.Uuid
+  version     Int          @default(1) @map("version")
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  branch      Branch?      @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  editor      User?        @relation(fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@unique([key, scope, branchId])
+  @@index([key])
+  @@map("system_settings")
 }

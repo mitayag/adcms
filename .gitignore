@@ -48,6 +48,10 @@ htest-results/
 *.dump
 *.sql
 *.sql.gz
+# Stage 2A migrations, seed and hardening SQL are source, not dumps
+!packages/database/prisma/migrations/**/*.sql
+!packages/database/prisma/seed.sql
+!packages/database/prisma/harden.sql
 *.backup
 backups/
 var/backups/
