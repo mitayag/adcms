@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const baseUrl = process.env.ADCMS_BASE_URL ?? 'http://127.0.0.1:8080';
-const evidenceDir = 'docs/evidence/local-runtime-verification';
+const evidenceDir = process.env.ADCMS_EVIDENCE_DIR ?? 'docs/evidence/local-runtime-verification';
 mkdirSync(evidenceDir, { recursive: true });
 
 const expectedLogo = '296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0';
@@ -93,6 +93,14 @@ await page.setViewportSize({ width: 1440, height: 1000 });
 await checkHttp('/api/health');
 const apiHealth = await checkHttp('/api/v1/health');
 const readiness = await checkHttp('/api/v1/health/ready');
+const apiBase = await context.request.get(`${baseUrl}/api/v1`, { maxRedirects: 0 });
+const apiBaseLocation = apiBase.headers()['location'] ?? null;
+summary.checks['/api/v1'] = {
+  status: apiBase.status(),
+  expected: 404,
+  location: apiBaseLocation,
+  ok: apiBase.status() === 404 && apiBaseLocation === null,
+};
 const docsJson = await checkHttp('/api/v1/docs-json');
 await checkHttp('/api/v1/docs');
 summary.checks.apiHealthBody = apiHealth.body;
@@ -174,6 +182,7 @@ summary.browserVerification = {
     summary.checks['/api/health'].ok &&
     summary.checks['/api/v1/health'].ok &&
     summary.checks['/api/v1/health/ready'].ok &&
+    summary.checks['/api/v1'].ok &&
     summary.serverErrors.length === 0 &&
     pageErrors.length === 0,
   authentication: 'NOT_IMPLEMENTED',
