@@ -14,11 +14,6 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  PNPM_VERSION: '11.24.0'
-  NODE_VERSION_FILE: '.nvmrc'
-  FOUNDATION_TAG: 'foundation-0.1.0-stage1b'
-
 jobs:
   validate:
     name: Validate before publishing
@@ -28,11 +23,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          version: ${{ env.PNPM_VERSION }}
+          version: 11.24.0
           run_install: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version-file: ${{ env.NODE_VERSION_FILE }}
+          node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:validate
@@ -90,4 +85,4 @@ jobs:
             GIT_COMMIT=${{ github.sha }}
           tags: |
             ghcr.io/${{ github.repository_owner }}/adcms-${{ matrix.name }}:${{ github.sha }}
-            ghcr.io/${{ github.repository_owner }}/adcms-${{ matrix.name }}:${{ env.FOUNDATION_TAG }}
+            ghcr.io/${{ github.repository_owner }}/adcms-${{ matrix.name }}:foundation-0.1.0-stage1b

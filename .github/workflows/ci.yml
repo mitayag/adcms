@@ -13,8 +13,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PNPM_VERSION: '11.24.0'
-  NODE_VERSION_FILE: '.nvmrc'
   DATABASE_URL: 'postgresql://localhost:5432/adcms_ci'
   CI: 'true'
 
@@ -32,13 +30,13 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          version: ${{ env.PNPM_VERSION }}
+          version: 11.24.0
           run_install: false
 
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version-file: ${{ env.NODE_VERSION_FILE }}
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Frozen install
@@ -92,13 +90,13 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          version: ${{ env.PNPM_VERSION }}
+          version: 11.24.0
           run_install: false
 
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version-file: ${{ env.NODE_VERSION_FILE }}
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Frozen install
