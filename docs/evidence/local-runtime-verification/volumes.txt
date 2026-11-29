@@ -1,0 +1,2 @@
+adcms-local_postgres-data
+adcms-local_redis-data

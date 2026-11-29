@@ -1,0 +1,4 @@
+Prisma migrations directory:
+ls: packages/database/prisma/migrations: No such file or directory
+Seed scripts:
+none

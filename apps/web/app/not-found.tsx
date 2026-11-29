@@ -7,7 +7,7 @@ export default function NotFound() {
         <p className="text-sm font-semibold uppercase tracking-wide text-adcms-ink-muted">404</p>
         <h1 className="mt-2 text-2xl font-bold text-adcms-navy">Page not found</h1>
         <p className="mt-2 text-sm leading-6 text-adcms-ink-muted">
-          This route does not exist in the Stage 1A development foundation.
+          This route does not exist in the Stage 1B development foundation.
         </p>
         <Link
           href="/"

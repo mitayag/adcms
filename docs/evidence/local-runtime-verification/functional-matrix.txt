@@ -1,0 +1,47 @@
+ADCMS local runtime functional matrix
+Timestamp: 2026-11-28Z
+
+IMPLEMENTED AND WORKING
+  Landing page (/)                          PASS 200
+  Original clinic logo rendering            PASS (1730x831; checksum match)
+  Responsive landing (375px)                PASS (no horizontal overflow)
+  Web health (/api/health)                  PASS 200
+  API liveness (/api/v1/health)             PASS 200
+  API readiness (/api/v1/health/ready)      PASS 200 (PostgreSQL+Redis up)
+  OpenAPI UI/JSON                           PASS 200
+  Same-origin browser fetch to /api/v1/*    PASS 200
+  CORS for http://localhost:8080            PASS
+  Worker process liveness                   PASS 200 (internal)
+  Worker readiness                          PASS as designed: 503, 0 jobs, no processing claim
+  PostgreSQL connectivity                   PASS (readiness db up; psql works)
+  Redis connectivity                        PASS (readiness redis up; worker ping)
+  Restart policies / persistent volumes     PASS (unless-stopped; named volumes)
+  Container security scans                  PASS (0 critical/high)
+
+IMPLEMENTED BUT NOT WORKING
+  None identified in the implemented Stage 1B surface.
+
+PLACEHOLDER / NOT APPLICABLE
+  Database schema                           N/A - model-free; no tables
+  Migrations                                N/A - no migrations exist
+  Seed/demo data                            N/A - no seed procedure/models
+
+NOT YET IMPLEMENTED
+  Login page                                /login -> 404
+  Administrator authentication              No auth mechanism; no users table
+  Administrator account                     None
+  Dashboard                                 /dashboard -> 404
+  Navigation/sidebar                        No application shell
+  Patients                                  /patients -> 404
+  Appointments                              /appointments -> 404
+  Reservation queue                         /reservations/queue -> 404
+  Services                                  /services -> 404
+  Billing                                   /billing -> 404
+  HMO                                       /hmo -> 404
+  Reports                                   /reports -> 404
+  User management                           /admin/users -> 404
+  Settings                                  /settings -> 404
+  Account                                   /account -> 404
+  Logout                                    No auth/session
+  Protected pages/unauthorized rejection    No auth/protected pages
+  Database-backed business operations       No business schema/endpoints

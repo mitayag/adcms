@@ -1,0 +1,8 @@
+                           List of installed extensions
+    Name    | Version |   Schema   |                  Description
+------------+---------+------------+-----------------------------------------------
+ btree_gist | 1.7     | public     | support for indexing common datatypes in GiST
+ plpgsql    | 1.0     | pg_catalog | PL/pgSQL procedural language
+(2 rows)
+
+Did not find any relations.

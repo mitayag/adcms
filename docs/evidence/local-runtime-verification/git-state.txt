@@ -1,0 +1,16 @@
+branch: main
+HEAD: 50bfd236e729e101af62355a2b133990c29ddd5d docs: record Stage 1B baseline commit reference
+status:
+ M apps/web/app/not-found.tsx
+ M apps/web/app/page.tsx
+ M apps/web/test/page.test.tsx
+ M docs/evidence/stage-1b/image-inventory.txt
+ M docs/evidence/stage-1b/sbom/api.spdx.json
+ M docs/evidence/stage-1b/sbom/web.spdx.json
+ M docs/evidence/stage-1b/sbom/worker.spdx.json
+ M docs/evidence/stage-1b/scans/api-critical-high.json
+ M docs/evidence/stage-1b/scans/web-critical-high.json
+ M docs/evidence/stage-1b/scans/worker-critical-high.json
+ M packages/shared/src/constants.ts
+?? docs/evidence/local-runtime-verification/
+?? scripts/verify-local-runtime.mjs

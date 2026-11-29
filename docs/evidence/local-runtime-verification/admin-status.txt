@@ -1,0 +1,5 @@
+=== ADMIN AUTH CHECK ===
+users table: f
+login route: HTTP 404
+Authentication/RBAC/user management: NOT IMPLEMENTED in Stage 1B
+Administrator account: NOT AVAILABLE

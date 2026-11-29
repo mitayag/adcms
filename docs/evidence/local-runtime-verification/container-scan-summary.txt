@@ -1,0 +1,11 @@
+ADCMS local runtime container scan (current images)
+Timestamp: 2026-11-28Z
+Tool: Trivy 0.76.2
+
+adcms-web:0.1.0-stage1b    critical/high: 0
+adcms-api:0.1.0-stage1b    critical/high: 0
+adcms-worker:0.1.0-stage1b critical/high: 0
+
+Full all-severity scan results are in docs/evidence/stage-1b/scans/*-all.json.
+SBOMs: docs/evidence/stage-1b/sbom/*.spdx.json.
+No vulnerabilities were suppressed.

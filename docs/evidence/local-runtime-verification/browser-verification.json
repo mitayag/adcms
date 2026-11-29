@@ -1,0 +1,167 @@
+{
+  "timestamp": "2026-11-28T09:34:12.984Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "checks": {
+    "landing": {
+      "status": 200,
+      "heading": "Alejandrino Dental Clinic Management System",
+      "headingOk": true,
+      "logoVisible": true,
+      "logoDimensions": {
+        "naturalWidth": 1730,
+        "naturalHeight": 831
+      },
+      "noPatientDataText": true
+    },
+    "mobile": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "noCriticalOverflow": true
+    },
+    "/api/health": {
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    "/api/v1/health": {
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    "/api/v1/health/ready": {
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    "/api/v1/docs-json": {
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    "/api/v1/docs": {
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    "apiHealthBody": "{\"status\":\"ok\",\"app\":\"adcms-api\",\"version\":\"0.1.0-stage1b\",\"environment\":\"production\",\"timestamp\":\"2026-11-28T09:34:13.338Z\",\"uptimeSeconds\":3}",
+    "readinessBody": "{\"status\":\"ok\",\"ready\":true,\"app\":\"adcms-api\",\"version\":\"0.1.0-stage1b\",\"timestamp\":\"2026-11-28T09:34:13.350Z\",\"dependencies\":{\"database\":{\"configured\":true,\"status\":\"up\"},\"redis\":{\"configured\":true,\"status\":\"up\"}}}",
+    "openapi": "3.0.0",
+    "logo": {
+      "status": 200,
+      "sha256": "296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0",
+      "expected": "296359130670ca45abd9cb6d236037a8f87a9e3caeb4fb545e1a89373ba6dac0"
+    },
+    "cors": {
+      "status": 200,
+      "allowOrigin": "http://localhost:8080",
+      "allowCredentials": "true"
+    },
+    "browserFetch": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "app": "adcms-api",
+        "version": "0.1.0-stage1b",
+        "environment": "production",
+        "timestamp": "2026-11-28T09:34:13.370Z",
+        "uptimeSeconds": 3
+      }
+    },
+    "securityHeaders": {
+      "xContentTypeOptions": "nosniff, nosniff",
+      "xFrameOptions": "DENY, DENY",
+      "referrerPolicy": "strict-origin-when-cross-origin, strict-origin-when-cross-origin",
+      "xPoweredBy": null
+    }
+  },
+  "routes": {
+    "/login": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/dashboard": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/patients": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/appointments": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/reservations/queue": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/services": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/billing": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/hmo": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/reports": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/admin/users": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/settings": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    },
+    "/account": {
+      "status": 404,
+      "heading": "Page not found",
+      "notFound": true
+    }
+  },
+  "landingConsoleErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "routeProbe404Errors": 13,
+  "pageErrors": [],
+  "serverErrors": [],
+  "browserVerification": {
+    "implementedSurface": true,
+    "authentication": "NOT_IMPLEMENTED",
+    "adminAccount": "NOT_IMPLEMENTED",
+    "loginPage": "NOT_IMPLEMENTED",
+    "dashboard": "NOT_IMPLEMENTED",
+    "businessModules": "NOT_IMPLEMENTED",
+    "databaseBackedOperations": "NOT_IMPLEMENTED"
+  }
+}

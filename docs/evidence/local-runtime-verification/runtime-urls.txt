@@ -1,0 +1,12 @@
+ADCMS local runtime URLs
+Timestamp: 2026-11-28T09:34:41Z
+http://127.0.0.1:8080/ -> 200
+http://127.0.0.1:8080/api/health -> 200
+http://127.0.0.1:8080/api/v1/health -> 200
+http://127.0.0.1:8080/api/v1/health/ready -> 200
+http://127.0.0.1:8080/api/v1/docs -> 200
+http://127.0.0.1:8080/api/v1/docs-json -> 200
+http://127.0.0.1:8080/healthz -> 200
+readiness: {"status":"ok","ready":true,"app":"adcms-api","version":"0.1.0-stage1b","timestamp":"2026-11-28T09:34:41.800Z","dependencies":{"database":{"configured":true,"status":"up"},"redis":{"configured":true,"status":"up"}}}
+worker health: {"service":"adcms-worker","version":"0.1.0-stage1b","timestamp":"2026-11-28T09:34:41.952Z","registeredJobs":0,"jobProcessingReady":false,"status":"ok"}
+worker ready: 503 {"service":"adcms-worker","version":"0.1.0-stage1b","timestamp":"2026-11-28T09:34:42.151Z","registeredJobs":0,"jobProcessingReady":false,"status":"degraded","ready":false,"redis":{"configured":true,"status":"up"}}
