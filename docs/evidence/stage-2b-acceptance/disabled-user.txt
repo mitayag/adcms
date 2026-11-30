@@ -1,0 +1,2 @@
+existing_session_after_deactivate={"error":{"code":"SESSION_EXPIRED","message":"The session is no longer valid.","requestId":"e461740fb546e6b515ebca89d92b35fc"}}
+new_login_after_deactivate={"error":{"code":"INVALID_CREDENTIALS","message":"Invalid email or password.","requestId":"99d7aa8fab6a8666fc571e8b74a5a0e3"}}

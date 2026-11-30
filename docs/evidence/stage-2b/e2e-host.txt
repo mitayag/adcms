@@ -1,0 +1,71 @@
+$ pnpm build && playwright test
+$ pnpm -r --if-present build
+Scope: 8 of 9 workspace projects
+packages/database build$ tsc -p tsconfig.build.json
+packages/shared build$ tsc -p tsconfig.build.json
+packages/ui build$ tsc -p tsconfig.build.json
+packages/shared build: Done
+packages/ui build: Done
+packages/database build: Done
+packages/validation build$ tsc -p tsconfig.build.json
+packages/validation build: Done
+packages/config build$ tsc -p tsconfig.build.json
+packages/config build: Done
+apps/web build$ next build
+apps/api build$ nest build
+apps/worker build$ tsc -p tsconfig.build.json
+apps/web build: ▲ Next.js 16.4.6 (Turbopack)
+apps/web build: ✓ Running next.config.ts took 89ms
+apps/web build: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+apps/web build:   To migrate automatically, run:
+apps/web build:   npx @next/codemod@canary middleware-to-proxy .
+apps/web build:   Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+apps/web build:   Creating an optimized production build ...
+apps/worker build: Done
+apps/web build: ✓ Compiled successfully in 387ms
+apps/web build:   Running TypeScript ...
+apps/web build:   Finished TypeScript in 839ms ...
+apps/web build:   Collecting page data using 9 workers ...
+apps/web build:   Generating static pages using 9 workers (0/12) ...
+apps/web build:   Generating static pages using 9 workers (3/12) 
+apps/web build:   Generating static pages using 9 workers (6/12) 
+apps/web build:   Generating static pages using 9 workers (9/12) 
+apps/web build: ✓ Generating static pages using 9 workers (12/12) in 116ms
+apps/web build:   Finalizing page optimization ...
+apps/web build: Route (app)
+apps/web build: ┌ ○ /
+apps/web build: ├ ○ /_not-found
+apps/web build: ├ ○ /403
+apps/web build: ├ ○ /account
+apps/web build: ├ ○ /account/mfa
+apps/web build: ├ ○ /admin/audit
+apps/web build: ├ ○ /admin/roles
+apps/web build: ├ ○ /admin/users
+apps/web build: ├ ƒ /api/health
+apps/web build: ├ ○ /dashboard
+apps/web build: ├ ○ /login
+apps/web build: └ ○ /login/mfa
+apps/web build: ƒ Proxy (Middleware)
+apps/web build: ○  (Static)   prerendered as static content
+apps/web build: ƒ  (Dynamic)  server-rendered on demand
+apps/api build: Done
+apps/web build: Done
+[WebServer] $ node dist/main.js
+[WebServer] $ next start -p ${WEB_PORT:-3000}
+
+Running 12 tests using 5 workers
+
+  ✓   3 [chromium] › tests/e2e/dashboard.spec.ts:52:1 › dashboard is responsive and has no page-level horizontal overflow (1.1s)
+  ✓   1 [chromium] › tests/e2e/dashboard.spec.ts:43:1 › profile dropdown exposes account settings and logout (1.2s)
+  ✓   6 [chromium] › tests/e2e/health.spec.ts:3:1 › web health endpoint reports liveness (91ms)
+  ✓   5 [chromium] › tests/e2e/dashboard.spec.ts:13:1 › dashboard reproduces the approved reference structure (1.3s)
+  ✓   8 [chromium] › tests/e2e/health.spec.ts:26:1 › API readiness reflects actual configured dependencies (54ms)
+  ✓   7 [chromium] › tests/e2e/health.spec.ts:15:1 › API health endpoint reports liveness with restricted CORS (112ms)
+  ✓   2 [chromium] › tests/e2e/dashboard.spec.ts:68:1 › keyboard skip link is available (1.4s)
+  ✓   4 [chromium] › tests/e2e/dashboard.spec.ts:75:1 › visual regression baseline for the dashboard (1.4s)
+  ✓  10 [chromium] › tests/e2e/landing.spec.ts:31:1 › landing page has no critical layout overflow at mobile width (403ms)
+  ✓   9 [chromium] › tests/e2e/landing.spec.ts:10:1 › landing page renders clinic identity and the original logo (526ms)
+  ✓  11 [chromium] › tests/e2e/stage2b.spec.ts:3:1 › login screen exposes accessible credential controls (464ms)
+  ✓  12 [chromium] › tests/e2e/stage2b.spec.ts:11:1 › dashboard redirects unauthenticated visitors and 403 is data-safe (513ms)
+
+  12 passed (3.9s)

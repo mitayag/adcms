@@ -1,0 +1,14 @@
+=== CONTAINER HEALTH ===
+adcms-local-api-1	running	healthy
+adcms-local-postgres-1	running	healthy
+adcms-local-proxy-1	running	healthy
+adcms-local-redis-1	running	healthy
+adcms-local-web-1	running	healthy
+adcms-local-worker-1	running	healthy
+=== RUNTIME ===
+/ 200
+/login 200
+/dashboard 307
+/403 200
+/api/v1/health 200
+/api/v1/health/ready 200

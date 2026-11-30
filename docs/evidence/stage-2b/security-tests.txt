@@ -1,0 +1,51 @@
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+PASS unauthenticated protected API returns 401
+PASS secretary login succeeds without MFA
+PASS session cookie is HttpOnly and SameSite=Lax
+PASS deny-by-default: secretary cannot read users
+PASS CSRF protection rejects logout without token
+PASS logout succeeds with CSRF token
+PASS revoked session cookie is rejected
+PASS privileged login requires MFA setup
+PASS pending-MFA session cannot access user administration
+PASS MFA enrollment requires re-authentication
+PASS password re-authentication succeeds
+PASS MFA enrollment returns TOTP secret and QR
+PASS MFA confirmation returns recovery codes
+PASS MFA-verified super admin can read users
+PASS audit-read endpoint returns records
+PASS audit payload has no password/token/secret fields
+PASS super admin can create branch-2 user
+PASS role permission update succeeds
+PASS user profile update succeeds
+PASS user role assignment succeeds
+PASS user branch assignment succeeds
+PASS TOTP challenge succeeds
+PASS session token rotates after MFA verification
+PASS role changes require re-authentication
+PASS TOTP replay is rejected
+PASS recovery code succeeds once
+PASS recovery code cannot be reused
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+PASS branch admin MFA enrollment succeeds
+PASS branch admin list is branch-scoped
+PASS branch admin cannot modify another branch user
+PASS branch admin cannot create a super admin
+PASS branch admin cannot assign roles
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+PASS MFA verification attempts are rate-limited
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+PASS session token is stored as SHA-256 hash
+PASS expired session is rejected
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+PASS lockout fixture created
+PASS account lockout blocks correct password
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+PASS Redis-backed login rate limit engages
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+PASS password change succeeds
+PASS password change revokes existing session
+PASS old password is rejected after change
+PASS new password authenticates
+
+=== Stage 2B security summary: 42 passed, 0 failed ===

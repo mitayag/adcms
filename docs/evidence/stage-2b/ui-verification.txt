@@ -1,0 +1,13 @@
+{
+  "dashboard": "Dashboard",
+  "account": "Account settings",
+  "users": "User management",
+  "roles": "Roles & permissions",
+  "audit": "Audit logs",
+  "forbidden": "You do not have access",
+  "mobileOverflow": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+  },
+  "consoleErrors": []
+}

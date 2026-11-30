@@ -1,0 +1,18 @@
+
+Running 12 tests using 5 workers
+
+  -   5 [chromium] › tests/e2e/dashboard.spec.ts:75:1 › visual regression baseline for the dashboard
+  ✓   6 [chromium] › tests/e2e/health.spec.ts:3:1 › web health endpoint reports liveness (11ms)
+  ✓   7 [chromium] › tests/e2e/health.spec.ts:15:1 › API health endpoint reports liveness with restricted CORS (7ms)
+  ✓   8 [chromium] › tests/e2e/health.spec.ts:26:1 › API readiness reflects actual configured dependencies (139ms)
+  ✓   9 [chromium] › tests/e2e/landing.spec.ts:10:1 › landing page renders clinic identity and the original logo (384ms)
+  ✓   4 [chromium] › tests/e2e/dashboard.spec.ts:43:1 › profile dropdown exposes account settings and logout (2.2s)
+  ✓  10 [chromium] › tests/e2e/landing.spec.ts:31:1 › landing page has no critical layout overflow at mobile width (191ms)
+  ✓  11 [chromium] › tests/e2e/stage2b.spec.ts:3:1 › login screen exposes accessible credential controls (182ms)
+  ✓  12 [chromium] › tests/e2e/stage2b.spec.ts:11:1 › dashboard redirects unauthenticated visitors and 403 is data-safe (165ms)
+  ✓   1 [chromium] › tests/e2e/dashboard.spec.ts:68:1 › keyboard skip link is available (2.6s)
+  ✓   2 [chromium] › tests/e2e/dashboard.spec.ts:13:1 › dashboard reproduces the approved reference structure (2.8s)
+  ✓   3 [chromium] › tests/e2e/dashboard.spec.ts:52:1 › dashboard is responsive and has no page-level horizontal overflow (2.9s)
+
+  1 skipped
+  11 passed (3.4s)

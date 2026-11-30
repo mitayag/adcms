@@ -1,0 +1,7 @@
+=== RUNTIME ===
+/ 200
+/login 200
+/dashboard 307
+/403 200
+/api/v1/health 200
+/api/v1/health/ready 200

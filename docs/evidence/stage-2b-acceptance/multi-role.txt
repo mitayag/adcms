@@ -1,0 +1,6 @@
+{
+  roles: [ 'SECRETARY', 'DENTIST' ],
+  hasDentistRead: true,
+  hasAppointmentStart: true,
+  hasPaymentRecord: true
+}

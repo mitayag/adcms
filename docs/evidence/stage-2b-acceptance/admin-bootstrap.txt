@@ -1,0 +1,7 @@
+SET
+SET
+SET
+SET
+NOTICE:  Administrator already exists; no credentials or assignments were changed
+DO
+Bootstrap complete for local-admin@example.invalid. Enable MFA at /account/mfa after first login.
