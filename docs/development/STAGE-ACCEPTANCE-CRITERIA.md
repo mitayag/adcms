@@ -79,7 +79,7 @@ Services/pricing precede scheduling so eligibility and prices exist before booki
 - **Not performed:** VM/staging/production deployment, TLS, backups, migrations,
   rollback, production secrets.
 
-## Stage 2A — Database foundation 🟡 (implemented; review pending)
+## Stage 2A — Database foundation ✅ (formally closed with advisories)
 
 - [x] Prisma schema/migrations apply cleanly; backup/restore rollback documented and
   tested. Prisma is forward-only; no destructive down migration exists (advisory).
@@ -89,7 +89,7 @@ Services/pricing precede scheduling so eligibility and prices exist before booki
 - [x] Runtime/migration roles enforce least privilege; app runs as `adcms_app`.
 - [x] 84/84 database tests pass; containers scan clean.
 - [x] Independent acceptance review completed — **ACCEPTED WITH ADVISORIES**.
-- [ ] Project-owner formal approval.
+- [x] Project-owner formal approval and GitHub synchronization.
 - **Evidence:** `docs/evidence/stage-2a/`; `docs/reports/STAGE-2A-COMPLETION-REPORT.md`.
 - **Tests:** TC-OPS-002/004/008.
 

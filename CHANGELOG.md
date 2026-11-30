@@ -60,6 +60,13 @@ Requirement identifiers (FR-xxx / NFR-xxx) refer to
   image publication or deployment. Stage 2A is not formally accepted pending
   independent review.
 
+### Closed (Stage 2A formal closure)
+
+- Stage 2A accepted with advisories; GitHub `main` synchronized, CI and Security
+  workflows green, milestone tag `stage-2a-v1.0.0`.
+- Stage 2B implementation plan prepared at
+  `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md` (not implemented).
+
 ### Fixed (Stage 2A closure remediation)
 
 - PostgreSQL initialization now receives `APP_DB_*` and `MIGRATION_DB_*`, so a fresh

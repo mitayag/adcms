@@ -2,7 +2,7 @@
 
 **Project:** ADCMS
 **Target release:** 1.0.0
-**Status:** Stage 1B locally complete; Stage 2A review recommends ACCEPTED WITH ADVISORIES; owner approval pending; Stage 2B not authorized
+**Status:** Stage 1B locally complete; Stage 2A formally closed with advisories; Stage 2B planned but not authorized
 **Related:** `../development/IMPLEMENTATION-PLAN.md` (full per-stage detail), `PROJECT-STATUS.md`, `../requirements/RTM.md`
 
 Every stage ends with a report and stops for explicit owner authorization. Full
@@ -21,7 +21,7 @@ dentist eligibility exist before appointments are created.
 | 1 | 0 | Documentation & architecture baseline ✅ | — | All (baseline) | Validation passes; no code |
 | 2 | 1A | Workspace, toolchain, standards ✅ | 0 | NFR-019 (partial) | Builds/lint/tests green |
 | 3 | 1B | Docker, Compose, GitHub/CI foundation ✅ (remote blocked) | 1A | NFR-016/017/020/021/022/024/027/031 | Stack tested; CI prepared; remote blocked |
-| 4 | 2A | Database foundation & migrations 🟡 review complete; owner pending | 1B | FR-002, NFR-026 | Migrations + rollback (owner approval pending) |
+| 4 | 2A | Database foundation & migrations ✅ accepted with advisories | 1B | FR-002, NFR-026 | Closed; CI/Security/tag synchronized |
 | 5 | 2B | Auth, RBAC, audit | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass |
 | 6 | 2C | Branding, shell, navigation | 2B | FR-001/072, NFR-012 | Accessible responsive shell |
 | 7 | 3A | Branch management | 2C | FR-003/004/005 | Branch lifecycle + isolation |
@@ -128,17 +128,18 @@ in 5A.
 - **Risks:** Prisma/Alpine compatibility at 2A; remote authorization; image rebuild/scan
   discipline.
 
-### Stage 2A — Database foundation 🟡 review complete; owner approval pending
+### Stage 2A — Database foundation ✅ formally closed
 - **Objectives:** Prisma schema/migrations and identity/branch foundations.
 - **Requirements:** FR-002, NFR-026.
 - **Deliverables:** 40-table/11-enum schema, 5 migrations, migrate job, least-privilege
   roles, synthetic seeds, drift/rollback tests, database docs, evidence.
 - **Exit:** fresh migration, repeated deploy, drift, rollback, constraints, branch
-  isolation and privilege tests pass (84/84); independent review recommends acceptance
-  with advisories; owner approval remains pending.
+  isolation and privilege tests pass (84/84); independent review accepted with advisories;
+  formal closure is complete. Stage 2B remains planned only.
 - **Risks:** destructive migrations — additive-first; no production migration yet.
 
-### Stage 2B — Auth, RBAC, audit
+### Stage 2B — Auth, RBAC, audit 📋 planned (not authorized)
+- **Plan:** `../plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
 - **Objectives:** secure sessions, permissions, branch scope, audit.
 - **Requirements:** NFR-002–008/011, FR-008/016.
 - **Deliverables:** Identity/Audit modules, guards, MFA, rate limiting, CSRF.

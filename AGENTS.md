@@ -286,10 +286,11 @@ scripts/dev-up.sh / scripts/dev-down.sh
 - Worker has no jobs; `/ready` must remain false. Do not claim job processing.
 - GitHub remote is **blocked** because `mitayag/adcms` is public. Do not push or change
   visibility without explicit owner authorization. Do not run GHCR publishing.
-- The Stage 2A database foundation is implemented. Use `adcms_app` for runtime and
-  `adcms_migrator` for migrations; never use the bootstrap superuser in the app.
-  Authentication, request-level RBAC and business modules remain out of scope until
-  their authorized stages. Do not start Stage 2B without owner authorization.
+- The Stage 2A database foundation is formally closed (accepted with advisories). Use
+  `adcms_app` for runtime and `adcms_migrator` for migrations; never use the bootstrap
+  superuser in the app. Authentication, request-level RBAC and business modules remain
+  out of scope until their authorized stages. Do not start Stage 2B without owner
+  authorization; its plan is `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
 
 ## 10. Stop conditions
 

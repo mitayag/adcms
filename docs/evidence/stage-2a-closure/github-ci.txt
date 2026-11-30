@@ -1,0 +1,8 @@
+=== GITHUB CI/SECURITY (final implementation commit) ===
+sha=c4b75cab7e658ad952a64f74a4695612a8ae0360
+CI=success https://github.com/mitayag/adcms/actions/runs/46322689692
+CI jobs=Quality, tests, build and dependency audit: success; Docker build, scans and container tests: success
+Security=success https://github.com/mitayag/adcms/actions/runs/46322689641
+Security jobs=Container scan and SBOM: success; Secret scan: success; Dependency audit: success
+earlier_failure=caused by Gitleaks false positive on redacted UI evidence hash; corrected and narrowly ignored
+closure_commit=docs-only; CI/Security rerun after push

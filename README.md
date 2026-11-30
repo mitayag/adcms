@@ -12,7 +12,7 @@ A centralized, secure, responsive, web-based dental clinic management system sup
 
 | Field | Value |
 | --- | --- |
-| Current stage | **Stage 2A — Database Foundation (independent review: ACCEPTED WITH ADVISORIES; owner approval pending)** |
+| Current stage | **Stage 2A — Database Foundation formally closed (accepted with advisories); Stage 2B planned, not authorized** |
 | Release target | `1.0.0` |
 | Requirements baseline | `0.3` |
 | Implementation status | **Infrastructure + database foundation + UI baseline** — schema/migrations/roles/seeds; no business modules/auth |

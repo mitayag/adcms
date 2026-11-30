@@ -2,8 +2,8 @@
 
 **Project:** ADCMS
 **As of:** 2026-11-29
-**Current stage:** **Stage 2A — acceptance review complete: ACCEPTED WITH ADVISORIES; owner approval pending**
-**Last accepted stage:** Stage 1A (Stage 1B local implementation complete; remote blocked)
+**Current stage:** **Stage 2A — formally closed and accepted with advisories; Stage 2B planned, not authorized**
+**Last accepted stage:** Stage 2A (Stage 1B local implementation remains remote-synced)
 **Release target:** 1.0.0
 **Requirements baseline:** 0.3
 **Foundation version:** 0.1.0-stage1b
@@ -33,7 +33,9 @@
 | GHCR publication | ⛔ **BLOCKED** (no private remote) |
 | Database schema/migrations/roles | ✅ Stage 2A — 40 tables, 11 enums, 5 migrations, 84 tests |
 | Business modules / authentication | ⛔ Not started (by design) |
-| Independent Stage 2A review | ✅ Complete — **ACCEPTED WITH ADVISORIES**; owner approval pending |
+| Independent Stage 2A review | ✅ **ACCEPTED WITH ADVISORIES** — formal closure complete |
+| Stage 2A GitHub synchronization | ✅ main pushed; CI and Security success |
+| Stage 2A milestone tag | ✅ `stage-2a-v1.0.0` |
 | VM/staging/production deployment | ⛔ Not performed |
 
 ---
@@ -115,9 +117,8 @@ Exact evidence: `evidence/stage-1b/`, `evidence/stage-2a/`, `evidence/stage-2a-a
 1. **GitHub remote blocked:** `mitayag/adcms` exists but is **public** and empty.
    Pushing or changing visibility requires explicit owner authorization. See
    `deployment/GITHUB-REPOSITORY-SETUP.md`. No remote, Actions run or GHCR image exists.
-2. **Stage 2A owner approval pending:** independent review recommends
-   **ACCEPTED WITH ADVISORIES**. Formal acceptance still requires owner sign-off;
-   Stage 2B is not authorized.
+2. **Stage 2A formally closed:** accepted with advisories; Stage 2B is planned only and
+   not authorized. The approved plan is `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
 3. **Two moderate dev-only dependencies** (`glob`, `minimatch`) remain through Jest/Nest
    CLI; production dependency audit is clean.
 4. Business policies (fees, holds, refunds, retention, RTO/RPO) remain unresolved.
@@ -129,9 +130,9 @@ Exact evidence: `evidence/stage-1b/`, `evidence/stage-2a/`, `evidence/stage-2a-a
 
 ## 5. Next steps
 
-1. Independent review and owner acceptance of Stage 2A.
-2. Owner decides the GitHub remote (currently public; push/visibility change blocked).
-3. Do not start Stage 2B until Stage 2A is accepted and explicitly authorized.
+1. Review and authorize the Stage 2B plan before implementation.
+2. Resolve remaining accepted advisories in their scheduled later stages.
+3. Do not start Stage 2B until explicit authorization is recorded.
 
 ---
 
