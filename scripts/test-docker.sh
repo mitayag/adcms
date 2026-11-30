@@ -23,6 +23,7 @@ APP_DB_USER=adcms_app_test
 APP_DB_PASSWORD=$(openssl rand -hex 16)
 MIGRATION_DB_USER=adcms_migrator_test
 MIGRATION_DB_PASSWORD=$(openssl rand -hex 16)
+AUTH_ENCRYPTION_KEY=$(openssl rand -base64 32)
 ADCMS_IMAGE_PREFIX=${PREFIX}
 ADCMS_IMAGE_TAG=${TAG}
 APP_VERSION=${TAG}
@@ -84,6 +85,7 @@ E2E_BASE_URL="http://127.0.0.1:${TEST_WEB_PORT:-3100}" \
 API_BASE_URL="http://127.0.0.1:${TEST_API_PORT:-4100}" \
 E2E_WEB_ORIGIN="http://127.0.0.1:${TEST_WEB_PORT:-3100}" \
 E2E_EXPECT_READY=1 \
+E2E_AUTH_COOKIE=stage2b-test \
 pnpm exec playwright test
 
 echo "== Graceful shutdown =="

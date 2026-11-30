@@ -3,16 +3,18 @@
 **Project:** ADCMS
 **Database:** PostgreSQL 17.12
 **ORM:** Prisma 7.10.1 (schema source of truth; migrations versioned)
-**Status:** Stage 2A schema foundation implemented: 40 tables, 11 enums, 5 migrations and runtime/migration roles. Business services and request-level RBAC are not implemented.
+**Status:** Stage 2A/2B schema foundation implemented: 41 tables, 11 enums, 7 migrations, runtime/migration roles, identity/MFA/session fields and audit. Business modules remain out of scope.
 **Related:** `SYSTEM-ARCHITECTURE.md`, ADR-002, ADR-006, ADR-007, `../security/DATA-CLASSIFICATION.md`
 
 ---
 
 ## Stage 2A implementation summary
 
-- Schema: `packages/database/prisma/schema.prisma` (40 models, 11 enums).
+- Schema: `packages/database/prisma/schema.prisma` (41 models, 11 enums).
 - Migrations: `20261129000100_init`, `20261129000200_updated_at_defaults`,
-  `20261129000300_updated_at_defaults_remaining`.
+  `20261129000300_updated_at_defaults_remaining`, `20261129000400_stage2a_integrity_guards`,
+  `20261129000500_stage2a_cross_entity_guards`, `20261129000600_stage2b_identity_audit`,
+  `20261129000700_stage2b_reauth`.
 - Integrity controls: appointment GiST exclusion, composite branch FKs, financial
   checks, primary-branch partial uniques, NULL-safe setting uniqueness, case-insensitive
   identity keys, cross-branch financial guards, posted-refund and invoice-line guards.

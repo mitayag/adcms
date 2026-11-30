@@ -93,14 +93,16 @@ Services/pricing precede scheduling so eligibility and prices exist before booki
 - **Evidence:** `docs/evidence/stage-2a/`; `docs/reports/STAGE-2A-COMPLETION-REPORT.md`.
 - **Tests:** TC-OPS-002/004/008.
 
-## Stage 2B — Auth, RBAC, audit
+## Stage 2B — Auth, RBAC, audit 🟡 implemented; acceptance pending
 
-- [ ] Login/logout/session timeouts work; MFA for privileged.
-- [ ] Server-side permission enforcement; deny by default.
-- [ ] Branch scope enforced; cross-branch denied without permission.
-- [ ] Audit records patient access/changes and security events.
-- [ ] RBAC/security tests pass.
-- **Evidence:** test results; report.
+- [x] Login/logout/session timeouts work; MFA for privileged.
+- [x] Server-side permission enforcement; deny by default.
+- [x] Branch scope enforced; cross-branch denied without permission.
+- [x] Audit records authentication, authorization, user/role/branch and MFA events; patient/financial interfaces prepared.
+- [x] RBAC/security tests pass (42 security checks; 84 database regression).
+- [x] Independent acceptance review — **ACCEPTED WITH ADVISORIES**.
+- [ ] Owner formal closure.
+- **Evidence:** `docs/evidence/stage-2b/`; report `docs/reports/STAGE-2B-COMPLETION-REPORT.md`.
 - **Tests:** TC-AUTH-001…005, TC-RBAC-001…004, TC-BRANCH-003/004, TC-AUD-001/003/004.
 
 ## Stage 2C — Branding and shell

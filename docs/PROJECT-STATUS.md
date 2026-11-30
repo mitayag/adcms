@@ -2,7 +2,7 @@
 
 **Project:** ADCMS
 **As of:** 2026-11-29
-**Current stage:** **Stage 2A — formally closed and accepted with advisories; Stage 2B planned, not authorized**
+**Current stage:** **Stage 2B — acceptance review complete: ACCEPTED WITH ADVISORIES; owner formal closure pending**
 **Last accepted stage:** Stage 2A (Stage 1B local implementation remains remote-synced)
 **Release target:** 1.0.0
 **Requirements baseline:** 0.3
@@ -31,8 +31,10 @@
 | GitHub remote push | ⛔ **BLOCKED** (existing repo is public) |
 | GitHub Actions execution | ⛔ **BLOCKED** (no remote) |
 | GHCR publication | ⛔ **BLOCKED** (no private remote) |
-| Database schema/migrations/roles | ✅ Stage 2A — 40 tables, 11 enums, 5 migrations, 84 tests |
+| Database schema/migrations/roles | ✅ Stage 2A + 2B — 41 tables, 11 enums, 7 migrations; 84 regression tests |
 | Business modules / authentication | ⛔ Not started (by design) |
+| Stage 2B implementation | ✅ Authentication, MFA, RBAC, branch scope, audit and screens implemented; uncommitted |
+| Independent Stage 2B review | ✅ Complete — **ACCEPTED WITH ADVISORIES**; owner formal closure pending |
 | Independent Stage 2A review | ✅ **ACCEPTED WITH ADVISORIES** — formal closure complete |
 | Stage 2A GitHub synchronization | ✅ main pushed; CI and Security success |
 | Stage 2A milestone tag | ✅ `stage-2a-v1.0.0` |
@@ -76,7 +78,7 @@
 
 ## 2.2 Stage 2A — database foundation
 
-- Prisma schema: 40 models / 11 enums; five migrations: init, updated_at defaults, remaining defaults and two acceptance-remediation integrity migrations.
+- Prisma schema: 41 models / 11 enums; seven migrations: init, updated_at defaults, remaining defaults, two acceptance-remediation migrations and Stage 2B identity/reauth.
 - PostgreSQL 17.12 applied; local schema up to date; drift check reports no difference.
 - DB integrity: appointment GiST exclusion, composite branch FKs, financial checks,
   primary-branch partial uniques, NULL-safe setting uniqueness, case-insensitive keys,
@@ -117,8 +119,8 @@ Exact evidence: `evidence/stage-1b/`, `evidence/stage-2a/`, `evidence/stage-2a-a
 1. **GitHub remote blocked:** `mitayag/adcms` exists but is **public** and empty.
    Pushing or changing visibility requires explicit owner authorization. See
    `deployment/GITHUB-REPOSITORY-SETUP.md`. No remote, Actions run or GHCR image exists.
-2. **Stage 2A formally closed:** accepted with advisories; Stage 2B is planned only and
-   not authorized. The approved plan is `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
+2. **Stage 2B acceptance reviewed:** accepted with advisories; formal owner closure remains
+   pending and the implementation is uncommitted. Stage 2C is not authorized.
 3. **Two moderate dev-only dependencies** (`glob`, `minimatch`) remain through Jest/Nest
    CLI; production dependency audit is clean.
 4. Business policies (fees, holds, refunds, retention, RTO/RPO) remain unresolved.
@@ -130,9 +132,9 @@ Exact evidence: `evidence/stage-1b/`, `evidence/stage-2a/`, `evidence/stage-2a-a
 
 ## 5. Next steps
 
-1. Review and authorize the Stage 2B plan before implementation.
-2. Resolve remaining accepted advisories in their scheduled later stages.
-3. Do not start Stage 2B until explicit authorization is recorded.
+1. Owner reviews and formally closes Stage 2B with advisories.
+2. Address medium/low advisories in their scheduled stages.
+3. Do not start Stage 2C without explicit authorization.
 
 ---
 

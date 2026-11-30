@@ -2,7 +2,7 @@
 
 **Project:** ADCMS
 **Target release:** 1.0.0
-**Status:** Stage 1B locally complete; Stage 2A formally closed with advisories; Stage 2B planned but not authorized
+**Status:** Stage 2A formally closed; Stage 2B acceptance reviewed with advisories; owner formal closure pending; Stage 2C not authorized
 **Related:** `../development/IMPLEMENTATION-PLAN.md` (full per-stage detail), `PROJECT-STATUS.md`, `../requirements/RTM.md`
 
 Every stage ends with a report and stops for explicit owner authorization. Full
@@ -22,7 +22,7 @@ dentist eligibility exist before appointments are created.
 | 2 | 1A | Workspace, toolchain, standards ✅ | 0 | NFR-019 (partial) | Builds/lint/tests green |
 | 3 | 1B | Docker, Compose, GitHub/CI foundation ✅ (remote blocked) | 1A | NFR-016/017/020/021/022/024/027/031 | Stack tested; CI prepared; remote blocked |
 | 4 | 2A | Database foundation & migrations ✅ accepted with advisories | 1B | FR-002, NFR-026 | Closed; CI/Security/tag synchronized |
-| 5 | 2B | Auth, RBAC, audit | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass |
+| 5 | 2B | Auth, RBAC, audit 🟡 accepted with advisories | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass; owner formal closure pending |
 | 6 | 2C | Branding, shell, navigation | 2B | FR-001/072, NFR-012 | Accessible responsive shell |
 | 7 | 3A | Branch management | 2C | FR-003/004/005 | Branch lifecycle + isolation |
 | 8 | 3B | Patient information | 3A | FR-006, FR-009–016 | One identity; protected docs |
@@ -138,7 +138,7 @@ in 5A.
   formal closure is complete. Stage 2B remains planned only.
 - **Risks:** destructive migrations — additive-first; no production migration yet.
 
-### Stage 2B — Auth, RBAC, audit 📋 planned (not authorized)
+### Stage 2B — Auth, RBAC, audit 🟡 acceptance reviewed with advisories
 - **Plan:** `../plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
 - **Objectives:** secure sessions, permissions, branch scope, audit.
 - **Requirements:** NFR-002–008/011, FR-008/016.

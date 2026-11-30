@@ -17,6 +17,8 @@
 | `20261129000300_updated_at_defaults_remaining` | Remaining `updated_at` defaults (`patients`, `patient_medical_histories`, `appointments`, `reservation_fees`) |
 | `20261129000400_stage2a_integrity_guards` | Acceptance review remediation: case-insensitive identity indexes, missing checks, posted-refund/approval guards, cross-branch allocation/refund guards, invoice-line state guard, unavailability GiST index |
 | `20261129000500_stage2a_cross_entity_guards` | Acceptance review remediation: patient consistency for payment/fee allocations and HMO claims; HMO authorization/membership and settlement/provider consistency |
+| `20261129000600_stage2b_identity_audit` | Session token hashes/MFA state, password-change timestamp, hashed MFA recovery codes and supporting indexes |
+| `20261129000700_stage2b_reauth` | Per-session re-authentication timestamp for sensitive MFA/role/branch/account operations |
 
 `migration_lock.toml` pins the provider to `postgresql`.
 

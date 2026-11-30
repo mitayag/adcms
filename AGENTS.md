@@ -249,7 +249,7 @@ scripts or bypass them.
 | TypeScript | `5.9.3` | `ts-jest` requires `<7`; do not jump to TS 7 without an ADR |
 | Next.js / React | `16.4.6` / `19.3.1` | App Router, Tailwind CSS v4 |
 | NestJS | `11.2.12` | CJS line; Nest 12 is ESM-only and conflicts with the Jest toolchain |
-| Prisma | `7.10.1` | Datasource URL lives in `prisma.config.ts`; 40-table schema and 5 migrations (Stage 2A) |
+| Prisma | `7.10.1` | Datasource URL lives in `prisma.config.ts`; 41-table schema and 7 migrations (Stage 2A/2B) |
 | PostgreSQL / Redis | `17.12` / `7.4.12` | Pinned container images; internal network only |
 | Jest / Vitest | `30.5.2` / `5.1.2` | Jest for API/worker, Vitest for web/packages |
 | Playwright | `1.65.1` | Chromium smoke tests |
@@ -288,9 +288,9 @@ scripts/dev-up.sh / scripts/dev-down.sh
   visibility without explicit owner authorization. Do not run GHCR publishing.
 - The Stage 2A database foundation is formally closed (accepted with advisories). Use
   `adcms_app` for runtime and `adcms_migrator` for migrations; never use the bootstrap
-  superuser in the app. Authentication, request-level RBAC and business modules remain
-  out of scope until their authorized stages. Do not start Stage 2B without owner
-  authorization; its plan is `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
+  superuser in the app. Stage 2B authentication/RBAC/audit is implemented and uncommitted;
+  business modules remain out of scope until their authorized stages. Do not start
+  Stage 2C without owner authorization. Plan: `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
 
 ## 10. Stop conditions
 

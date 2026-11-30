@@ -95,11 +95,11 @@ Stage identifiers and requirement IDs are unchanged. The roadmap reflects this o
 - **Risks:** destructive migrations; use additive-first.
 - **Exit criteria:** migrations reproducible; report. **Status:** formally closed with
   advisories after 84/84 database tests, CI/Security success and GitHub synchronization.
-  Stage 2B is planned only; do not start without authorization.
+  Stage 2B is implemented and uncommitted; independent acceptance is pending. Do not start Stage 2C without authorization.
 
 ---
 
-## Stage 2B — Authentication, authorization, RBAC and audit foundation
+## Stage 2B — Authentication, authorization, RBAC and audit foundation 🟡 implemented
 
 - **Objectives:** Secure login, sessions, permissions, branch scope, MFA (design/impl),
   audit.

@@ -27,6 +27,8 @@ FROM deps AS build-worker
 COPY packages ./packages
 COPY infrastructure/docker/entrypoint.sh ./infrastructure/docker/entrypoint.sh
 COPY apps/worker ./apps/worker
+ENV DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/adcms
+RUN pnpm --filter @adcms/database exec prisma generate
 RUN pnpm build:packages \
  && pnpm --filter @adcms/worker build \
  && pnpm --filter @adcms/worker deploy --legacy --prod /out/worker \

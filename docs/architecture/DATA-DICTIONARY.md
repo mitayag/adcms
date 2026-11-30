@@ -1,9 +1,9 @@
-# ADCMS Data Dictionary — Stage 2A
+# ADCMS Data Dictionary — Stage 2A/2B
 
 **Project:** ADCMS
 **Implementation:** `packages/database/prisma/schema.prisma`
 **Database:** PostgreSQL 17.12
-**Status:** Implemented schema foundation (40 tables, 11 enums). Column-level detail is
+**Status:** Implemented schema foundation (41 tables, 11 enums). Column-level detail is
 also in `DATABASE-DESIGN.md`; this dictionary records the implemented ownership and
 constraint summary.
 
@@ -18,7 +18,7 @@ constraint summary.
 All monetary columns use `NUMERIC(14,2)`. All timestamps use `timestamptz(6)`; dates use
 `date`; times use `time(6)`; JSON uses `jsonb`; binary secrets use `bytea`.
 
-## 2. Tables (40)
+## 2. Tables (41)
 
 | Model / table | Purpose | Branch ownership | Key constraints / indexes |
 | --- | --- | --- | --- |
@@ -62,11 +62,12 @@ All monetary columns use `NUMERIC(14,2)`. All timestamps use `timestamptz(6)`; d
 | `HmoSettlementAllocation` / `hmo_settlement_allocations` | Settlement→claim | via provider/claim | unique `(settlement, claim)`; amount>0 |
 | `AuditLog` / `audit_logs` | Append-only security/clinical/financial audit | Branch nullable | severity check; time/entity/actor indexes; app cannot UPDATE/DELETE |
 | `SystemSetting` / `system_settings` | Configurable policy/settings | Global or branch | NULL-safe unique `(key, scope, branch)`; scope/branch check |
+| `MfaRecoveryCode` / `mfa_recovery_codes` | Single-use hashed MFA recovery codes | Global (user) | unique `(user_id, code_hash)`; FK cascade; `used_at` one-time marker |
 
 ## 3. Global integrity controls
 
-- 40 tables, 11 enums, 87 foreign keys, 43 check constraints, 41 primary keys (including
-  `_prisma_migrations`), 146 indexes and 1 GiST exclusion constraint at the verified
+- 41 tables, 11 enums, 88 foreign keys, 43 check constraints, 42 primary keys (including
+  `_prisma_migrations`), 153 indexes and 1 GiST exclusion constraint at the verified
   local baseline.
 - Financial amounts use `NUMERIC(14,2)`; no floating-point money.
 - `patients` is a global identity with `created_branch_id`; branch-owned children carry
@@ -90,6 +91,9 @@ All monetary columns use `NUMERIC(14,2)`. All timestamps use `timestamptz(6)`; d
 ## 4. Sensitive data notes
 
 - `patient_medical_histories.notes_encrypted` and `users.mfa_secret_enc` are `bytea`.
+- `sessions.token_hash` stores only a SHA-256 hash of the opaque cookie token;
+  `sessions.mfa_verified_at` records completed MFA for the session. Recovery-code
+  hashes are stored in `mfa_recovery_codes`, never plaintext codes.
 - `patient_documents` stores only metadata plus a protected storage key.
 - No plaintext passwords are seeded; fixture rows use a clearly non-login placeholder.
 - Audit summaries must not contain secrets or unnecessary PHI (enforced by later

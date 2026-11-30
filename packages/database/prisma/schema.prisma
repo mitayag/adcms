@@ -170,6 +170,8 @@ model User {
   isActive         Boolean   @default(true) @map("is_active")
   mfaEnabled       Boolean   @default(false) @map("mfa_enabled")
   mfaSecretEnc     Bytes?    @map("mfa_secret_enc") @db.ByteA
+  mfaLastUsedStep  Int?      @map("mfa_last_used_step")
+  passwordChangedAt DateTime? @map("password_changed_at") @db.Timestamptz(6)
   failedLoginCount Int       @default(0) @map("failed_login_count")
   lockedUntil      DateTime? @map("locked_until") @db.Timestamptz(6)
   lastLoginAt      DateTime? @map("last_login_at") @db.Timestamptz(6)
@@ -179,6 +181,7 @@ model User {
   userRoles                  UserRole[]
   userBranches               UserBranch[]
   sessions                   Session[]
+  mfaRecoveryCodes           MfaRecoveryCode[]
   dentist                    Dentist?
   patientDocumentsUploaded   PatientDocument[]            @relation("DocumentUploadedBy")
   medicalHistoriesRecorded   PatientMedicalHistory[]      @relation("MedicalHistoryRecordedBy")
@@ -269,6 +272,9 @@ model Session {
   idleExpiresAt     DateTime  @map("idle_expires_at") @db.Timestamptz(6)
   absoluteExpiresAt DateTime  @map("absolute_expires_at") @db.Timestamptz(6)
   revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  tokenHash         String    @unique @map("token_hash")
+  mfaVerifiedAt     DateTime? @map("mfa_verified_at") @db.Timestamptz(6)
+  reauthAt          DateTime? @map("reauth_at") @db.Timestamptz(6)
   ip                String?   @map("ip") @db.Inet
   userAgent         String?   @map("user_agent")
   user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -871,6 +877,19 @@ model HmoSettlementAllocation {
   @@unique([settlementId, claimId])
   @@index([claimId])
   @@map("hmo_settlement_allocations")
+}
+
+model MfaRecoveryCode {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  codeHash  String    @map("code_hash")
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, codeHash])
+  @@index([userId])
+  @@map("mfa_recovery_codes")
 }
 
 model AuditLog {

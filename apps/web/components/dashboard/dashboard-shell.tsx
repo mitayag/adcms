@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   BarChart3,
@@ -27,6 +27,7 @@ import {
 import { dashboardTokens } from '@adcms/ui';
 import { cn } from '../../lib/cn';
 import { previewBranch, previewUser } from '../../lib/dashboard-preview';
+import { logout } from '../../lib/auth-api';
 
 type NavItem = {
   label: string;
@@ -131,10 +132,20 @@ function GroupLabel({ children }: { children: ReactNode }) {
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<'branch' | 'profile' | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const headerMenusRef = useRef<HTMLDivElement>(null);
+
+  const signOut = async () => {
+    try {
+      await logout();
+    } finally {
+      router.replace('/login');
+      router.refresh();
+    }
+  };
 
   const notify = (label: string) => {
     setNotice(`${label} is not implemented in the Stage 1B UI baseline.`);
@@ -354,19 +365,19 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                       </p>
                     </div>
                     <div className="my-1 h-px bg-adcms-line" />
-                    <button
-                      type="button"
+                    <Link
+                      href="/account"
                       role="menuitem"
-                      className="w-full rounded-lg px-3 py-2 text-left text-sm text-adcms-ink hover:bg-adcms-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-adcms-teal"
-                      onClick={() => notify('Account settings')}
+                      className="block w-full rounded-lg px-3 py-2 text-left text-sm text-adcms-ink hover:bg-adcms-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-adcms-teal"
+                      onClick={() => setOpenMenu(null)}
                     >
                       Account settings
-                    </button>
+                    </Link>
                     <button
                       type="button"
                       role="menuitem"
                       className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600"
-                      onClick={() => notify('Logout')}
+                      onClick={signOut}
                     >
                       Logout
                     </button>

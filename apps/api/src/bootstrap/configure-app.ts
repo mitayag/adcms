@@ -15,7 +15,9 @@ export function configureApp(
   logger: JsonLogger,
 ): void {
   app.setGlobalPrefix(API_PREFIX);
-  app.getHttpAdapter().getInstance().disable('x-powered-by');
+  const express = app.getHttpAdapter().getInstance();
+  express.disable('x-powered-by');
+  express.set('trust proxy', 1);
   app.use(requestIdMiddleware);
   app.use(requestLogger(logger));
   app.useLogger(logger);
@@ -26,7 +28,7 @@ export function configureApp(
     origin: config.corsOrigins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'X-Request-Id'],
+    allowedHeaders: ['Content-Type', 'X-Request-Id', 'X-CSRF-Token', 'X-Branch-Id'],
     exposedHeaders: ['X-Request-Id'],
     maxAge: 600,
   });

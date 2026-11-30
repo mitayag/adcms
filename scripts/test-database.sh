@@ -87,9 +87,9 @@ if grep -q "No pending migrations" /tmp/stage2a-migrate-repeat.out; then pass "r
 TABLES=$(test_migrator -tAc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name NOT LIKE '_prisma%';")
 ENUMS=$(test_migrator -tAc "SELECT count(*) FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace WHERE t.typtype='e' AND n.nspname='public';")
 MIGRATIONS=$(test_migrator -tAc "SELECT count(*) FROM _prisma_migrations WHERE finished_at IS NOT NULL;")
-[[ "$TABLES" == "40" ]] && pass "40 application tables present" || fail "table count expected 40, got $TABLES"
+[[ "$TABLES" == "41" ]] && pass "41 application tables present" || fail "table count expected 41, got $TABLES"
 [[ "$ENUMS" == "11" ]] && pass "11 enums present" || fail "enum count expected 11, got $ENUMS"
-[[ "$MIGRATIONS" == "5" ]] && pass "5 migrations applied" || fail "migration count expected 5, got $MIGRATIONS"
+[[ "$MIGRATIONS" == "7" ]] && pass "7 migrations applied" || fail "migration count expected 7, got $MIGRATIONS"
 
 echo "=== Migration status and schema drift ==="
 run_migrate migrate status >/tmp/stage2a-migrate-status.out 2>&1
@@ -102,9 +102,9 @@ set -e
 if [[ "$DRIFT" -eq 0 ]]; then pass "schema drift detection"; else fail "schema drift detection (exit $DRIFT)"; tail -10 /tmp/stage2a-drift.out; fi
 
 echo "=== Synthetic fixture repeatability ==="
-"${COMPOSE[@]}" exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres psql -U "$MIGRATION_DB_USER" -d "$TEST_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed.sql >/tmp/stage2a-seed1.out 2>&1 && pass "seed first run" || fail "seed first run"
+"${COMPOSE[@]}" exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres psql -U "$MIGRATION_DB_USER" -d "$TEST_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed.sql >/tmp/stage2a-seed1.out 2>&1 && "${COMPOSE[@]}" exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres psql -U "$MIGRATION_DB_USER" -d "$TEST_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed-stage2b.sql >>/tmp/stage2a-seed1.out 2>&1 && pass "seed first run" || fail "seed first run"
 BEFORE=$(test_migrator -tAc "SELECT (SELECT count(*) FROM patients) || ':' || (SELECT count(*) FROM appointments) || ':' || (SELECT count(*) FROM payments);")
-"${COMPOSE[@]}" exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres psql -U "$MIGRATION_DB_USER" -d "$TEST_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed.sql >/tmp/stage2a-seed2.out 2>&1 && pass "seed repeated run" || fail "seed repeated run"
+"${COMPOSE[@]}" exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres psql -U "$MIGRATION_DB_USER" -d "$TEST_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed.sql >/tmp/stage2a-seed2.out 2>&1 && "${COMPOSE[@]}" exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres psql -U "$MIGRATION_DB_USER" -d "$TEST_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed-stage2b.sql >>/tmp/stage2a-seed2.out 2>&1 && pass "seed repeated run" || fail "seed repeated run"
 AFTER=$(test_migrator -tAc "SELECT (SELECT count(*) FROM patients) || ':' || (SELECT count(*) FROM appointments) || ':' || (SELECT count(*) FROM payments);")
 [[ "$BEFORE" == "$AFTER" ]] && pass "fixture repeatability (counts stable $BEFORE)" || fail "fixture counts changed: $BEFORE -> $AFTER"
 
@@ -203,7 +203,7 @@ echo "=== Backup/restore rollback path ==="
 if "${COMPOSE[@]}" exec -T postgres pg_restore -U "$POSTGRES_USER" -d "$RESTORE_DB" --no-owner --no-privileges --exit-on-error < /tmp/stage2a-backup.dump >/tmp/stage2a-restore.out 2>&1; then pass "backup restore completes"; else fail "backup restore failed"; tail -10 /tmp/stage2a-restore.out; fi
 RESTORED_TABLES=$("${COMPOSE[@]}" exec -T postgres psql -U "$POSTGRES_USER" -d "$RESTORE_DB" -tAc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name NOT LIKE '_prisma%';")
 RESTORED_PATIENTS=$("${COMPOSE[@]}" exec -T postgres psql -U "$POSTGRES_USER" -d "$RESTORE_DB" -tAc "SELECT count(*) FROM patients;")
-[[ "$RESTORED_TABLES" == "40" ]] && pass "restored schema has 40 tables" || fail "restored tables: $RESTORED_TABLES"
+[[ "$RESTORED_TABLES" == "41" ]] && pass "restored schema has 41 tables" || fail "restored tables: $RESTORED_TABLES"
 [[ "$RESTORED_PATIENTS" == "3" ]] && pass "restored synthetic patient count" || fail "restored patients: $RESTORED_PATIENTS"
 rm -f /tmp/stage2a-backup.dump
 

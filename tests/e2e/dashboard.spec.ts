@@ -1,7 +1,10 @@
 import { mkdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { installAuth } from './support/auth';
 
 const evidenceDir = 'docs/evidence/ui-baseline-v1';
+
+installAuth(test);
 
 test.beforeAll(() => {
   mkdirSync(evidenceDir, { recursive: true });

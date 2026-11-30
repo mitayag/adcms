@@ -24,7 +24,8 @@
     "verify": "pnpm docs:validate && pnpm security:secrets && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:unit && pnpm test:integration && pnpm build",
     "docs:validate": "node scripts/validate-docs.mjs",
     "security:secrets": "node scripts/secret-scan.mjs",
-    "security:audit": "pnpm audit --audit-level low"
+    "security:audit": "pnpm audit --audit-level low",
+    "test:e2e:stage2b": "playwright test"
   },
   "devDependencies": {
     "@adcms/config": "workspace:*",

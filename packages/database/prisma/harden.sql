@@ -42,7 +42,8 @@ GRANT UPDATE ON
   patient_hmo_memberships,
   hmo_authorizations,
   hmo_claims,
-  system_settings
+  system_settings,
+  mfa_recovery_codes
 TO "__APP_DB_USER__";
 
 -- Assignment/configuration rows that may be removed. No business/financial or
@@ -54,7 +55,8 @@ GRANT DELETE ON
   user_branches,
   dentist_branches,
   dentist_service_eligibility,
-  sessions
+  sessions,
+  mfa_recovery_codes
 TO "__APP_DB_USER__";
 
 REVOKE ALL ON _prisma_migrations FROM "__APP_DB_USER__";

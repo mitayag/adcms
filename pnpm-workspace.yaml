@@ -17,3 +17,14 @@ minimumReleaseAgeExclude:
   - eslint@10.16.0
   - postcss@8.5.34
   - lucide-react@1.83.0
+
+supportedArchitectures:
+  os:
+    - linux
+    - darwin
+  cpu:
+    - arm64
+    - x64
+  libc:
+    - glibc
+    - musl

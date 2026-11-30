@@ -12,14 +12,14 @@ A centralized, secure, responsive, web-based dental clinic management system sup
 
 | Field | Value |
 | --- | --- |
-| Current stage | **Stage 2A — Database Foundation formally closed (accepted with advisories); Stage 2B planned, not authorized** |
+| Current stage | **Stage 2B — Authentication, RBAC and Audit: accepted with advisories; owner formal closure pending** |
 | Release target | `1.0.0` |
 | Requirements baseline | `0.3` |
 | Implementation status | **Infrastructure + database foundation + UI baseline** — schema/migrations/roles/seeds; no business modules/auth |
 | Architecture | Modular monolith (Next.js + NestJS + PostgreSQL) |
 | Deployment | Docker Compose dev/test/production-like validated locally; no VM deployment |
 | UI baseline | **ADCMS UI Design Baseline v1.0** — approved dashboard preview |
-| Database | PostgreSQL 17.12, 40 tables, 11 enums, 5 migrations; runtime/migration roles |
+| Database | PostgreSQL 17.12, 41 tables, 11 enums, 7 migrations; runtime/migration roles |
 | Repository | Local Git only; GitHub remote **blocked** (existing `mitayag/adcms` is public) |
 | Runtime | Node.js `24.22.3` (`.nvmrc`), pnpm `11.24.0` |
 | Currency / time zone | PHP / Asia/Manila |
@@ -133,7 +133,7 @@ foundations; Docker and CI are Stage 1B.
 | `@adcms/validation` | Zod environment/config validation | Working |
 | `@adcms/config` | Browser-safe and server-only configuration separation | Working |
 | `@adcms/ui` | Brand tokens and a minimal accessible badge | Working |
-| `@adcms/database` | Prisma 7.10.1 schema (40 tables/11 enums), 5 migrations, seed, test suite | Implemented (Stage 2A) |
+| `@adcms/database` | Prisma 7.10.1 schema (41 tables/11 enums), 7 migrations, seed, test suite | Implemented (Stage 2A) |
 | Dashboard preview | Approved UI baseline at `/dashboard`, 6 KPI cards, table, quick actions, reservations, chart | Implemented (synthetic preview) |
 | Docker images | `Dockerfile.web/api/worker/dev`, non-root Alpine runtime, labeled, healthchecked | Built and tested |
 | Compose | Base + development/test/production-like overlays, PostgreSQL 17.12, Redis 7.4.12 | Validated locally |

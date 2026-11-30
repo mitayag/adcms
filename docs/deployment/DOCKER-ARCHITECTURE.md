@@ -112,7 +112,7 @@ Persistence was verified across container restarts with synthetic markers. This 
 
 - Image `postgres:17.12-bookworm` pinned by digest.
 - UTF8 / `C.UTF-8`, UTC server timezone, `btree_gist` extension.
-- Stage 2A schema applied: 40 tables/11 enums/5 migrations; runtime role `adcms_app`;
+- Stage 2A/2B schema applied: 41 tables/11 enums/7 migrations; runtime role `adcms_app`;
   migration role `adcms_migrator`; synthetic local fixtures only. The PostgreSQL init
   script receives the role variables and provisions roles on a fresh volume.
 - One-shot `migrate` service under the `tools` profile; no published DB port.

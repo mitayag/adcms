@@ -39,6 +39,9 @@ export default defineConfig({
             env: {
               NODE_ENV: 'test',
               WEB_PORT: webPort,
+              ...(process.env.E2E_EXTERNAL === '1'
+                ? {}
+                : { ADCMS_API_INTERNAL_URL: `http://127.0.0.1:${apiPort}` }),
             },
           },
         ],

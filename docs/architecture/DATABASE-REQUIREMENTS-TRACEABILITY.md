@@ -1,10 +1,11 @@
-# Requirements-to-Database Traceability (Stage 2A)
+# Requirements-to-Database Traceability (Stage 2A/2B)
 
 **Project:** ADCMS
-**Stage:** 2A — Database foundation and migration framework
+**Stage:** 2A/2B — Database foundation, identity, RBAC and audit schema
 **Source:** `docs/requirements/SRS.md`, `docs/architecture/DATABASE-DESIGN.md`
-**Status:** Schema foundation implemented; business services and request-level
-authorization are **not** implemented in Stage 2A.
+**Status:** Schema foundation implemented; Stage 2B identity, request-level RBAC/branch
+guards, sessions, MFA state and audit services are implemented. Business modules remain
+out of scope.
 
 > This is the database traceability matrix. It does not change the functional
 > implementation statuses in `docs/requirements/RTM.md`; schema existence is not feature
@@ -14,7 +15,7 @@ authorization are **not** implemented in Stage 2A.
 
 ## 1. Functional domains
 
-| Requirements | Database tables | Stage 2A status |
+| Requirements | Database tables | Schema status |
 | --- | --- | --- |
 | FR-002 centralized database | `branches`, all shared tables | Schema implemented |
 | FR-003–FR-005 branches, hours, holidays, assignments | `branches`, `branch_operating_hours`, `branch_holidays`, `user_branches`, `dentist_branches` | Schema implemented |
@@ -34,14 +35,14 @@ authorization are **not** implemented in Stage 2A.
 
 | Requirement | Database control | Evidence |
 | --- | --- | --- |
-| NFR-002/003 RBAC and branch restrictions | `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_branches`; branch columns | Schema foundation; enforcement Stage 2B |
+| NFR-002/003 RBAC and branch restrictions | `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_branches`; branch columns | Schema foundation; Stage 2B guards and security tests |
 | NFR-007/008 audit | `audit_logs`; app role cannot UPDATE/DELETE audit rows | Stage 2A tests |
 | NFR-013 double-booking prevention | `appointments` GiST exclusion constraint on dentist + `tstzrange` | Overlap test passed |
 | NFR-003 cross-branch financial integrity | Composite FKs plus payment-allocation, reservation-fee, HMO-settlement and refund branch guards | Acceptance tests passed |
 | NFR-014 financial integrity | Decimal money, checks, unique idempotency keys, append-only privilege restrictions | Financial tests passed |
 | NFR-015 privacy/retention | Sensitive fields, archival columns, encrypted medical notes field | Schema implemented; retention policy pending |
 | NFR-024 persistent data | PostgreSQL named volume | Persistence verified Stage 1B |
-| NFR-026 migrations | Five versioned Prisma migrations, fresh init and drift tests | Stage 2A tests passed |
+| NFR-026 migrations | Seven versioned Prisma migrations, fresh init and drift tests | Stage 2A/2B tests passed |
 | NFR-030 secrets | Runtime/migration passwords in ignored env; no committed credentials | Secret scans passed |
 | NFR-031 scanning | Container scans for app and migrate images | 0 critical/high after remediation |
 

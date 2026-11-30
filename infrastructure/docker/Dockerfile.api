@@ -27,9 +27,23 @@ FROM deps AS build-api
 COPY packages ./packages
 COPY infrastructure/docker/entrypoint.sh ./infrastructure/docker/entrypoint.sh
 COPY apps/api ./apps/api
+ENV DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/adcms
+RUN pnpm --filter @adcms/database exec prisma generate
 RUN pnpm build:packages \
  && pnpm --filter @adcms/api build \
  && pnpm --filter @adcms/api deploy --legacy --prod /out/api \
+ && client_dir="$(dirname "$(find /out/api/node_modules/.pnpm -path '*/@prisma/client/default.js' -print -quit)")" \
+ && client_node_modules="$(dirname "$(dirname "$client_dir")")" \
+ && mkdir -p "$client_node_modules/.prisma" /out/api/node_modules/.prisma /out/api/node_modules/@prisma \
+ && cp -a /app/node_modules/.pnpm/@prisma+client@*/node_modules/.prisma/. "$client_node_modules/.prisma/" \
+ && cp -a /app/node_modules/.pnpm/@prisma+client@*/node_modules/.prisma/. /out/api/node_modules/.prisma/ \
+ && ln -sfn "$client_dir" /out/api/node_modules/@prisma/client \
+ && mkdir -p /out/api/node_modules/.pnpm/@node-rs+argon2@2.0.2/node_modules/@node-rs/argon2/node_modules/@node-rs \
+ && for p in /out/api/node_modules/.pnpm/@node-rs+argon2-*; do \
+      [ -d "$p" ] || continue; \
+      pkg="$(basename "$p")"; name="${pkg#@node-rs+}"; name="${name%@*}"; \
+      ln -sfn "$p/node_modules/@node-rs/$name" "/out/api/node_modules/.pnpm/@node-rs+argon2@2.0.2/node_modules/@node-rs/argon2/node_modules/@node-rs/$name"; \
+    done \
  && rm -rf /out/api/src /out/api/jest.config.cjs /out/api/tsconfig.json /out/api/tsconfig.build.json /out/api/nest-cli.json
 
 FROM ${NODE_RUNTIME_IMAGE} AS runtime-api

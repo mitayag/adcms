@@ -19,5 +19,8 @@ docker compose -p "$PROJECT" --env-file "$ENV_FILE" -f compose.yaml -f compose.p
   exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres \
   psql -U "$MIGRATION_DB_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed.sql
 docker compose -p "$PROJECT" --env-file "$ENV_FILE" -f compose.yaml -f compose.production.yaml \
+  exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres \
+  psql -U "$MIGRATION_DB_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 < packages/database/prisma/seed-stage2b.sql
+docker compose -p "$PROJECT" --env-file "$ENV_FILE" -f compose.yaml -f compose.production.yaml \
   exec -T -e PGPASSWORD="$MIGRATION_DB_PASSWORD" postgres psql -U "$MIGRATION_DB_USER" -d "$POSTGRES_DB" -c \
   "SELECT 'branches' AS entity, count(*) FROM branches UNION ALL SELECT 'users', count(*) FROM users UNION ALL SELECT 'patients', count(*) FROM patients UNION ALL SELECT 'appointments', count(*) FROM appointments UNION ALL SELECT 'invoices', count(*) FROM invoices UNION ALL SELECT 'payments', count(*) FROM payments UNION ALL SELECT 'hmo_claims', count(*) FROM hmo_claims;"

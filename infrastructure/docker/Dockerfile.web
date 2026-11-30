@@ -27,8 +27,11 @@ FROM deps AS build-web
 COPY packages ./packages
 COPY infrastructure/docker/entrypoint.sh ./infrastructure/docker/entrypoint.sh
 COPY apps/web ./apps/web
+ENV DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/adcms
+RUN pnpm --filter @adcms/database exec prisma generate
 ENV NEXT_TELEMETRY_DISABLED=1 \
-    NEXT_OUTPUT_STANDALONE=true
+    NEXT_OUTPUT_STANDALONE=true \
+    ADCMS_API_INTERNAL_URL=http://api:4000
 RUN pnpm build:packages \
  && pnpm --filter @adcms/web build
 

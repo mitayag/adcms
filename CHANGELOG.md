@@ -7,6 +7,28 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 Requirement identifiers (FR-xxx / NFR-xxx) refer to
 `docs/requirements/SRS.md` and `docs/requirements/RTM.md`.
 
+## [Unreleased] — Stage 2B implementation (uncommitted; accepted with advisories)
+
+### Added
+
+- Stage 2B identity migration (`20261129000600_stage2b_identity_audit`) with hashed
+  session tokens, MFA verification state, password-change timestamps and hashed recovery codes.
+- Authentication, MFA enrollment/challenge, logout, session expiry/revocation and password
+  change APIs using Argon2id, encrypted TOTP secrets and Redis-backed rate limiting.
+- Permission-based RBAC, deny-by-default guards, branch scope, cross-branch checks and
+  append-only audit events.
+- User, role, permission, branch and audit administration APIs and OpenAPI routes.
+- Login, MFA, account, MFA enrollment, user/role/audit administration and 403 screens
+  using the approved ADCMS visual tokens; dashboard now requires authentication and
+  logout is functional.
+- Secure local administrator bootstrap with no committed password or silent credential reset.
+
+### Security
+
+- Session tokens are hashed at rest; CSRF, login lockout, TOTP replay rejection,
+  recovery-code single use, MFA reset and privilege-escalation tests pass.
+- Stage 2A database regression remains 84/84; Stage 2B security suite 42/42.
+
 ## [Unreleased]
 
 ### Added (Stage 2A — database foundation)

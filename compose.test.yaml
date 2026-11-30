@@ -6,6 +6,7 @@ services:
     environment:
       NODE_ENV: test
       WEB_PORT: '3000'
+      ADCMS_API_INTERNAL_URL: http://api:4000
       PORT: '3000'
       HOSTNAME: 0.0.0.0
     ports:

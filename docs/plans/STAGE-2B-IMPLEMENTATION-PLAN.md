@@ -2,7 +2,7 @@
 
 **Project:** ADCMS
 **Stage:** 2B — Authentication, authorization, RBAC and audit foundation
-**Status:** **PLANNED — NOT IMPLEMENTED**
+**Status:** **IMPLEMENTED — INDEPENDENT ACCEPTANCE PENDING**
 **Depends on:** Accepted Stage 2A database foundation
 **Primary requirements:** NFR-002–NFR-008, NFR-011; FR-008, FR-016
 **Supporting requirements:** NFR-015 (audit/privacy foundation), NFR-030/NFR-031

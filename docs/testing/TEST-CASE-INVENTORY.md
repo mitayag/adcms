@@ -150,6 +150,16 @@ Playwright (E2E), shell/container checks (Ops/CI).
 - Proposed-feature tests (TC-FUT-*) remain deferred until scope approval; they must
   not be implemented as part of Release 1.0 without authorization.
 
+## Stage 2B execution status (2026-11-30)
+
+| Area | Result | Evidence |
+| --- | --- | --- |
+| Database/migration regression | PASS — 84/84 (41 tables, 7 migrations) | `docs/evidence/stage-2b/database-tests.txt` |
+| Authentication/MFA/RBAC/security | PASS — 42/42 checks | `docs/evidence/stage-2b/security-tests.txt` |
+| Host Playwright + visual regression | PASS — 12/12 | `docs/evidence/stage-2b/e2e-host.txt` |
+| External authenticated Playwright | PASS — 11, 1 visual baseline skipped by design | `docs/evidence/stage-2b/e2e-external.txt` |
+| Stage 2B UI workflows | PASS — login/MFA/account/admin/403 | `docs/evidence/stage-2b/screenshots/` |
+
 ## Stage 2A execution status (2026-11-29)
 
 | Test ID | Stage 2A result | Evidence |
