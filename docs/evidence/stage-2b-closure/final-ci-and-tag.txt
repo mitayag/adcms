@@ -1,0 +1,8 @@
+=== Final Stage 2B closure verification ===
+Closure commit: a58329c5bdabf8f933cb99ecea6ca69c8148ff3e
+CI: https://github.com/mitayag/adcms/actions/runs/46349655788 result=success
+Security: https://github.com/mitayag/adcms/actions/runs/46349655790 result=success
+Milestone tag: stage-2b-v1.0.0
+Tag object: fd3cb1a8de5622c4f0f6926b5751d146dd888ddc
+Tag target: a58329c5bdabf8f933cb99ecea6ca69c8148ff3e
+fd3cb1a8de5622c4f0f6926b5751d146dd888ddc	refs/tags/stage-2b-v1.0.0
