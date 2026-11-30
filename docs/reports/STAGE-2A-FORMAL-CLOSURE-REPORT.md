@@ -150,7 +150,8 @@ Evidence: `docs/evidence/stage-2a-closure/ui-baseline.txt`,
 | `e4457e4` | `docs(db): complete Stage 2A acceptance, evidence and Stage 2B plan` |
 | `d04683f` | `fix(docs): remove false-positive evidence hash from secret scan` |
 | `c4b75ca` | `fix(security): ignore redacted evidence hash false positive` |
-| Closure report commit | Docs-only commit containing this report; current `main` tip after push |
+| `041125c` | `docs(db): formally close Stage 2A database foundation` |
+| Final evidence commit | Docs-only commit recording the final clean repository state; current `main` tip |
 
 No force push, history rewrite, repository visibility change or unrelated work override
 was performed. The prior rejected review is preserved at
@@ -164,6 +165,7 @@ was performed. The prior rejected review is preserved at
 - `https://github.com/mitayag/adcms/commit/e4457e4`
 - `https://github.com/mitayag/adcms/commit/d04683f`
 - `https://github.com/mitayag/adcms/commit/c4b75ca`
+- `https://github.com/mitayag/adcms/commit/041125c`
 - Main branch: `https://github.com/mitayag/adcms/tree/main`
 - Closure report: current `main` commit containing this file
 
@@ -180,8 +182,8 @@ Tag view: `https://github.com/mitayag/adcms/tree/stage-2a-v1.0.0`
 
 | Workflow | SHA | Result | URL |
 | --- | --- | --- | --- |
-| CI (quality + Docker tests) | `c4b75ca` | **success** | https://github.com/mitayag/adcms/actions/runs/46322689692 |
-| Security (secrets, audit, container scan/SBOM) | `c4b75ca` | **success** | https://github.com/mitayag/adcms/actions/runs/46322689641 |
+| CI (quality + Docker tests) | `041125c` | **success** | https://github.com/mitayag/adcms/actions/runs/46326795442 |
+| Security (secrets, audit, container scan/SBOM) | `041125c` | **success** | https://github.com/mitayag/adcms/actions/runs/46326795268 |
 
 The CI run includes the Docker build, container test suite, vulnerability scans and
 SBOM generation job. An earlier CI/Security run failed only on a Gitleaks false positive
