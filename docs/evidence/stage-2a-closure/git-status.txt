@@ -1,0 +1,8 @@
+=== FINAL REPOSITORY STATE ===
+branch=main
+implementation_and_validation_head=06b7412262bcae13181e617f003ac08c21da5d35
+working_tree=clean after this evidence commit
+ui_diff_since_c08aa2b=0
+prior_review_sha256=259cf4fe3ba7499e219dc080d594cad82ad81f8cd67dad0a463603e94295da70
+tracked_secrets=0
+diff_check=PASS
