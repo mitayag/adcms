@@ -12,15 +12,15 @@ A centralized, secure, responsive, web-based dental clinic management system sup
 
 | Field | Value |
 | --- | --- |
-| Current stage | **Stage 2B — Authentication, RBAC and Audit: accepted with advisories; owner formal closure pending** |
+| Current stage | **Stage 2B — Authentication, RBAC and Audit: formally closed with advisories; Stage 2C not authorized** |
 | Release target | `1.0.0` |
 | Requirements baseline | `0.3` |
-| Implementation status | **Infrastructure + database foundation + UI baseline** — schema/migrations/roles/seeds; no business modules/auth |
+| Implementation status | **Infrastructure + database foundation + authentication/RBAC/audit + UI baseline** — no business modules |
 | Architecture | Modular monolith (Next.js + NestJS + PostgreSQL) |
 | Deployment | Docker Compose dev/test/production-like validated locally; no VM deployment |
 | UI baseline | **ADCMS UI Design Baseline v1.0** — approved dashboard preview |
 | Database | PostgreSQL 17.12, 41 tables, 11 enums, 7 migrations; runtime/migration roles |
-| Repository | Local Git only; GitHub remote **blocked** (existing `mitayag/adcms` is public) |
+| Repository | GitHub `mitayag/adcms` (public), synchronized through the Stage 2B closure; no production deployment |
 | Runtime | Node.js `24.22.3` (`.nvmrc`), pnpm `11.24.0` |
 | Currency / time zone | PHP / Asia/Manila |
 
@@ -127,17 +127,17 @@ foundations; Docker and CI are Stage 1B.
 | Application / package | Purpose | Status |
 | --- | --- | --- |
 | `@adcms/web` | Next.js App Router landing page, responsive branded shell foundation, `/api/health` | Working |
-| `@adcms/api` | NestJS API at `/api/v1`, health/readiness, error envelope, CORS, correlation IDs, OpenAPI | Working |
+| `@adcms/api` | NestJS API at `/api/v1`, health/readiness, error envelope, CORS, correlation IDs, OpenAPI; Stage 2B auth/admin endpoints | Working |
 | `@adcms/worker` | Config-validated worker lifecycle with graceful shutdown; no jobs | Working |
 | `@adcms/shared` | Identity constants, API types, safe utilities | Working |
 | `@adcms/validation` | Zod environment/config validation | Working |
 | `@adcms/config` | Browser-safe and server-only configuration separation | Working |
 | `@adcms/ui` | Brand tokens and a minimal accessible badge | Working |
-| `@adcms/database` | Prisma 7.10.1 schema (41 tables/11 enums), 7 migrations, seed, test suite | Implemented (Stage 2A) |
+| `@adcms/database` | Prisma 7.10.1 schema (41 tables/11 enums), 7 migrations, seed, test suite | Implemented (Stage 2A/2B) |
 | Dashboard preview | Approved UI baseline at `/dashboard`, 6 KPI cards, table, quick actions, reservations, chart | Implemented (synthetic preview) |
 | Docker images | `Dockerfile.web/api/worker/dev`, non-root Alpine runtime, labeled, healthchecked | Built and tested |
 | Compose | Base + development/test/production-like overlays, PostgreSQL 17.12, Redis 7.4.12 | Validated locally |
-| CI workflows | `ci.yml`, `security.yml`, `release.yml` | Local actionlint pass; remote run blocked |
+| CI workflows | `ci.yml`, `security.yml`, `release.yml` | CI and Security green on the Stage 2B closure baseline |
 
 ### Local commands
 

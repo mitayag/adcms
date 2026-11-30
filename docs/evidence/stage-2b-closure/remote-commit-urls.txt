@@ -1,0 +1,4 @@
+Implementation: https://github.com/mitayag/adcms/commit/b821140
+Acceptance/privacy plan: https://github.com/mitayag/adcms/commit/3fc35ac
+CI fix: https://github.com/mitayag/adcms/commit/09ee231
+Branch: https://github.com/mitayag/adcms/tree/main

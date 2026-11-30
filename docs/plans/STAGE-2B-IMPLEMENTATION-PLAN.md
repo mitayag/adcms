@@ -2,7 +2,7 @@
 
 **Project:** ADCMS
 **Stage:** 2B — Authentication, authorization, RBAC and audit foundation
-**Status:** **IMPLEMENTED — INDEPENDENT ACCEPTANCE PENDING**
+**Status:** **IMPLEMENTED — FORMALLY CLOSED WITH ADVISORIES**
 **Depends on:** Accepted Stage 2A database foundation
 **Primary requirements:** NFR-002–NFR-008, NFR-011; FR-008, FR-016
 **Supporting requirements:** NFR-015 (audit/privacy foundation), NFR-030/NFR-031
@@ -286,4 +286,6 @@ evidence and an independent review is completed. **Stop at the Stage 2B boundary
 not implement business modules, deploy production, change repository visibility, or
 start Stage 2C without explicit authorization.
 
-**Current state:** Stage 2B is planned only; no Stage 2B code or schema change exists.
+**Current state:** Stage 2B is formally closed with advisories. See
+`docs/reports/STAGE-2B-FORMAL-CLOSURE-REPORT.md`. Stage 2C is not authorized; the
+proposed Stage 2P privacy foundation is also not authorized.

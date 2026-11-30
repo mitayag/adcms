@@ -1,0 +1,12 @@
+=== RUNTIME ===
+/ 200
+/login 200
+/dashboard 307 http://localhost:8080/login?next=%2Fdashboard
+/account 307 http://localhost:8080/login?next=%2Faccount
+/admin/users 307 http://localhost:8080/login?next=%2Fadmin%2Fusers
+/403 200
+/api/health 200
+/api/v1 404
+/api/v1/health 200
+/api/v1/health/ready 200
+/api/v1/docs 200

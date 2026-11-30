@@ -2,15 +2,15 @@
 
 **Project:** Alejandrino Dental Clinic Management System (ADCMS)  
 **Requirements baseline:** 0.3  
-**Stage:** 2A — database foundation implemented; business modules not started
+**Stage:** 2B — authentication/RBAC/audit formally closed with advisories; business modules not started
 **Generated from:** `docs/requirements/SRS.md` (sole source of requirement IDs)
 
 This matrix maps all **114** requirement identifiers (81 functional + 33 non-functional)
 to module, source, priority, approval, target release, implementation stage, planned
 component and planned test cases. Implementation, verification and acceptance are tracked
-as separate fields. Stage 0 established the baseline; Stage 2A implements only the
-database foundation. Business modules, authentication and request-level RBAC remain
-not started.
+as separate fields. Stage 0 established the baseline; Stage 2A implements the database foundation; Stage 2B
+implements authentication, request-level RBAC/branch scope and audit. Business modules
+remain not started.
 
 Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`,
 `VERIFIED`, `ACCEPTED`, `DEFERRED`, `BLOCKED`.
@@ -37,7 +37,7 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 | FR-005 | Assign employees and dentists to one or multiple branches. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 3A/3C | BranchesModule + IdentityModule | TC-BRANCH-005 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | FR-006 | Share patient records across authorized branches. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 3B | PatientsModule (cross-branch read) | TC-BRANCH-004, TC-BRANCH-007 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | FR-007 | Generate branch-specific and consolidated reports. | Multi-Branch Management | OWNER | SHOULD | APPROVED | 1.0.0 | 7 | ReportingModule | TC-BRANCH-006, TC-RPT-009 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
-| FR-008 | Enforce branch-level access restrictions. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (branch guard) | TC-BRANCH-003, TC-BRANCH-004, TC-SEC-002 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 2B branch guards and security tests; independent review pending |
+| FR-008 | Enforce branch-level access restrictions. | Multi-Branch Management | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (branch guard) | TC-BRANCH-003, TC-BRANCH-004, TC-SEC-002 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2B formally closed with advisories; branch/IDOR security tests |
 | FR-009 | Register new patients. | Patient Information Management | OWNER | MUST | APPROVED | 1.0.0 | 3B | PatientsModule | TC-PAT-001 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | FR-010 | Search patients across authorized branches. | Patient Information Management | OWNER | MUST | APPROVED | 1.0.0 | 3B | PatientsModule | TC-PAT-002 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
 | FR-011 | Detect potential duplicate patient records. | Patient Information Management | DERIVED | SHOULD | APPROVED | 1.0.0 | 3B | PatientsModule (duplicate service) | TC-PAT-003 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
@@ -117,11 +117,11 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 | ID | Requirement | Module | Source | Priority | Approval | Target release | Stage | Planned component | Planned test cases | Impl. status | Verification | Acceptance | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NFR-001 | Enforce HTTPS in production. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B/11 | Infrastructure (Nginx/TLS) | TC-OPS-011 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
-| NFR-002 | Implement role-based access control. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (RBAC guard) | TC-RBAC-001, TC-RBAC-002, TC-RBAC-003, TC-RES-009, TC-SEC-001 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 2B permission guards and security tests; independent review pending |
-| NFR-003 | Implement branch-level access restrictions. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (branch guard) | TC-BRANCH-003, TC-BRANCH-004, TC-SEC-002 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 2B branch guards and IDOR tests; independent review pending |
-| NFR-004 | Use secure password hashing. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (password hashing) | TC-AUTH-001, TC-AUTH-005 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 2B Argon2id hashing and security tests |
-| NFR-005 | Support multi-factor authentication for privileged accounts. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (MFA/TOTP) | TC-RBAC-004 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 2B TOTP, recovery codes and replay tests |
-| NFR-006 | Implement secure session expiration. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (sessions) | TC-AUTH-001, TC-AUTH-003, TC-AUTH-004 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 2B hashed sessions, expiry and logout tests |
+| NFR-002 | Implement role-based access control. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (RBAC guard) | TC-RBAC-001, TC-RBAC-002, TC-RBAC-003, TC-RES-009, TC-SEC-001 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2B formally closed with advisories; permission guards and security tests |
+| NFR-003 | Implement branch-level access restrictions. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (branch guard) | TC-BRANCH-003, TC-BRANCH-004, TC-SEC-002 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2B formally closed with advisories; branch guards and IDOR tests |
+| NFR-004 | Use secure password hashing. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (password hashing) | TC-AUTH-001, TC-AUTH-005 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2B formally closed with advisories; Argon2id hashing and security tests |
+| NFR-005 | Support multi-factor authentication for privileged accounts. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (MFA/TOTP) | TC-RBAC-004 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2B formally closed with advisories; TOTP, recovery-code and replay tests |
+| NFR-006 | Implement secure session expiration. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | IdentityModule (sessions) | TC-AUTH-001, TC-AUTH-003, TC-AUTH-004 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2B formally closed with advisories; hashed sessions, expiry and logout tests |
 | NFR-007 | Audit patient record access and changes. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B | AuditModule | TC-AUD-001, TC-AUD-003, TC-AUD-004 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 2B append-only audit and patient-access interface; patient APIs Stage 3B |
 | NFR-008 | Audit financial transactions. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2B/5C | AuditModule + PaymentsModule | TC-PAY-007, TC-AUD-002, TC-AUD-003 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 2B financial-audit interface; financial actions Stage 5C |
 | NFR-009 | Provide automated encrypted backups. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B/11 | infrastructure/backup | TC-OPS-003 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | — |
@@ -134,14 +134,14 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
 | NFR-016 | Containerize application components using Docker. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Infrastructure (Docker) | TC-OPS-001 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: Dockerfiles web/api/worker; local image builds/tests |
 | NFR-017 | Manage deployments using Docker Compose. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Infrastructure (Compose) | TC-OPS-001, TC-OPS-006 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: compose base+dev/test/prod-like; config/smoke verified |
 | NFR-018 | Support deployment on a Linux virtual machine. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | Infrastructure (Linux VM) | TC-OPS-001 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 1B: linux/amd64 images built; no Linux VM deployment |
-| NFR-019 | Maintain source code and documentation in GitHub. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1A | Repository (.github + docs) | TC-OPS-012 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Local Git only; GitHub remote blocked (public repo) |
+| NFR-019 | Maintain source code and documentation in GitHub. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1A | Repository (.github + docs) | TC-OPS-012 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | GitHub public remote synchronized through Stage 2B; no production release |
 | NFR-020 | Implement automated CI/CD using GitHub Actions. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | .github/workflows | TC-OPS-013 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 1B: ci/security workflows created; no GitHub run (remote blocked) |
 | NFR-021 | Publish versioned application images to GitHub Container Registry. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | .github/workflows + Docker | TC-OPS-014 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Stage 1B: release workflow prepared; no GHCR publish/digest |
 | NFR-022 | Separate development, staging and production environments. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Infrastructure (env config) | TC-OPS-015 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: dev/test/prod-like separation and required secrets |
 | NFR-023 | Provide automated installation and deployment scripts. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | scripts/ (install/deploy) | TC-OPS-016 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | Install/deploy scripts remain Stage 11 |
 | NFR-024 | Maintain application data independently of container lifecycles. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | Docker volumes + storage abstraction | TC-OPS-002 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: PostgreSQL/Redis persistence across restarts |
 | NFR-025 | Support versioned releases and controlled rollback. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | CI/CD release + deploy scripts | TC-OPS-005 | IN_PROGRESS | NOT_VERIFIED | NOT_ACCEPTED | Versioned local image tags; rollback workflow/tests pending |
-| NFR-026 | Support automated database migrations. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2A | packages/database (Prisma migrate) | TC-OPS-004 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2A formally closed: 5 migrations, 84/84 tests, drift/backup restore; CI/Security success |
+| NFR-026 | Support automated database migrations. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 2A | packages/database (Prisma migrate) | TC-OPS-004 | IMPLEMENTED | VERIFIED | ACCEPTED | Stage 2A/2B: 7 migrations, 84/84 tests, drift/backup restore; CI/Security success |
 | NFR-027 | Implement application and container health checks. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 1B | HealthModule + Compose healthchecks | TC-OPS-001 | IMPLEMENTED | VERIFIED | NOT_ACCEPTED | Stage 1B: liveness/readiness, Compose healthchecks, outage/recovery |
 | NFR-028 | Provide automated backup and restoration scripts. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | scripts/backup.sh + restore.sh | TC-OPS-003 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | Backup/restore scripts remain Stage 11 |
 | NFR-029 | Require authorized approval for production deployment. | Platform / Cross-cutting | OWNER | MUST | APPROVED | 1.0.0 | 11 | CI/CD production gate | TC-OPS-010 | NOT_STARTED | NOT_VERIFIED | NOT_ACCEPTED | No production deployment workflow/authorization implemented |
@@ -157,16 +157,14 @@ Status vocabulary: `PROPOSED`, `APPROVED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEM
   business modules, and it does **not** change any requirement status.
 - **Stage 1B (container/GitHub foundation):** NFR-016/017/022/024/027/030/031 are
   implemented and verified locally with container tests/scans. NFR-018/019/020/021/025/
-  033 are partial/in-progress. GitHub remote push, GitHub Actions execution and GHCR
-  publication are **BLOCKED** because `mitayag/adcms` is an existing public repository
-  and explicit owner authorization is required. No business functional requirement is
-  implemented.
+  033 are partial/in-progress. The public GitHub remote was synchronized under explicit
+  Stage 2A/2B closure authorization; GHCR publication and production deployment remain
+  unauthorized. No business functional requirement is implemented.
 - **Stage 1A (development foundation):** no functional requirement is implemented.
-  NFR-019 is `IN_PROGRESS` because source and documentation are under local Git
-  version control; the GitHub remote is intentionally not created (prohibited in
-  Stage 1A). All other requirement rows remain `NOT_STARTED`. Stage 1A foundation
-  tests are implementation evidence for infrastructure only, not business
-  requirements.
+  NFR-019 remains `IN_PROGRESS` pending the broader repository/release lifecycle, but
+  source and documentation are now synchronized to the authorized public remote. All
+  other requirement rows remain `NOT_STARTED`. Stage 1A foundation tests are
+  implementation evidence for infrastructure only, not business requirements.
 - Every row maps to at least one test case in `docs/testing/TEST-CASE-INVENTORY.md`.
 - Requirements marked `PROPOSED` (FR-036, FR-076–FR-080) are **not approved for Release 1.0** and
   require scope validation; their target release is intentionally `TBD`.

@@ -1,0 +1,14 @@
+=== MIGRATION STATUS ===
+ Container adcms-local-postgres-1 Running
+ Container adcms-local-postgres-1 Waiting
+ Container adcms-local-postgres-1 Healthy
+ Container adcms-local-migrate-run-86bba78c6fb5 Creating
+ Container adcms-local-migrate-run-86bba78c6fb5 Created
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "adcms_local", schema "public" at "postgres:5432"
+
+7 migrations found in prisma/migrations
+
+Database schema is up to date!

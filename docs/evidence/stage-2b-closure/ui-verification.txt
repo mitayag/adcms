@@ -1,0 +1,8 @@
+{
+  "secretLength": 32,
+  "overflow": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+  },
+  "consoleErrors": []
+}

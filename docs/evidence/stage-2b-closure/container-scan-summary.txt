@@ -1,0 +1,4 @@
+adcms-migrate-critical-high.json critical/high=0 total=0
+api-critical-high.json critical/high=0 total=0
+web-critical-high.json critical/high=0 total=0
+worker-critical-high.json critical/high=0 total=0

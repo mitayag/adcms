@@ -2,7 +2,7 @@
 
 **Project:** ADCMS
 **Target release:** 1.0.0
-**Status:** Stage 2A formally closed; Stage 2B acceptance reviewed with advisories; owner formal closure pending; Stage 2C not authorized
+**Status:** Stage 2A and Stage 2B formally closed with advisories; Stage 2C not authorized
 **Related:** `../development/IMPLEMENTATION-PLAN.md` (full per-stage detail), `PROJECT-STATUS.md`, `../requirements/RTM.md`
 
 Every stage ends with a report and stops for explicit owner authorization. Full
@@ -22,7 +22,7 @@ dentist eligibility exist before appointments are created.
 | 2 | 1A | Workspace, toolchain, standards ✅ | 0 | NFR-019 (partial) | Builds/lint/tests green |
 | 3 | 1B | Docker, Compose, GitHub/CI foundation ✅ (remote blocked) | 1A | NFR-016/017/020/021/022/024/027/031 | Stack tested; CI prepared; remote blocked |
 | 4 | 2A | Database foundation & migrations ✅ accepted with advisories | 1B | FR-002, NFR-026 | Closed; CI/Security/tag synchronized |
-| 5 | 2B | Auth, RBAC, audit 🟡 accepted with advisories | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass; owner formal closure pending |
+| 5 | 2B | Auth, RBAC, audit ✅ formally closed with advisories | 2A | NFR-002–008, NFR-011, FR-008/016 | Security tests pass; CI/Security/tag synchronized |
 | 6 | 2C | Branding, shell, navigation | 2B | FR-001/072, NFR-012 | Accessible responsive shell |
 | 7 | 3A | Branch management | 2C | FR-003/004/005 | Branch lifecycle + isolation |
 | 8 | 3B | Patient information | 3A | FR-006, FR-009–016 | One identity; protected docs |
@@ -135,17 +135,22 @@ in 5A.
   roles, synthetic seeds, drift/rollback tests, database docs, evidence.
 - **Exit:** fresh migration, repeated deploy, drift, rollback, constraints, branch
   isolation and privilege tests pass (84/84); independent review accepted with advisories;
-  formal closure is complete. Stage 2B remains planned only.
+  formal closure is complete. Stage 2B was subsequently implemented and closed.
 - **Risks:** destructive migrations — additive-first; no production migration yet.
 
-### Stage 2B — Auth, RBAC, audit 🟡 acceptance reviewed with advisories
+### Stage 2B — Auth, RBAC, audit ✅ formally closed with advisories
 - **Plan:** `../plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
 - **Objectives:** secure sessions, permissions, branch scope, audit.
 - **Requirements:** NFR-002–008/011, FR-008/016.
-- **Deliverables:** Identity/Audit modules, guards, MFA, rate limiting, CSRF.
-- **Tests:** TC-AUTH/RBAC/BRANCH/AUD/SEC.
-- **Exit:** negative-path security tests pass.
-- **Risks:** auth bypass — security review.
+- **Deliverables:** Identity/Audit modules, guards, MFA, rate limiting, CSRF, admin/audit
+  APIs and screens; 41-table/7-migration schema.
+- **Tests:** TC-AUTH/RBAC/BRANCH/AUD/SEC; 42/42 security, 84/84 database, 12/12 host
+  Playwright and 11 authenticated external Playwright tests with one documented skip.
+- **Exit:** independent acceptance and owner formal closure with advisories; GitHub CI,
+  Security and `stage-2b-v1.0.0` synchronized. Stage 2C is not authorized.
+- **Risks:** auth bypass, session leakage, PHI exposure — mitigated by security review,
+  no PHI logging and append-only audit; residual advisories tracked in status.
+- **Closure:** `../reports/STAGE-2B-FORMAL-CLOSURE-REPORT.md`.
 
 ### Stage 2C — Branding and shell
 - **Objectives:** branded responsive shell/navigation.

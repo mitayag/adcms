@@ -95,11 +95,12 @@ Stage identifiers and requirement IDs are unchanged. The roadmap reflects this o
 - **Risks:** destructive migrations; use additive-first.
 - **Exit criteria:** migrations reproducible; report. **Status:** formally closed with
   advisories after 84/84 database tests, CI/Security success and GitHub synchronization.
-  Stage 2B is implemented and uncommitted; independent acceptance is pending. Do not start Stage 2C without authorization.
+  Stage 2B was subsequently implemented and formally closed with advisories. Do not start
+  Stage 2C without authorization.
 
 ---
 
-## Stage 2B — Authentication, authorization, RBAC and audit foundation 🟡 implemented
+## Stage 2B — Authentication, authorization, RBAC and audit foundation ✅ formally closed
 
 - **Objectives:** Secure login, sessions, permissions, branch scope, MFA (design/impl),
   audit.
@@ -116,9 +117,11 @@ Stage identifiers and requirement IDs are unchanged. The roadmap reflects this o
 - **Tests:** TC-AUTH-001…005, TC-RBAC-001…004, TC-BRANCH-003/004, TC-AUD-001/003/004,
   TC-SEC-001/004/006.
 - **Acceptance:** unauthenticated/unauthorized access denied; audit written; branch
-  scope enforced.
+  scope enforced; independent review accepted with advisories.
 - **Risks:** auth bypass; security review required.
-- **Exit criteria:** security tests pass; report.
+- **Exit criteria:** security tests pass; report. **Status:** formally closed with
+  advisories after 42/42 security checks, 84/84 database checks, browser suites,
+  CI/Security success and `stage-2b-v1.0.0`. No Stage 2C work is authorized.
 
 ---
 

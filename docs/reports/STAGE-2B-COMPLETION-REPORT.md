@@ -3,10 +3,15 @@
 **Project:** ADCMS
 **Stage:** 2B — Authentication, authorization, RBAC and audit foundation
 **Date:** 2026-11-30
-**Status:** Implementation complete; independent acceptance pending
+**Status:** Historical implementation report; subsequently accepted and formally closed
 **Final classification:** **STAGE 2B COMPLETE WITH ADVISORIES**
 **Baseline:** `98f0fdf` / milestone `stage-2a-v1.0.0`
 **Production deployment:** None
+
+> **Closure addendum (2026-11-30):** This report is retained as the implementation-time
+> record. Independent acceptance is at `STAGE-2B-ACCEPTANCE-REVIEW.md`; formal closure
+> and final evidence are at `STAGE-2B-FORMAL-CLOSURE-REPORT.md`. Statements below about
+> the implementation being uncommitted describe the state when this report was written.
 
 ---
 

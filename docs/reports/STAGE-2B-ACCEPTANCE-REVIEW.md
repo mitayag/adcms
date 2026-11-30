@@ -8,7 +8,12 @@
 **Baseline:** `98f0fdfab05c1c6d6f8be60e8dcea6df6a3b976a` / `stage-2a-v1.0.0`
 **Working tree:** Stage 2B implementation, uncommitted
 **Final classification:** **STAGE 2B ACCEPTED WITH ADVISORIES**
-**Formal owner closure:** Still required
+**Formal owner closure:** Completed 2026-11-30; see `STAGE-2B-FORMAL-CLOSURE-REPORT.md`
+
+> **Closure addendum:** This independent review is retained as the acceptance-time
+> record. Statements below about the working tree being uncommitted describe the state
+> when the review was performed; the implementation was subsequently committed,
+> pushed, verified by CI/Security and tagged `stage-2b-v1.0.0`.
 
 ---
 

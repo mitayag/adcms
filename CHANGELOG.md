@@ -7,7 +7,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 Requirement identifiers (FR-xxx / NFR-xxx) refer to
 `docs/requirements/SRS.md` and `docs/requirements/RTM.md`.
 
-## [Unreleased] — Stage 2B implementation (uncommitted; accepted with advisories)
+## [Unreleased] — Stage 2B authentication, authorization, RBAC and audit
 
 ### Added
 
@@ -28,6 +28,17 @@ Requirement identifiers (FR-xxx / NFR-xxx) refer to
 - Session tokens are hashed at rest; CSRF, login lockout, TOTP replay rejection,
   recovery-code single use, MFA reset and privilege-escalation tests pass.
 - Stage 2A database regression remains 84/84; Stage 2B security suite 42/42.
+
+### Fixed
+
+- Clean CI/local package builds now generate the Prisma client before compilation,
+  removing dependence on a previously generated client.
+
+### Closure
+
+- Stage 2B is formally closed with advisories after independent review, local regression,
+  GitHub CI/Security success and milestone synchronization. Remaining advisories are
+  tracked for their scheduled stages; no production deployment was performed.
 
 ## [Unreleased]
 

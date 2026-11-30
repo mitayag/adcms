@@ -1,0 +1,19 @@
+Pager usage is off.
+        metric         | value
+-----------------------+-------
+ tables                | 41
+ enums                 | 11
+ migrations            | 7
+ foreign_keys          | 88
+ check_constraints     | 43
+ primary_keys          | 42
+ indexes               | 153
+ exclusion_constraints | 1
+ permissions           | 87
+ roles                 | 5
+(10 rows)
+
+      appointment_exclusion
+---------------------------------
+ appointments_dentist_no_overlap
+(1 row)

@@ -278,19 +278,23 @@ scripts/dev-up.sh / scripts/dev-down.sh
 - The API dev runner is `nest start --watch` (tsc-based). **Do not** switch it to
   `tsx`/esbuild: esbuild does not emit decorator metadata, which breaks Nest DI.
 - API endpoints currently implemented: `/api/v1/health`, `/api/v1/health/ready`,
-  `/api/v1/docs`, `/api/v1/docs-json`. Do not add business endpoints without the
-  authorized stage.
+  `/api/v1/docs`, `/api/v1/docs-json`, plus the authorized Stage 2B authentication,
+  account, user, role, branch-read and audit endpoints. Do not add business endpoints
+  without the authorized stage.
 - Docker rules: pinned images, non-root app containers, no DB/Redis published ports,
   no Docker socket, no privileged/host networking, liveness healthchecks must not use
   readiness, no `latest` for releases, no secrets in images/args/logs.
 - Worker has no jobs; `/ready` must remain false. Do not claim job processing.
-- GitHub remote is **blocked** because `mitayag/adcms` is public. Do not push or change
-  visibility without explicit owner authorization. Do not run GHCR publishing.
-- The Stage 2A database foundation is formally closed (accepted with advisories). Use
-  `adcms_app` for runtime and `adcms_migrator` for migrations; never use the bootstrap
-  superuser in the app. Stage 2B authentication/RBAC/audit is implemented and uncommitted;
-  business modules remain out of scope until their authorized stages. Do not start
-  Stage 2C without owner authorization. Plan: `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md`.
+- The GitHub remote `mitayag/adcms` is public. Stage 2A/2B synchronization was explicitly
+  authorized; do not push, change visibility or run GHCR publishing without fresh owner
+  authorization.
+- The Stage 2A database foundation and Stage 2B authentication/RBAC/audit foundation are
+  formally closed (accepted with advisories). Use `adcms_app` for runtime and
+  `adcms_migrator` for migrations; never use the bootstrap superuser in the app. Business
+  modules remain out of scope until their authorized stages. Do not start Stage 2C or
+  implement Stage 2P without owner authorization. Plans:
+  `docs/plans/STAGE-2B-IMPLEMENTATION-PLAN.md`,
+  `docs/plans/STAGE-2P-PRIVACY-FOUNDATION-PLAN.md`.
 
 ## 10. Stop conditions
 

@@ -1,0 +1,6 @@
+3fc35ac docs(auth): record Stage 2B acceptance evidence and privacy plan
+b821140 feat(auth): implement Stage 2B identity RBAC MFA and audit
+98f0fdf docs(db): record final Stage 2A repository state
+06b7412 docs(db): record final Stage 2A CI verification
+041125c docs(db): formally close Stage 2A database foundation
+c4b75ca fix(security): ignore redacted evidence hash false positive

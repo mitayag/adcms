@@ -1,0 +1,6 @@
+adcms-local-api-1	Up About an hour (healthy)
+adcms-local-postgres-1	Up 8 hours (healthy)
+adcms-local-proxy-1	Up About an hour (healthy)
+adcms-local-redis-1	Up 14 hours (healthy)
+adcms-local-web-1	Up About an hour (healthy)
+adcms-local-worker-1	Up 2 hours (healthy)
