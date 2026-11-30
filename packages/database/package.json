@@ -16,6 +16,7 @@
     "prisma"
   ],
   "scripts": {
+    "prebuild": "DATABASE_URL=${DATABASE_URL:-postgresql://placeholder:placeholder@localhost:5432/adcms} prisma generate",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prisma:validate": "prisma validate",
